@@ -1,0 +1,125 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#080c14" />
+    </linearGradient>
+
+    <radialGradient id="hGlowLeft" cx="25%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="hGlowRight" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="hPrimaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <linearGradient id="hCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+
+    <filter id="hIconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="28" flood-color="#0284c7" flood-opacity="0.55" />
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+
+    <clipPath id="hIconClip">
+      <rect x="0" y="0" width="200" height="200" rx="46" ry="46" />
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#hBgGrad)" />
+  <rect width="1200" height="630" fill="url(#hGlowLeft)" />
+  <rect width="1200" height="630" fill="url(#hGlowRight)" />
+
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1.2">
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+    <line x1="0" y1="150" x2="1200" y2="150" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="450" x2="1200" y2="450" />
+  </g>
+
+  <rect x="25" y="25" width="1150" height="580" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- LEFT COLUMN -->
+  <g transform="translate(180, 100)">
+    <g transform="translate(0, 0)" filter="url(#hIconGlow)">
+      <rect x="-4" y="-4" width="208" height="208" rx="50" fill="none" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="3" />
+      <g clip-path="url(#hIconClip)">
+        <image href="data:image/png;base64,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" width="200" height="200" preserveAspectRatio="xMidYMid slice" />
+      </g>
+    </g>
+
+    <g transform="translate(100, 245)">
+      <rect x="-110" y="-18" width="220" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1" />
+      <text x="0" y="6" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#38bdf8" text-anchor="middle" direction="rtl">📱 کافه بازار | نسخه اندروید</text>
+    </g>
+
+    <g transform="translate(100, 320)">
+      <rect x="-140" y="-28" width="280" height="56" rx="28" fill="url(#hPrimaryGrad)" />
+      <g transform="translate(95, 0)">
+        <circle cx="0" cy="0" r="14" fill="#ffffff" fill-opacity="0.25" />
+        <path d="M-5 -3 L0 2 L5 -3 M0 -5 L0 2 M-6 5 L6 5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+    </g>
+
+    <text x="100" y="385" font-family="Tahoma, Segoe UI, sans-serif" font-size="14" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">۱۰۰٪ رایگان و بدون تبلیغات مزاحم</text>
+  </g>
+
+  <!-- RIGHT COLUMN -->
+  <g transform="translate(560, 75)">
+    <g transform="translate(590, 0)">
+      <rect x="-180" y="0" width="180" height="32" rx="16" fill="#0284c7" fill-opacity="0.2" stroke="#0284c7" stroke-opacity="0.4" stroke-width="1" />
+      <text x="-90" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#38bdf8" text-anchor="middle" direction="rtl">خودرو، سرویس و نگهداری وسایل</text>
+    </g>
+
+    <text x="590" y="85" font-family="Tahoma, Segoe UI, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="end" direction="rtl">سرویس‌یار</text>
+    <text x="590" y="130" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="normal" fill="#cbd5e1" text-anchor="end" direction="rtl">دفترچه ثبت و یادآوری سرویس‌های دوره‌ای خودرو</text>
+
+    <!-- 4 Features -->
+    <g transform="translate(590, 160)">
+      <g transform="translate(0, 25)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">ثبت کیلومتر و هزینه سرویس‌های دوره‌ای خودرو</text>
+      </g>
+
+      <g transform="translate(0, 85)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">یادآوری بر اساس کیلومتر یا تاریخ برای سرویس بعدی</text>
+      </g>
+
+      <g transform="translate(0, 145)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">مدیریت تاریخ انقضای بیمه‌نامه و معاینه فنی</text>
+      </g>
+
+      <g transform="translate(0, 205)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">گزارش‌گیری از کل مخارج و استهلاک خودرو</text>
+      </g>
+    </g>
+
+    <text x="590" y="495" font-family="Tahoma, Segoe UI, sans-serif" font-size="16" font-weight="normal" fill="#94a3b8" text-anchor="end" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | mhkarami97.ir</text>
+  </g>
+</svg>

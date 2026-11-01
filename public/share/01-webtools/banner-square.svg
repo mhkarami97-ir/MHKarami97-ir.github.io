@@ -1,0 +1,131 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#080c14" />
+    </linearGradient>
+
+    <radialGradient id="glowTop" cx="50%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowBottom" cx="50%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+
+    <filter id="iconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="28" flood-color="#6366f1" flood-opacity="0.5" />
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+
+    <clipPath id="iconClip">
+      <rect x="0" y="0" width="180" height="180" rx="42" ry="42" />
+    </clipPath>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bgGrad)" />
+  <rect width="1080" height="1080" fill="url(#glowTop)" />
+  <rect width="1080" height="1080" fill="url(#glowBottom)" />
+
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1.2">
+    <line x1="180" y1="0" x2="180" y2="1080" />
+    <line x1="360" y1="0" x2="360" y2="1080" />
+    <line x1="540" y1="0" x2="540" y2="1080" />
+    <line x1="720" y1="0" x2="720" y2="1080" />
+    <line x1="900" y1="0" x2="900" y2="1080" />
+    <line x1="0" y1="180" x2="1080" y2="180" />
+    <line x1="0" y1="360" x2="1080" y2="360" />
+    <line x1="0" y1="540" x2="1080" y2="540" />
+    <line x1="0" y1="720" x2="1080" y2="720" />
+    <line x1="0" y1="900" x2="1080" y2="900" />
+  </g>
+
+  <rect x="36" y="36" width="1008" height="1008" rx="36" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- Top Badge -->
+  <g transform="translate(540, 85)">
+    <rect x="-170" y="-22" width="340" height="44" rx="22" fill="#ffffff" fill-opacity="0.07" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" />
+    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#38bdf8" text-anchor="middle" direction="rtl">📱 نسخه اندروید | کافه بازار</text>
+  </g>
+
+  <!-- App Icon -->
+  <g transform="translate(450, 135)" filter="url(#iconGlow)">
+    <rect x="-4" y="-4" width="188" height="188" rx="46" fill="none" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="3" />
+    <g clip-path="url(#iconClip)">
+      <image href="data:image/png;base64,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" width="180" height="180" preserveAspectRatio="xMidYMid slice" />
+    </g>
+  </g>
+
+  <!-- App Title -->
+  <text x="540" y="375" font-family="Tahoma, Segoe UI, sans-serif" font-size="54" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">جعبه ابزار</text>
+  
+  <!-- Category Badge -->
+  <g transform="translate(540, 420)">
+    <rect x="-140" y="-18" width="280" height="36" rx="18" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-opacity="0.4" stroke-width="1" />
+    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#38bdf8" text-anchor="middle" direction="rtl">ابزارهای کاربردی و وب</text>
+  </g>
+
+  <!-- Slogan -->
+  <text x="540" y="485" font-family="Tahoma, Segoe UI, sans-serif" font-size="22" font-weight="normal" fill="#cbd5e1" text-anchor="middle" direction="rtl">مجموعه ابزارهای همه‌کاره، آفلاین و سریع در جیب شما</text>
+
+  <!-- 4 Feature Cards (Stacked Vertically, 800px width - zero overflow, perfect fit) -->
+  <g transform="translate(140, 520)">
+    <!-- Feature 1 -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#6366f1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">ابزارهای کاربردی متن، تاریخ و زمان</text>
+    </g>
+
+    <!-- Feature 2 -->
+    <g transform="translate(0, 78)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#6366f1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">مبدل پیشرفته واحدها، ارزها و محاسبات</text>
+    </g>
+
+    <!-- Feature 3 -->
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#6366f1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">ابزارهای برنامه‌نویسی، هش و رمزنگاری</text>
+    </g>
+
+    <!-- Feature 4 -->
+    <g transform="translate(0, 234)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#6366f1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">کاملاً آفلاین، بسیار سبک و بدون تبلیغات</text>
+    </g>
+  </g>
+
+  <!-- CTA Download Button -->
+  <g transform="translate(540, 895)">
+    <rect x="-240" y="-36" width="480" height="72" rx="36" fill="url(#primaryGrad)" />
+    <g transform="translate(160, 0)">
+      <circle cx="0" cy="0" r="18" fill="#ffffff" fill-opacity="0.25" />
+      <path d="M-6 -4 L0 2 L6 -4 M0 -6 L0 2 M-8 6 L8 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود رایگان از کافه بازار</text>
+  </g>
+
+  <!-- Author tag -->
+  <text x="540" y="995" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | @mhkarami97</text>
+</svg>
