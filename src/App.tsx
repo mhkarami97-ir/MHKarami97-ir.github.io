@@ -2,17 +2,33 @@ import { useEffect, useState, useCallback } from 'react';
 import GitProfile from './components/gitprofile';
 import PrivacyPolicy from './components/privacy-policy';
 import ProductDetail from './components/product-detail';
+import ContactPage from './components/contact-page';
 
-function parseRoute(): { view: 'home' | 'privacy' | 'product'; slug?: string } {
+function parseRoute(): {
+  view: 'home' | 'privacy' | 'contact' | 'product';
+  slug?: string;
+} {
   if (typeof window === 'undefined') return { view: 'home' };
 
   const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
   const searchParams = new URLSearchParams(window.location.search);
 
-  // Check query param e.g. ?p=mhk.webtools
+  // Check query param e.g. ?p=mhk.webtools or ?p=contact (from 404.html redirect)
   const queryP = searchParams.get('p');
   if (queryP) {
+    const normalizedP = queryP.toLowerCase().replace(/\.html$/, '');
+    if (normalizedP === 'contact') {
+      return { view: 'contact' };
+    }
+    if (normalizedP === 'privacy') {
+      return { view: 'privacy' };
+    }
     return { view: 'product', slug: queryP };
+  }
+
+  // Check contact
+  if (pathname === '/contact' || pathname === '/contact.html') {
+    return { view: 'contact' };
   }
 
   // Check privacy
@@ -69,8 +85,14 @@ export function App({ config }: { config: Config }) {
       const href = target.getAttribute('href');
       if (!href) return;
 
-      // Handle internal product links or home link
-      if (href === '/' || href === '/privacy' || href.startsWith('/p/')) {
+      // Handle internal product links, contact, privacy, or home link
+      if (
+        href === '/' ||
+        href === '/privacy' ||
+        href === '/contact' ||
+        href.startsWith('/contact?') ||
+        href.startsWith('/p/')
+      ) {
         e.preventDefault();
         navigate(href);
       }
@@ -79,6 +101,16 @@ export function App({ config }: { config: Config }) {
     document.addEventListener('click', handleClick);
     return () => document.removeEventListener('click', handleClick);
   }, [navigate]);
+
+  if (route.view === 'contact') {
+    return (
+      <ContactPage
+        onNavigateHome={() => navigate('/')}
+        ownerEmail={config.social?.email}
+        ownerTelegram={config.social?.telegram}
+      />
+    );
+  }
 
   if (route.view === 'privacy') {
     return <PrivacyPolicy />;

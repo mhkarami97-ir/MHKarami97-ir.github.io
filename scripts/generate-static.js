@@ -51,6 +51,12 @@ const sitemapUrls = [
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>`,
+  `  <url>
+    <loc>https://mhkarami97.ir/contact</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`,
 ];
 
 for (const p of products) {

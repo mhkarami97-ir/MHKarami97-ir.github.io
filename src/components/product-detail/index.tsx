@@ -816,7 +816,15 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
           )}
 
           {/* Footer Bar - Address URL Removed */}
-          <footer className="text-center text-xs text-base-content/60 py-8">
+          <footer className="text-center text-xs text-base-content/60 py-8 space-y-3">
+            <div>
+              <a
+                href={`/contact?category=bug&title=${encodeURIComponent(`گزارش مشکل یا پیشنهاد درباره ${product.name}`)}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-base-100 border border-base-300 hover:border-primary/40 hover:text-primary font-semibold transition-colors shadow-sm"
+              >
+                <span>گزارش مشکل یا پیشنهاد قابلیت جدید برای این محصول</span>
+              </a>
+            </div>
             <p>
               طراحی و توسعه با ❤️ توسط{' '}
               <a
