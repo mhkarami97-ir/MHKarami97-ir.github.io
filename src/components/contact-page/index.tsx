@@ -456,7 +456,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
         } else {
           payload.image_info = `${processedImage.fileName} (${processedImage.width}x${processedImage.height}, ${formatBytes(processedImage.compressedSize)})`;
           payload.image_base64 = processedImage.base64DataUrl;
-          imageSummary = `فشرده‌شده به Base64 (${formatBytes(processedImage.compressedSize)})`;
+          imageSummary = `تصویر پیوست شد (${formatBytes(processedImage.compressedSize)})`;
         }
       }
 
@@ -875,8 +875,8 @@ const ContactPage: React.FC<ContactPageProps> = ({
                                 کنید
                               </p>
                               <p className="text-xs text-base-content/65">
-                                فشرده‌سازی خودکار به Base64 • امکان Paste با
-                                Ctrl+V • فرمت PNG, JPG, WebP
+                                بهینه‌سازی خودکار تصویر • امکان Paste با Ctrl+V
+                                • فرمت PNG, JPG, WebP
                               </p>
                             </div>
                           </div>
