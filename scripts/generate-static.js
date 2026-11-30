@@ -535,13 +535,81 @@ ${sitemapUrls.join('\n')}
 `;
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+const subdomainSitemaps = [
+  'https://mhkarami97.ir/sitemap.xml',
+  'https://ai.mhkarami97.ir/sitemap.xml',
+  'https://ai-tools.mhkarami97.ir/sitemap.xml',
+  'https://blog.mhkarami97.ir/sitemap.xml',
+  'https://book.mhkarami97.ir/sitemap.xml',
+  'https://buy.mhkarami97.ir/sitemap.xml',
+  'https://calender.mhkarami97.ir/sitemap.xml',
+  'https://checklist.mhkarami97.ir/sitemap.xml',
+  'https://chista.mhkarami97.ir/sitemap.xml',
+  'https://economy.mhkarami97.ir/sitemap.xml',
+  'https://english.mhkarami97.ir/sitemap.xml',
+  'https://event.mhkarami97.ir/sitemap.xml',
+  'https://experience.mhkarami97.ir/sitemap.xml',
+  'https://f1.mhkarami97.ir/sitemap.xml',
+  'https://film.mhkarami97.ir/sitemap.xml',
+  'https://finance.mhkarami97.ir/sitemap.xml',
+  'https://game.mhkarami97.ir/sitemap.xml',
+  'https://ghazal.mhkarami97.ir/sitemap.xml',
+  'https://habit.mhkarami97.ir/sitemap.xml',
+  'https://health.mhkarami97.ir/sitemap.xml',
+  'https://learn.mhkarami97.ir/sitemap.xml',
+  'https://link.mhkarami97.ir/sitemap.xml',
+  'https://list.mhkarami97.ir/sitemap.xml',
+  'https://memory.mhkarami97.ir/sitemap.xml',
+  'https://motogp.mhkarami97.ir/sitemap.xml',
+  'https://music.mhkarami97.ir/sitemap.xml',
+  'https://nerkh.mhkarami97.ir/sitemap.xml',
+  'https://period.mhkarami97.ir/sitemap.xml',
+  'https://person.mhkarami97.ir/sitemap.xml',
+  'https://poem.mhkarami97.ir/sitemap.xml',
+  'https://politic.mhkarami97.ir/sitemap.xml',
+  'https://safar.mhkarami97.ir/sitemap.xml',
+  'https://school.mhkarami97.ir/sitemap.xml',
+  'https://science.mhkarami97.ir/sitemap.xml',
+  'https://sentence.mhkarami97.ir/sitemap.xml',
+  'https://service.mhkarami97.ir/sitemap.xml',
+  'https://shekaste.mhkarami97.ir/sitemap.xml',
+  'https://sport.mhkarami97.ir/sitemap.xml',
+  'https://tarfand.mhkarami97.ir/sitemap.xml',
+  'https://task.mhkarami97.ir/sitemap.xml',
+  'https://teach.mhkarami97.ir/sitemap.xml',
+  'https://tour.mhkarami97.ir/sitemap.xml',
+  'https://travel.mhkarami97.ir/sitemap.xml',
+  'https://trick.mhkarami97.ir/sitemap.xml',
+  'https://trip.mhkarami97.ir/sitemap.xml',
+  'https://video.mhkarami97.ir/sitemap.xml',
+  'https://weather.mhkarami97.ir/sitemap.xml',
+];
+
+const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${subdomainSitemaps
+  .map(
+    (loc) => `  <sitemap>
+    <loc>${loc}</loc>
+  </sitemap>`,
+  )
+  .join('\n')}
+</sitemapindex>
+`;
+fs.writeFileSync(
+  path.join(publicDir, 'sitemap-subdomains.xml'),
+  sitemapIndexXml,
+  'utf-8',
+);
+
 const robotsTxt = `User-agent: *
 Allow: /
 
 Sitemap: https://mhkarami97.ir/sitemap.xml
+Sitemap: https://mhkarami97.ir/sitemap-subdomains.xml
 `;
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 
 console.log(
-  '[generate-static] Successfully generated static pages, sitemap.xml, and robots.txt',
+  '[generate-static] Successfully generated static pages, sitemap.xml, sitemap-subdomains.xml, and robots.txt',
 );

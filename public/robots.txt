@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mhkarami97.ir/sitemap.xml
+Sitemap: https://mhkarami97.ir/sitemap-subdomains.xml
