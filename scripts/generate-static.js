@@ -36,24 +36,24 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-const today = new Date().toISOString().split('T')[0];
+const lastModDate = process.env.SITEMAP_LASTMOD || '2026-11-30';
 
 const sitemapUrls = [
   `  <url>
     <loc>https://mhkarami97.ir/</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastModDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>`,
   `  <url>
     <loc>https://mhkarami97.ir/privacy</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastModDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>`,
   `  <url>
     <loc>https://mhkarami97.ir/contact</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastModDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`,
@@ -82,6 +82,8 @@ for (const p of products) {
     description: p.shortDescription || p.fullDescription,
     image: ogImage,
     url: canonicalUrl,
+    inLanguage: 'fa',
+    isAccessibleForFree: true,
     applicationCategory: p.category,
     operatingSystem:
       p.type === 'app'
@@ -91,6 +93,7 @@ for (const p of products) {
           : 'Cross-platform',
     author: {
       '@type': 'Person',
+      '@id': 'https://mhkarami97.ir/#person',
       name: 'Mohammad Hossein Karami',
       url: 'https://mhkarami97.ir',
     },
@@ -296,7 +299,7 @@ for (const p of products) {
     <meta name="description" content="${metaDesc}" />
     <meta name="keywords" content="${escapeHtml(p.tags?.join(', ') || p.name)}" />
     <meta name="author" content="محمد حسین کرمی | Mohammad Hossein Karami" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${canonicalUrl}" />
 
     <!-- Open Graph / Facebook -->
@@ -305,6 +308,7 @@ for (const p of products) {
     <meta property="og:title" content="${escapedTitle}" />
     <meta property="og:description" content="${metaDesc}" />
     <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:alt" content="${escapedTitle}" />
     <meta property="og:site_name" content="محمد حسین کرمی" />
     <meta property="og:locale" content="fa_IR" />
 
@@ -314,6 +318,7 @@ for (const p of products) {
     <meta name="twitter:title" content="${escapedTitle}" />
     <meta name="twitter:description" content="${metaDesc}" />
     <meta name="twitter:image" content="${ogImage}" />
+    <meta name="twitter:image:alt" content="${escapedTitle}" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -510,7 +515,6 @@ for (const p of products) {
         </footer>
       </div>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>`;
 
@@ -518,7 +522,7 @@ for (const p of products) {
 
   sitemapUrls.push(`  <url>
     <loc>${canonicalUrl}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastModDate}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`);

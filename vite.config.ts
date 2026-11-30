@@ -1,8 +1,91 @@
-import { defineConfig } from 'vite';
+import fs from 'fs';
+import path from 'path';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import CONFIG from './gitprofile.config';
 import { createHtmlPlugin } from 'vite-plugin-html';
+
+/**
+ * Generates dist/contact/index.html from the built dist/index.html so that
+ * /contact (advertised in sitemap.xml) responds with HTTP 200, route-specific
+ * metadata, and full React hydration instead of falling back to 404.html.
+ */
+function contactStaticPagePlugin(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'contact-static-page',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const indexHtmlPath = path.join(outDir, 'index.html');
+      if (!fs.existsSync(indexHtmlPath)) return;
+      let html = fs.readFileSync(indexHtmlPath, 'utf-8');
+      const contactTitle = 'تماس با من و گزارش مشکل | محمد حسین کرمی';
+      const contactDesc =
+        'فرم تماس، گزارش باگ، پیشنهاد ویژگی جدید و درخواست همکاری با محمد حسین کرمی.';
+      const contactUrl = 'https://mhkarami97.ir/contact';
+      const contactSchema = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        url: contactUrl,
+        name: contactTitle,
+        description: contactDesc,
+        inLanguage: 'fa',
+        mainEntity: { '@id': 'https://mhkarami97.ir/#person' },
+      });
+
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${contactTitle}</title>`)
+        .replace(
+          /<meta name="title" content="[^"]*"\s*\/?>/,
+          `<meta name="title" content="${contactTitle}" />`,
+        )
+        .replace(
+          /<meta name="description" content="[^"]*"\s*\/?>/,
+          `<meta name="description" content="${contactDesc}" />`,
+        )
+        .replace(
+          /<link rel="canonical" href="[^"]*"\s*\/?>/,
+          `<link rel="canonical" href="${contactUrl}" />`,
+        )
+        .replace(
+          /<meta property="og:url" content="[^"]*"\s*\/?>/,
+          `<meta property="og:url" content="${contactUrl}" />`,
+        )
+        .replace(
+          /<meta property="og:title" content="[^"]*"\s*\/?>/,
+          `<meta property="og:title" content="${contactTitle}" />`,
+        )
+        .replace(
+          /<meta property="og:description" content="[^"]*"\s*\/?>/,
+          `<meta property="og:description" content="${contactDesc}" />`,
+        )
+        .replace(
+          /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:title" content="${contactTitle}" />`,
+        )
+        .replace(
+          /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:description" content="${contactDesc}" />`,
+        )
+        .replace(
+          /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+          `<script type="application/ld+json">${contactSchema}</script>`,
+        )
+        .replace(
+          /<div id="root">[\s\S]*?<\/div>/,
+          `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><h1>${contactTitle}</h1><p>${contactDesc}</p><p><a href="/">بازگشت به صفحه اصلی</a></p></main></div>`,
+        );
+
+      const contactDir = path.join(outDir, 'contact');
+      fs.mkdirSync(contactDir, { recursive: true });
+      fs.writeFileSync(path.join(contactDir, 'index.html'), html, 'utf-8');
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -18,6 +101,7 @@ export default defineConfig({
         },
       },
     }),
+    contactStaticPagePlugin(),
     ...(CONFIG.enablePWA
       ? [
           VitePWA({
@@ -27,9 +111,11 @@ export default defineConfig({
             },
             includeAssets: ['logo.png'],
             manifest: {
-              name: 'Portfolio',
-              short_name: 'Portfolio',
-              description: 'Personal Portfolio',
+              name: CONFIG.seo.title,
+              short_name: 'mhkarami97',
+              description: CONFIG.seo.description,
+              lang: 'fa',
+              dir: 'rtl',
               icons: [
                 {
                   src: 'logo.png',
