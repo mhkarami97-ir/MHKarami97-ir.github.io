@@ -78,13 +78,8 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
           <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
             <a href="https://magic.mhkarami97.ir/">Magic Box</a>
           </div>
-          <div className="mt-3">
-            <a
-              href="/contact"
-              className="btn btn-primary btn-sm rounded-full px-4 text-xs font-semibold shadow-sm"
-            >
-              تماس و گزارش مشکل
-            </a>
+          <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
+            <a href="/contact">تماس با ما</a>
           </div>
         </div>
         {resumeFileUrl &&

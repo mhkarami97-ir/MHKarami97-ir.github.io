@@ -137,7 +137,7 @@ const ExternalProjectCard = ({
               <div className="card-body rtl">
                 <div className="mx-3 flex items-center justify-between mb-2"></div>
                 <div className="col-span-2">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-2 gap-3 md:gap-6">
                     {loading ? renderSkeleton() : renderExternalProjects()}
                   </div>
                 </div>
