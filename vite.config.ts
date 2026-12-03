@@ -87,6 +87,82 @@ function contactStaticPagePlugin(): Plugin {
   };
 }
 
+function resumeStaticPagePlugin(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'resume-static-page',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const indexHtmlPath = path.join(outDir, 'index.html');
+      if (!fs.existsSync(indexHtmlPath)) return;
+      let html = fs.readFileSync(indexHtmlPath, 'utf-8');
+      const resumeTitle = 'رزومه محمد حسین کرمی | Senior Software Engineer';
+      const resumeDesc =
+        'رزومه محمد حسین کرمی، برنامه‌نویس ارشد نرم‌افزار و توسعه‌دهنده فول‌استک .NET؛ سابقه رهبری تیم، معماری نرم‌افزار و ساخت محصولات وب.';
+      const resumeUrl = 'https://mhkarami97.ir/resume';
+      const resumeSchema = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: resumeUrl,
+        name: resumeTitle,
+        description: resumeDesc,
+        inLanguage: 'fa',
+        mainEntity: { '@id': 'https://mhkarami97.ir/#person' },
+      });
+
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${resumeTitle}</title>`)
+        .replace(
+          /<meta name="title" content="[^"]*"\s*\/?>/,
+          `<meta name="title" content="${resumeTitle}" />`,
+        )
+        .replace(
+          /<meta name="description" content="[^"]*"\s*\/?>/,
+          `<meta name="description" content="${resumeDesc}" />`,
+        )
+        .replace(
+          /<link rel="canonical" href="[^"]*"\s*\/?>/,
+          `<link rel="canonical" href="${resumeUrl}" />`,
+        )
+        .replace(
+          /<meta property="og:url" content="[^"]*"\s*\/?>/,
+          `<meta property="og:url" content="${resumeUrl}" />`,
+        )
+        .replace(
+          /<meta property="og:title" content="[^"]*"\s*\/?>/,
+          `<meta property="og:title" content="${resumeTitle}" />`,
+        )
+        .replace(
+          /<meta property="og:description" content="[^"]*"\s*\/?>/,
+          `<meta property="og:description" content="${resumeDesc}" />`,
+        )
+        .replace(
+          /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:title" content="${resumeTitle}" />`,
+        )
+        .replace(
+          /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:description" content="${resumeDesc}" />`,
+        )
+        .replace(
+          /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+          `<script type="application/ld+json">${resumeSchema}</script>`,
+        )
+        .replace(
+          /<div id="root">[\s\S]*?<\/div>/,
+          `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><h1>${resumeTitle}</h1><p>${resumeDesc}</p><p><a href="/">بازگشت به صفحه اصلی</a></p></main></div>`,
+        );
+
+      const resumeDir = path.join(outDir, 'resume');
+      fs.mkdirSync(resumeDir, { recursive: true });
+      fs.writeFileSync(path.join(resumeDir, 'index.html'), html, 'utf-8');
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   base: CONFIG.base || '/',
@@ -102,6 +178,7 @@ export default defineConfig({
       },
     }),
     contactStaticPagePlugin(),
+    resumeStaticPagePlugin(),
     ...(CONFIG.enablePWA
       ? [
           VitePWA({

@@ -3,9 +3,10 @@ import GitProfile from './components/gitprofile';
 import PrivacyPolicy from './components/privacy-policy';
 import ProductDetail from './components/product-detail';
 import ContactPage from './components/contact-page';
+import ResumePage from './components/resume-page';
 
 function parseRoute(): {
-  view: 'home' | 'privacy' | 'contact' | 'product';
+  view: 'home' | 'privacy' | 'contact' | 'product' | 'resume';
   slug?: string;
 } {
   if (typeof window === 'undefined') return { view: 'home' };
@@ -23,12 +24,20 @@ function parseRoute(): {
     if (normalizedP === 'privacy') {
       return { view: 'privacy' };
     }
+    if (normalizedP === 'resume') {
+      return { view: 'resume' };
+    }
     return { view: 'product', slug: queryP };
   }
 
   // Check contact
   if (pathname === '/contact' || pathname === '/contact.html') {
     return { view: 'contact' };
+  }
+
+  // Check resume
+  if (pathname === '/resume' || pathname === '/resume.html') {
+    return { view: 'resume' };
   }
 
   // Check privacy
@@ -90,6 +99,7 @@ export function App({ config }: { config: Config }) {
         href === '/' ||
         href === '/privacy' ||
         href === '/contact' ||
+        href === '/resume' ||
         href.startsWith('/contact?') ||
         href.startsWith('/p/')
       ) {
@@ -114,6 +124,10 @@ export function App({ config }: { config: Config }) {
 
   if (route.view === 'privacy') {
     return <PrivacyPolicy />;
+  }
+
+  if (route.view === 'resume') {
+    return <ResumePage config={config} onNavigateHome={() => navigate('/')} />;
   }
 
   if (route.view === 'product' && route.slug) {
