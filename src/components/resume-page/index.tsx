@@ -13,7 +13,6 @@ import {
   FaLinkedin,
   FaMapMarkerAlt,
   FaPrint,
-  FaTelegramPlane,
 } from 'react-icons/fa';
 import './resume.css';
 
@@ -83,13 +82,6 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
           href: `mailto:${social.email}`,
         }
       : null,
-    social?.telegram
-      ? {
-          icon: <FaTelegramPlane />,
-          label: `@${social.telegram.replace(/^@/, '')}`,
-          href: `https://t.me/${social.telegram.replace(/^@/, '')}`,
-        }
-      : null,
     social?.linkedin
       ? {
           icon: <FaLinkedin />,
@@ -115,19 +107,19 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
   );
 
   const products = [
-    ...(ghazalApp ? [{ ...ghazalApp, type: 'اپلیکیشن' }] : []),
+    ...(ghazalApp ? [{ ...ghazalApp, name: 'ghazal', type: 'اپلیکیشن' }] : []),
     ...(aiMeetExtension ? [{ ...aiMeetExtension, type: 'افزونه مرورگر' }] : []),
     ...(config.software?.items || [])
       .slice(0, 2)
       .map((item) => ({ ...item, type: 'نرم‌افزار' })),
     ...(config.nuget?.items || [])
       .slice(0, 2)
-      .map((item) => ({ ...item, type: 'پکیج NuGet' })),
+      .map((item) => ({ ...item, type: 'پکیج' })),
   ].slice(0, 6);
 
   const stats = [
     { value: config.apps?.items?.length || 0, label: 'وب‌اپلیکیشن' },
-    { value: config.nuget?.items?.length || 0, label: 'پکیج NuGet' },
+    { value: config.nuget?.items?.length || 0, label: 'پکیج' },
     {
       value: config.browserExtensions?.items?.length || 0,
       label: 'افزونه مرورگر',

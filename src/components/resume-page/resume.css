@@ -671,7 +671,7 @@ body.resume-body-host {
 @media print {
   html,
   body.resume-body-host {
-    width: 210mm;
+    width: 100%;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
@@ -684,7 +684,7 @@ body.resume-body-host {
 
   .resume-root {
     display: block;
-    width: 210mm;
+    width: 100%;
     min-height: 0;
     margin: 0;
     padding: 0;
@@ -696,9 +696,9 @@ body.resume-body-host {
   }
 
   .resume-page {
-    width: 210mm;
+    width: 100%;
     max-width: none;
-    min-height: 297mm;
+    min-height: 0;
     margin: 0;
     padding: 11mm 12mm 9mm;
     border: 0;
