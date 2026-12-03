@@ -33,7 +33,7 @@ const EXPERIENCE_HIGHLIGHTS: Record<string, string> = {
   'Team Lead': 'رهبری تیم توسعه، برنامه‌ریزی و تحویل پروژه‌های نرم‌افزاری.',
   'Backend Developer':
     'طراحی و پیاده‌سازی APIها و سرویس‌های بک‌اند با .NET و SQL Server.',
-  FullStack: 'توسعه پایان‌به‌پایان پروژه‌های وب برای مشتریان.',
+  FullStack: 'توسعه از ابتدا تا انتها پروژه‌های وب برای مشتریان.',
 };
 
 const DEGREE_LABELS: Record<string, string> = {
