@@ -1,4 +1,4 @@
-body.resume-body {
+body.resume-body-host {
   margin: 0;
   background: #eef0f6;
 }
@@ -13,6 +13,9 @@ body.resume-body {
   --resume-accent-soft: #f4f1ff;
   --resume-accent-ink: #5834d8;
   --resume-paper: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-height: 100vh;
   box-sizing: border-box;
   padding: 26px 16px 56px;
@@ -667,19 +670,20 @@ body.resume-body {
 
 @media print {
   html,
-  body.resume-body {
+  body.resume-body-host {
     width: 210mm;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
   }
 
-  body.resume-body {
+  body.resume-body-host {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .resume-root {
+    display: block;
     width: 210mm;
     min-height: 0;
     margin: 0;

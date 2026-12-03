@@ -5,7 +5,6 @@ import {
   FaBriefcase,
   FaCode,
   FaEnvelope,
-  FaExternalLinkAlt,
   FaGithub,
   FaGlobe,
   FaGraduationCap,
@@ -137,10 +136,10 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
   ];
 
   useEffect(() => {
-    document.body.classList.add('resume-body');
+    document.body.classList.add('resume-body-host');
 
     return () => {
-      document.body.classList.remove('resume-body');
+      document.body.classList.remove('resume-body-host');
     };
   }, []);
 
@@ -182,7 +181,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <span>بازگشت</span>
             </a>
 
-            <span className="resume-toolbar-hint">روزمه</span>
+            <span className="resume-toolbar-hint">رزومه</span>
 
             <button
               type="button"
@@ -284,7 +283,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                           </p>
                         </div>
                         <span className="resume-experience-time">
-                          {faYear(experience.from)} — {faYear(experience.to)}
+                          {faYear(experience.from)} - {faYear(experience.to)}
                         </span>
                       </div>
 
@@ -325,7 +324,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                         </h3>
                       </div>
                       <span className="resume-education-time">
-                        {faYear(education.from)} — {faYear(education.to)}
+                        {faYear(education.from)} - {faYear(education.to)}
                       </span>
                     </div>
                   ))}
@@ -389,7 +388,6 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                           </span>
                           <span className="resume-product-meta">
                             {product.type}
-                            <FaExternalLinkAlt />
                           </span>
                         </a>
                       </li>
