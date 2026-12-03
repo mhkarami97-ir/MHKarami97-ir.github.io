@@ -189,7 +189,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
         <article className="resume-page">
           <header className="resume-header">
             <div className="resume-header-text">
-              <p className="resume-kicker">رزومه حرفه‌ای</p>
+              <p className="resume-kicker">رزومه</p>
               <h1 className="resume-name">{name}</h1>
               <p className="resume-role">
                 برنامه‌نویس ارشد نرم‌افزار
@@ -198,8 +198,8 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               </p>
               <p className="resume-summary">
                 برنامه‌نویس ارشد با بیش از هشت سال تجربه در طراحی، توسعه و
-                نگهداری سیستم‌های وب و محصولات دیجیتال. متخصص .NET/C#، SQL و
-                فرانت‌اند مدرن (Angular و Vue.js) با تجربه رهبری تیم فنی و ساخت
+                نگهداری سیستم‌های وب و محصولات دیجیتال. متخصص NET/C#، SQL و
+                فرانت‌اند مدرن با Angular و Vue.js با تجربه رهبری تیم فنی و ساخت
                 ده‌ها وب‌اپلیکیشن، پکیج متن‌باز و ابزار کاربردی.
               </p>
 

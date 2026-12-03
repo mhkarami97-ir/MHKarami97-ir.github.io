@@ -538,7 +538,16 @@ const CONFIG = {
   resume: {
     fileUrl: '',
   },
-  skills: ['.NET/C#', 'SQL', 'Angular', 'VueJs', 'Leadership'],
+  skills: [
+    'NET/CSharp',
+    'SQL',
+    'Angular',
+    'VueJs',
+    'JavaScript',
+    'Docker',
+    'Git',
+    'Leadership',
+  ],
   experiences: [
     {
       company: 'FreeLancer',
