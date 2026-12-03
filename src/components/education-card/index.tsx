@@ -13,22 +13,25 @@ const ListItem = ({
 }) => (
   <li className="mb-5 mr-4">
     <div
-          className="absolute w-2 h-2 bg-primary rounded-full border border-primary mt-1.5"
-          style={{ right: '-4.5px' }}
-        ></div>
+      className="absolute w-2 h-2 bg-primary rounded-full border border-primary mt-1.5"
+      style={{ right: '-4.5px' }}
+    ></div>
     <div className="my-0.5 text-xs">{time}</div>
     <h3 className="font-semibold">{degree}</h3>
     <div className="mb-4 font-normal">{institution}</div>
   </li>
 );
 
-const EducationCard = ({ educations, loading }: {
+const EducationCard = ({
+  educations,
+  loading,
+}: {
   educations: SanitizedEducation[];
   loading: boolean;
 }) => {
   const renderSkeleton = () => {
-    var array = [];
-    for (var index = 0; index < 2; index++) {
+    const array = [];
+    for (let index = 0; index < 2; index++) {
       array.push(
         <ListItem
           key={index}
@@ -59,14 +62,16 @@ const EducationCard = ({ educations, loading }: {
         </div>
         <div className="text-base-content text-opacity-60">
           <ol className="relative border-r border-base-300 border-opacity-30 my-2 mx-4">
-            {loading ? renderSkeleton() : educations.map((item, index) => (
-              <ListItem
-                key={index}
-                time={`${item.from} - ${item.to}`}
-                degree={item.degree}
-                institution={item.institution}
-              />
-            ))}
+            {loading
+              ? renderSkeleton()
+              : educations.map((item, index) => (
+                  <ListItem
+                    key={index}
+                    time={`${item.from} - ${item.to}`}
+                    degree={item.degree}
+                    institution={item.institution}
+                  />
+                ))}
           </ol>
         </div>
       </div>

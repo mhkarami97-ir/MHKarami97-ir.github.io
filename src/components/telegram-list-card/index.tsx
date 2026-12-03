@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import { FaTelegram } from 'react-icons/fa';
 import { skeleton, normalizeTelegramIdentifier } from '../../utils';
-import { getProductById } from '../../data/products';
+import { getProductById } from '../../data/products-en';
+import { useLanguage } from '../../i18n';
 
 type Props = {
   header: string;
@@ -70,6 +71,8 @@ const ListItem: React.FC<{
 };
 
 const TelegramListCard = ({ header, items, loading }: Props) => {
+  const { language, localizePath } = useLanguage();
+
   const renderSkeleton = () => {
     return Array.from({ length: 4 }, (_, index) => (
       <ListItem
@@ -85,8 +88,10 @@ const TelegramListCard = ({ header, items, loading }: Props) => {
   const renderItems = () => {
     return items.map((item, index) => {
       const telegramId = normalizeTelegramIdentifier(item.id);
-      const product = getProductById(telegramId);
-      const link = product ? `/p/${telegramId}` : `https://t.me/${telegramId}`;
+      const product = getProductById(telegramId, language);
+      const link = product
+        ? localizePath(`/p/${telegramId}`)
+        : `https://t.me/${telegramId}`;
 
       return (
         <ListItem

@@ -1,501 +1,1497 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mhkarami97.ir/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/privacy</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/privacy" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/privacy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/privacy" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/contact</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/contact" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/contact</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/contact" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/resume</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/resume" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/resume" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/resume</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/resume" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/resume" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.webtools</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.webtools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.webtools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.webtools" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.webtools</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.webtools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.webtools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.webtools" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.sport</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.sport" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.sport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.sport" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.sport</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.sport" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.sport" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.sport" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.calender</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.calender" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.calender" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.calender" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.calender</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.calender" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.calender" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.calender" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.shirdalmarket</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.shirdalmarket" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.shirdalmarket" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.shirdalmarket" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.shirdalmarket</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.shirdalmarket" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.shirdalmarket" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.shirdalmarket" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.finance</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.finance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.finance" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.finance</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.finance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.finance" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.task</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.task" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.task" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.task" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.task</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.task" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.task" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.task" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.chavooshan</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.chavooshan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.chavooshan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.chavooshan" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.chavooshan</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.chavooshan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.chavooshan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.chavooshan" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.zolfdota</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.zolfdota" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.zolfdota" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.zolfdota" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.zolfdota</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.zolfdota" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.zolfdota" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.zolfdota" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.dorgardoon</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.dorgardoon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.dorgardoon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.dorgardoon" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.dorgardoon</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.dorgardoon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.dorgardoon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.dorgardoon" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.checklist</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.checklist" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.checklist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.checklist" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.checklist</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.checklist" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.checklist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.checklist" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.molkrey</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.molkrey" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.molkrey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.molkrey" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.molkrey</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.molkrey" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.molkrey" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.molkrey" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.zoorvan</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.zoorvan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.zoorvan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.zoorvan" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.zoorvan</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.zoorvan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.zoorvan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.zoorvan" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.zamaanak</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.zamaanak" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.zamaanak</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.zamaanak" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.hengam</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.hengam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.hengam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.hengam" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.hengam</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.hengam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.hengam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.hengam" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.f1</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.f1" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.f1" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.f1" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.f1</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.f1" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.f1" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.f1" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.motogp</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.motogp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.motogp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.motogp" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.motogp</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.motogp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.motogp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.motogp" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.shekaste</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.shekaste" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.shekaste" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.shekaste" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.shekaste</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.shekaste" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.shekaste" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.shekaste" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.buy</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.buy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.buy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.buy" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.buy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.buy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.buy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.buy" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.service</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.service" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.service" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.service</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.service" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.service" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.period</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.period" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.period" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.period" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.period</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.period" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.period" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.period" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.safar</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.safar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.safar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.safar" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.safar</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.safar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.safar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.safar" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.school</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.school" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.school" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.school" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.school</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.school" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.school" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.school" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.nerkh</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.nerkh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.nerkh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.nerkh" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.nerkh</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.nerkh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.nerkh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.nerkh" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.health</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.health" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.health" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.health" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.health</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.health" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.health" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.health" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.weather</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.weather" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.weather" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.weather" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.weather</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.weather" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.weather" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.weather" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.english</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.english" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.english" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.english" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.english</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.english" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.english" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.english" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.memory</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.memory" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.memory" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.memory" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.memory</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.memory" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.memory" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.memory" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.ai.tools</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.ai.tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.ai.tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.ai.tools" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.ai.tools</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.ai.tools" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.ai.tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.ai.tools" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.ghazal</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.ghazal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.ghazal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.ghazal" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.ghazal</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.ghazal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.ghazal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.ghazal" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.movie</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.movie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.movie" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.movie" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.movie</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.movie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.movie" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.movie" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.habit</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.habit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.habit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.habit" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.habit</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.habit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.habit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.habit" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/crm.zamaanak</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/crm.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/crm.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/crm.zamaanak" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/crm.zamaanak</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/crm.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/crm.zamaanak" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/crm.zamaanak" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.gamebox</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.gamebox" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.gamebox" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.gamebox" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.gamebox</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.gamebox" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.gamebox" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.gamebox" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/mhk.chista</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.chista" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.chista" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.chista" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/mhk.chista</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/mhk.chista" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/mhk.chista" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/mhk.chista" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my-persian-dashboard</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my-persian-dashboard" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my-persian-dashboard" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my-persian-dashboard" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my-persian-dashboard</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my-persian-dashboard" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my-persian-dashboard" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my-persian-dashboard" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/font-changer</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/font-changer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/font-changer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/font-changer" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/font-changer</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/font-changer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/font-changer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/font-changer" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/easy-translate</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/easy-translate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/easy-translate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/easy-translate" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/easy-translate</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/easy-translate" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/easy-translate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/easy-translate" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/ai-meet</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/ai-meet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/ai-meet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/ai-meet" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/ai-meet</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/ai-meet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/ai-meet" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/ai-meet" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/EasyMultiCacheManager</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/EasyMultiCacheManager" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/EasyMultiCacheManager" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/EasyMultiCacheManager" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/EasyMultiCacheManager</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/EasyMultiCacheManager" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/EasyMultiCacheManager" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/EasyMultiCacheManager" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/EasyPersianNormalizer</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/EasyPersianNormalizer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/EasyPersianNormalizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/EasyPersianNormalizer" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/EasyPersianNormalizer</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/EasyPersianNormalizer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/EasyPersianNormalizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/EasyPersianNormalizer" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/EasyPool</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/EasyPool" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/EasyPool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/EasyPool" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/EasyPool</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/EasyPool" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/EasyPool" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/EasyPool" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/SkipList</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/SkipList" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/SkipList" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/SkipList" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/SkipList</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/SkipList" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/SkipList" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/SkipList" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/easy-persian-text-normalizer</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/easy-persian-text-normalizer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/easy-persian-text-normalizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/easy-persian-text-normalizer" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/easy-persian-text-normalizer</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/easy-persian-text-normalizer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/easy-persian-text-normalizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/easy-persian-text-normalizer" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/demystified-stack-trace-links</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/demystified-stack-trace-links" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/demystified-stack-trace-links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/demystified-stack-trace-links" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/demystified-stack-trace-links</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/demystified-stack-trace-links" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/demystified-stack-trace-links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/demystified-stack-trace-links" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/KeyFlip</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/KeyFlip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/KeyFlip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/KeyFlip" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/KeyFlip</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/KeyFlip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/KeyFlip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/KeyFlip" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/Radpa</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/Radpa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/Radpa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/Radpa" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/Radpa</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/Radpa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/Radpa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/Radpa" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/what_my_price_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/what_my_price_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/what_my_price_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/what_my_price_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/what_my_price_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/what_my_price_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/what_my_price_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/what_my_price_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_persian_fortune_telling_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_persian_fortune_telling_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_persian_fortune_telling_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_persian_fortune_telling_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_persian_fortune_telling_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_persian_fortune_telling_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_persian_fortune_telling_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_persian_fortune_telling_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_english_persian_learner_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_english_persian_learner_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_english_persian_learner_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_english_persian_learner_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_english_persian_learner_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_english_persian_learner_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_english_persian_learner_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_english_persian_learner_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_persian_poem_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_persian_poem_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_persian_poem_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_persian_poem_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_persian_poem_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_persian_poem_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_persian_poem_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_persian_poem_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_persian_date_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_persian_date_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_persian_date_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_persian_date_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_persian_date_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_persian_date_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_persian_date_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_persian_date_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/what_my_weather_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/what_my_weather_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/what_my_weather_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/what_my_weather_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/what_my_weather_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/what_my_weather_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/what_my_weather_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/what_my_weather_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_unit_convert_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_unit_convert_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_unit_convert_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_unit_convert_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_unit_convert_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_unit_convert_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_unit_convert_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_unit_convert_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_font_changer_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_font_changer_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_font_changer_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_font_changer_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_font_changer_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_font_changer_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_font_changer_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_font_changer_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/my_unknown_message_bot</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_unknown_message_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_unknown_message_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_unknown_message_bot" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/my_unknown_message_bot</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/my_unknown_message_bot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/my_unknown_message_bot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/my_unknown_message_bot" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/tarfand</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/tarfand" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/tarfand" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/tarfand" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/tarfand</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/tarfand" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/tarfand" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/tarfand" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/blog</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/blog" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/blog</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/blog" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/book</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/book" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/book" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/book" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/book</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/book" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/book" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/book" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/video</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/video" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/video" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/video</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/video" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/video" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/video" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/travel</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/travel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/travel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/travel" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/travel</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/travel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/travel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/travel" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/trip</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/trip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/trip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/trip" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/trip</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/trip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/trip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/trip" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/poem</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/poem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/poem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/poem" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/poem</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/poem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/poem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/poem" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/trick</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/trick" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/trick" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/trick" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/trick</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/trick" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/trick" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/trick" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/sentence</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/sentence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/sentence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/sentence" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/sentence</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/sentence" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/sentence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/sentence" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/link</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/link" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/link" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/link" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/link</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/link" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/link" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/link" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/event</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/event" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/event" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/event" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/event</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/event" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/event" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/event" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/film</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/film" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/film" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/film" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/film</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/film" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/film" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/film" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/experience</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/experience" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/experience" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/experience" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/experience</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/experience" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/experience" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/experience" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/learn</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/learn" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/learn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/learn" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/learn</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/learn" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/learn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/learn" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/dictionary</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/dictionary" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/dictionary" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/dictionary" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/dictionary</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/dictionary" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/dictionary" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/dictionary" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/algorithm</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/algorithm" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/algorithm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/algorithm" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/algorithm</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/algorithm" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/algorithm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/algorithm" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/list</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/list" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/list" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/list" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/list</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/list" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/list" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/list" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/prompt</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/prompt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/prompt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/prompt" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/prompt</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/prompt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/prompt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/prompt" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/date</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/date" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/date" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/date" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/date</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/date" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/date" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/date" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/teach</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/teach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/teach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/teach" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/teach</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/teach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/teach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/teach" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/economy</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/economy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/economy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/economy" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/economy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/economy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/economy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/economy" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/politic</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/politic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/politic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/politic" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/politic</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/politic" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/politic" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/politic" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/science</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/science" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/science" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/science" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/science</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/science" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/science" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/science" />
   </url>
   <url>
     <loc>https://mhkarami97.ir/p/person</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/person" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/person" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/person" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/p/person</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/p/person" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/p/person" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/p/person" />
   </url>
 </urlset>

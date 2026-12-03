@@ -14,6 +14,8 @@ import {
   FaMapMarkerAlt,
   FaPrint,
 } from 'react-icons/fa';
+import { stripLanguagePrefix, useLanguage } from '../../i18n';
+import LanguageSwitcher from '../language-switcher';
 import './resume.css';
 
 type ResumePageProps = {
@@ -27,53 +29,56 @@ type ContactItem = {
   href?: string;
 };
 
-const EXPERIENCE_HIGHLIGHTS: Record<string, string> = {
-  'Senior Software Engineer':
-    'معماری و توسعه سامانه‌های سازمانی، ارتقای کیفیت کد و هدایت فنی تیم محصول.',
-  'Team Lead': 'رهبری تیم توسعه، برنامه‌ریزی و تحویل پروژه‌های نرم‌افزاری.',
-  'Backend Developer':
-    'طراحی و پیاده‌سازی APIها و سرویس‌های بک‌اند با .NET و SQL Server.',
-  FullStack: 'توسعه از ابتدا تا انتها پروژه‌های وب برای مشتریان.',
+const EXPERIENCE_HIGHLIGHT_KEYS: Record<string, string> = {
+  'Senior Software Engineer': 'resume.highlight.senior',
+  'Team Lead': 'resume.highlight.lead',
+  'Backend Developer': 'resume.highlight.backend',
+  FullStack: 'resume.highlight.fullstack',
 };
 
-const DEGREE_LABELS: Record<string, string> = {
-  Bachelor: 'کارشناسی',
-  Master: 'کارشناسی ارشد',
-  PhD: 'دکتری',
+const DEGREE_KEYS: Record<string, string> = {
+  Bachelor: 'resume.bachelor',
+  Master: 'resume.master',
+  PhD: 'resume.phd',
 };
 
-const FIELD_LABELS: Record<string, string> = {
-  'Computer Engineer': 'مهندسی کامپیوتر',
-  'Computer Engineering': 'مهندسی کامپیوتر',
-  'Software Engineer': 'مهندسی نرم‌افزار',
-  'Software Engineering': 'مهندسی نرم‌افزار',
+const FIELD_KEYS: Record<string, string> = {
+  'Computer Engineer': 'resume.computerEngineering',
+  'Computer Engineering': 'resume.computerEngineering',
+  'Software Engineer': 'resume.softwareEngineering',
+  'Software Engineering': 'resume.softwareEngineering',
 };
-
-const faNumber = (value: number): string =>
-  new Intl.NumberFormat('fa-IR').format(value);
 
 const JALALI_YEAR_OFFSET = 621;
 
-const faYear = (value: string): string => {
-  if (value === 'Present') return 'تا کنون';
-  if (!/^\d+$/.test(value)) return value;
-
-  return new Intl.NumberFormat('fa-IR', { useGrouping: false }).format(
-    Number(value) - JALALI_YEAR_OFFSET,
-  );
-};
-
 const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
+  const { language, dir, t, localizePath } = useLanguage();
   const social = config.social;
-  const name = config.seo?.title?.split('|')[0]?.trim() || 'محمد حسین کرمی';
+  const name =
+    config.seo?.title?.split('|')[0]?.trim() ||
+    (language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی');
   const skills = config.skills || [];
   const experiences = config.experiences || [];
   const educations = config.educations || [];
 
+  const formatNumber = (value: number): string =>
+    new Intl.NumberFormat(language === 'en' ? 'en-US' : 'fa-IR').format(value);
+
+  const formatYear = (value: string): string => {
+    if (value === 'Present') return t('resume.present');
+    if (!/^\d+$/.test(value)) return value;
+
+    if (language === 'en') return value;
+
+    return new Intl.NumberFormat('fa-IR', { useGrouping: false }).format(
+      Number(value) - JALALI_YEAR_OFFSET,
+    );
+  };
+
   const contacts: ContactItem[] = [
     {
       icon: <FaMapMarkerAlt />,
-      label: 'تهران، ایران',
+      label: t('resume.location'),
     },
     social?.email
       ? {
@@ -101,30 +106,40 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
     },
   ].filter(Boolean) as ContactItem[];
 
-  const ghazalApp = config.apps?.items?.find((item) => item.name === 'غزل');
+  const ghazalApp = config.apps?.items?.find(
+    (item) => stripLanguagePrefix(item.link) === '/p/mhk.ghazal',
+  );
   const aiMeetExtension = config.browserExtensions?.items?.find(
-    (item) => item.name === 'Ai Meet',
+    (item) => stripLanguagePrefix(item.link) === '/p/ai-meet',
   );
 
   const products = [
-    ...(ghazalApp ? [{ ...ghazalApp, name: 'ghazal', type: 'اپلیکیشن' }] : []),
-    ...(aiMeetExtension ? [{ ...aiMeetExtension, type: 'افزونه مرورگر' }] : []),
+    ...(ghazalApp ? [{ ...ghazalApp, type: t('resume.type.app') }] : []),
+    ...(aiMeetExtension
+      ? [{ ...aiMeetExtension, type: t('resume.type.extension') }]
+      : []),
     ...(config.software?.items || [])
       .slice(0, 2)
-      .map((item) => ({ ...item, type: 'نرم‌افزار' })),
+      .map((item) => ({ ...item, type: t('resume.type.software') })),
     ...(config.nuget?.items || [])
       .slice(0, 2)
-      .map((item) => ({ ...item, type: 'پکیج' })),
+      .map((item) => ({ ...item, type: t('resume.type.package') })),
   ].slice(0, 6);
 
   const stats = [
-    { value: config.apps?.items?.length || 0, label: 'وب‌اپلیکیشن' },
-    { value: config.nuget?.items?.length || 0, label: 'پکیج' },
+    {
+      value: config.apps?.items?.length || 0,
+      label: t('resume.webApps'),
+    },
+    { value: config.nuget?.items?.length || 0, label: t('resume.packages') },
     {
       value: config.browserExtensions?.items?.length || 0,
-      label: 'افزونه مرورگر',
+      label: t('resume.browserExtensions'),
     },
-    { value: config.software?.items?.length || 0, label: 'نرم‌افزار' },
+    {
+      value: config.software?.items?.length || 0,
+      label: t('resume.software'),
+    },
   ];
 
   useEffect(() => {
@@ -137,30 +152,50 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
 
   return (
     <HelmetProvider>
-      <div className="resume-root" dir="rtl">
+      <div className="resume-root" dir={dir} lang={language}>
         <Helmet>
-          <title>رزومه محمد حسین کرمی | Senior Software Engineer</title>
-          <meta
-            name="description"
-            content="رزومه محمد حسین کرمی، برنامه‌نویس ارشد نرم‌افزار و توسعه‌دهنده فول‌استک .NET؛ سابقه رهبری تیم، معماری نرم‌افزار و ساخت محصولات وب."
+          <title>{t('resume.title')}</title>
+          <meta name="description" content={t('resume.metaDescription')} />
+          <link
+            rel="canonical"
+            href={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/resume`}
           />
-          <link rel="canonical" href="https://mhkarami97.ir/resume" />
-          <meta
-            property="og:title"
-            content="رزومه محمد حسین کرمی | Senior Software Engineer"
+          <link
+            rel="alternate"
+            hrefLang="fa"
+            href="https://mhkarami97.ir/resume"
           />
-          <meta
-            property="og:description"
-            content="تجربه کاری، مهارت‌ها، تحصیلات و محصولات منتخب محمد حسین کرمی."
+          <link
+            rel="alternate"
+            hrefLang="en"
+            href="https://mhkarami97.ir/en/resume"
           />
-          <meta property="og:url" content="https://mhkarami97.ir/resume" />
+          <link
+            rel="alternate"
+            hrefLang="x-default"
+            href="https://mhkarami97.ir/resume"
+          />
+          <meta property="og:title" content={t('resume.title')} />
+          <meta property="og:description" content={t('resume.ogDescription')} />
+          <meta
+            property="og:url"
+            content={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/resume`}
+          />
           <meta property="og:type" content="profile" />
+          <meta
+            property="og:locale"
+            content={language === 'en' ? 'en_US' : 'fa_IR'}
+          />
+          <meta
+            property="og:locale:alternate"
+            content={language === 'en' ? 'fa_IR' : 'en_US'}
+          />
         </Helmet>
 
         <div className="resume-toolbar no-print">
           <div className="resume-toolbar-inner">
             <a
-              href="/"
+              href={localizePath('/')}
               className="resume-btn resume-btn--ghost"
               onClick={(event) => {
                 if (onNavigateHome) {
@@ -169,39 +204,39 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                 }
               }}
             >
-              <FaArrowRight />
-              <span>بازگشت</span>
+              <FaArrowRight
+                className={language === 'en' ? 'rotate-180' : undefined}
+              />
+              <span>{t('common.back')}</span>
             </a>
 
-            <span className="resume-toolbar-hint">رزومه</span>
+            <span className="resume-toolbar-hint">{t('resume.kicker')}</span>
 
-            <button
-              type="button"
-              className="resume-btn resume-btn--primary"
-              onClick={() => window.print()}
-            >
-              <FaPrint />
-              <span>چاپ</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher />
+              <button
+                type="button"
+                className="resume-btn resume-btn--primary"
+                onClick={() => window.print()}
+              >
+                <FaPrint />
+                <span>{t('resume.print')}</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <article className="resume-page">
           <header className="resume-header">
             <div className="resume-header-text">
-              <p className="resume-kicker">رزومه</p>
+              <p className="resume-kicker">{t('resume.kicker')}</p>
               <h1 className="resume-name">{name}</h1>
               <p className="resume-role">
-                برنامه‌نویس ارشد نرم‌افزار
+                {t('resume.role')}
                 <span className="resume-role-dot">·</span>
                 <span dir="ltr">Full-Stack .NET Developer</span>
               </p>
-              <p className="resume-summary">
-                برنامه‌نویس ارشد با بیش از هشت سال تجربه در طراحی، توسعه و
-                نگهداری سیستم‌های وب و محصولات دیجیتال. متخصص NET/C#، SQL و
-                فرانت‌اند مدرن با Angular و Vue.js با تجربه رهبری تیم فنی و ساخت
-                ده‌ها وب‌اپلیکیشن، پکیج متن‌باز و ابزار کاربردی.
-              </p>
+              <p className="resume-summary">{t('resume.summary')}</p>
 
               <ul className="resume-contacts">
                 {contacts.map((contact, index) => (
@@ -246,54 +281,60 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <section className="resume-section">
                 <h2 className="resume-section-title">
                   <FaBriefcase />
-                  <span>تجربه کاری</span>
+                  <span>{t('resume.experience')}</span>
                 </h2>
 
                 <div className="resume-timeline">
-                  {experiences.map((experience, index) => (
-                    <div
-                      className="resume-experience"
-                      key={`${experience.company}-${experience.position}-${index}`}
-                    >
-                      <div className="resume-experience-head">
-                        <div>
-                          <h3 className="resume-experience-role">
-                            {experience.position}
-                          </h3>
-                          <p className="resume-experience-company">
-                            {experience.companyLink ? (
-                              <a
-                                href={experience.companyLink}
-                                target="_blank"
-                                rel="noreferrer"
-                              >
-                                {experience.company}
-                              </a>
-                            ) : (
-                              experience.company
-                            )}
-                          </p>
-                        </div>
-                        <span className="resume-experience-time">
-                          {faYear(experience.from)} - {faYear(experience.to)}
-                        </span>
-                      </div>
+                  {experiences.map((experience, index) => {
+                    const highlightKey = experience.position
+                      ? EXPERIENCE_HIGHLIGHT_KEYS[experience.position]
+                      : undefined;
 
-                      {experience.position &&
-                        EXPERIENCE_HIGHLIGHTS[experience.position] && (
+                    return (
+                      <div
+                        className="resume-experience"
+                        key={`${experience.company}-${experience.position}-${index}`}
+                      >
+                        <div className="resume-experience-head">
+                          <div>
+                            <h3 className="resume-experience-role">
+                              {experience.position}
+                            </h3>
+                            <p className="resume-experience-company">
+                              {experience.companyLink ? (
+                                <a
+                                  href={experience.companyLink}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  {experience.company}
+                                </a>
+                              ) : (
+                                experience.company
+                              )}
+                            </p>
+                          </div>
+                          <span className="resume-experience-time">
+                            {formatYear(experience.from)} -{' '}
+                            {formatYear(experience.to)}
+                          </span>
+                        </div>
+
+                        {highlightKey && (
                           <p className="resume-experience-desc">
-                            {EXPERIENCE_HIGHLIGHTS[experience.position]}
+                            {t(highlightKey)}
                           </p>
                         )}
-                    </div>
-                  ))}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 
               <section className="resume-section">
                 <h2 className="resume-section-title">
                   <FaGraduationCap />
-                  <span>تحصیلات</span>
+                  <span>{t('resume.education')}</span>
                 </h2>
 
                 <div className="resume-education-list">
@@ -304,19 +345,22 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                     >
                       <div>
                         <h3 className="resume-education-degree">
-                          {DEGREE_LABELS[education.degree || ''] ||
-                            education.degree}
+                          {DEGREE_KEYS[education.degree || '']
+                            ? t(DEGREE_KEYS[education.degree || ''])
+                            : education.degree}
                           {education.institution && (
                             <>
                               <span className="resume-inline-dot">·</span>
-                              {FIELD_LABELS[education.institution] ||
-                                education.institution}
+                              {FIELD_KEYS[education.institution]
+                                ? t(FIELD_KEYS[education.institution])
+                                : education.institution}
                             </>
                           )}
                         </h3>
                       </div>
                       <span className="resume-education-time">
-                        {faYear(education.from)} - {faYear(education.to)}
+                        {formatYear(education.from)} -{' '}
+                        {formatYear(education.to)}
                       </span>
                     </div>
                   ))}
@@ -328,7 +372,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <section className="resume-section">
                 <h2 className="resume-section-title">
                   <FaCode />
-                  <span>مهارت‌ها</span>
+                  <span>{t('resume.skills')}</span>
                 </h2>
 
                 <div className="resume-tags">
@@ -343,17 +387,21 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <section className="resume-section">
                 <h2 className="resume-section-title">
                   <FaLanguage />
-                  <span>زبان‌ها</span>
+                  <span>{t('resume.languages')}</span>
                 </h2>
 
                 <ul className="resume-languages">
                   <li>
-                    <span>فارسی</span>
-                    <span className="resume-language-level">زبان مادری</span>
+                    <span>{t('resume.persian')}</span>
+                    <span className="resume-language-level">
+                      {t('resume.native')}
+                    </span>
                   </li>
                   <li>
-                    <span>انگلیسی</span>
-                    <span className="resume-language-level">سطح حرفه‌ای</span>
+                    <span>{t('resume.english')}</span>
+                    <span className="resume-language-level">
+                      {t('resume.professional')}
+                    </span>
                   </li>
                 </ul>
               </section>
@@ -362,14 +410,14 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                 <section className="resume-section">
                   <h2 className="resume-section-title">
                     <FaLayerGroup />
-                    <span>محصولات منتخب</span>
+                    <span>{t('resume.products')}</span>
                   </h2>
 
                   <ul className="resume-products">
                     {products.map((product) => (
                       <li key={`${product.type}-${product.name}`}>
                         <a
-                          href={product.link}
+                          href={localizePath(product.link)}
                           target={
                             product.link.startsWith('/') ? undefined : '_blank'
                           }
@@ -391,14 +439,14 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <section className="resume-section">
                 <h2 className="resume-section-title">
                   <span className="resume-stat-icon">+</span>
-                  <span>در یک نگاه</span>
+                  <span>{t('resume.atAGlance')}</span>
                 </h2>
 
                 <div className="resume-stats">
                   {stats.map((stat) => (
                     <div className="resume-stat" key={stat.label}>
                       <span className="resume-stat-value">
-                        {faNumber(stat.value)}
+                        {formatNumber(stat.value)}
                       </span>
                       <span className="resume-stat-label">{stat.label}</span>
                     </div>
@@ -410,7 +458,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
 
           <footer className="resume-footer">
             <span>mhkarami97.ir</span>
-            <span>رزومه محمد حسین کرمی · برنامه‌نویس ارشد نرم‌افزار</span>
+            <span>{t('resume.footer')}</span>
           </footer>
         </article>
       </div>

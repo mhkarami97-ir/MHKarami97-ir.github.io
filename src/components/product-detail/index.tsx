@@ -22,9 +22,12 @@ import {
   FaImages,
 } from 'react-icons/fa';
 import { SiJetbrains, SiNuget } from 'react-icons/si';
-import { ProductConfig, PRODUCTS, getProductById } from '../../data/products';
+import { ProductConfig } from '../../data/products';
+import { getLocalizedProducts, getProductById } from '../../data/products-en';
 import LazyImage from '../lazy-image';
+import LanguageSwitcher from '../language-switcher';
 import { skeleton } from '../../utils';
+import { useLanguage } from '../../i18n';
 
 interface Props {
   slug: string;
@@ -33,7 +36,8 @@ interface Props {
 }
 
 const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
-  const product: ProductConfig | undefined = getProductById(slug);
+  const { language, dir, t, localizePath } = useLanguage();
+  const product: ProductConfig | undefined = getProductById(slug, language);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({});
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
@@ -75,22 +79,21 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
     return (
       <HelmetProvider>
         <div
-          className="min-h-screen bg-base-200/50 flex flex-col items-center justify-center p-6 text-center rtl"
-          dir="rtl"
+          className="min-h-screen bg-base-200/50 flex flex-col items-center justify-center p-6 text-center"
+          dir={dir}
         >
           <Helmet>
-            <title>محصول یافت نشد | محمد حسین کرمی</title>
+            <title>{`${t('product.notFoundTitle')} | ${language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی'}`}</title>
           </Helmet>
           <div className="card bg-base-100 shadow-xl border border-base-300 p-8 max-w-md w-full rounded-3xl">
             <h1 className="text-2xl font-bold text-base-content mb-3">
-              محصول یا صفحه مورد نظر پیدا نشد
+              {t('product.notFoundTitle')}
             </h1>
             <p className="text-sm text-base-content/70 mb-6">
-              متأسفانه صفحه‌ای برای شناسه «{slug}» یافت نشد. ممکن است آدرس
-              اشتباه باشد یا محصول تغییر یافته باشد.
+              {t('product.notFoundDesc', { slug })}
             </p>
             <a
-              href="/"
+              href={localizePath('/')}
               onClick={(e) => {
                 if (onNavigateHome) {
                   e.preventDefault();
@@ -99,7 +102,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
               }}
               className="btn btn-primary rounded-2xl w-full"
             >
-              بازگشت به صفحه اصلی
+              {t('common.backHome')}
             </a>
           </div>
         </div>
@@ -132,12 +135,13 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
   const getActionInfo = (p: ProductConfig) => {
     const direct = p.links?.direct || '';
     const cat = p.category || '';
+    const lowerCat = cat.toLowerCase();
     const type = p.type;
 
     if (cat.includes('JetBrains') || direct.includes('jetbrains.com')) {
       return {
-        label: 'دریافت از JetBrains Marketplace',
-        sublabel: 'افزونه رسمی محیط توسعه Rider و IntelliJ',
+        label: t('product.getJetbrains'),
+        sublabel: t('product.getJetbrainsSub'),
         icon: <SiJetbrains className="w-5 h-5 text-amber-400" />,
         btnClass: 'btn-neutral text-white',
       };
@@ -145,11 +149,12 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
 
     if (
       cat.includes('ویندوز') ||
+      lowerCat.includes('windows') ||
       (direct.includes('github.com') && direct.includes('/releases'))
     ) {
       return {
-        label: 'دانلود مستقیم برای ویندوز',
-        sublabel: 'نسخه رسمی ویندوز (GitHub Releases)',
+        label: t('product.downloadWindows'),
+        sublabel: t('product.downloadWindowsSub'),
         icon: <FaWindows className="w-5 h-5 text-sky-400" />,
         btnClass: 'btn-primary text-white',
       };
@@ -157,8 +162,8 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
 
     if (cat.includes('NuGet') || direct.includes('nuget.org')) {
       return {
-        label: 'مشاهده در مخزن NuGet Gallery',
-        sublabel: 'نصب با دستور dotnet add package',
+        label: t('product.viewNuget'),
+        sublabel: t('product.viewNugetSub'),
         icon: <SiNuget className="w-5 h-5 text-blue-400" />,
         btnClass: 'btn-primary text-white',
       };
@@ -166,8 +171,8 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
 
     if (cat.includes('NPM') || direct.includes('npmjs.com')) {
       return {
-        label: 'مشاهده در مخزن npm Registry',
-        sublabel: 'نصب با دستور npm i',
+        label: t('product.viewNpm'),
+        sublabel: t('product.viewNpmSub'),
         icon: <FaNpm className="w-5 h-5 text-red-500" />,
         btnClass: 'btn-primary text-white',
       };
@@ -175,12 +180,13 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
 
     if (
       cat.includes('مرورگر') ||
+      lowerCat.includes('browser') ||
       direct.includes('microsoftedge.com') ||
       direct.includes('chrome.google.com')
     ) {
       return {
-        label: 'نصب افزونه در مرورگر (اج / کروم)',
-        sublabel: 'نصب رایگان از فروشگاه افزونه‌ها',
+        label: t('product.installBrowser'),
+        sublabel: t('product.installBrowserSub'),
         icon: <FaPuzzlePiece className="w-5 h-5 text-teal-400" />,
         btnClass: 'btn-primary text-white',
       };
@@ -192,38 +198,47 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
       direct.includes('telegram.me')
     ) {
       return {
-        label: 'ورود به ربات در تلگرام',
-        sublabel: 'اجرا و استفاده رایگان در تلگرام',
+        label: t('product.openBot'),
+        sublabel: t('product.openBotSub'),
         icon: <FaTelegram className="w-5 h-5 text-sky-400" />,
         btnClass: 'btn-info text-white',
       };
     }
 
-    if (type === 'website' || cat.includes('سایت') || cat.includes('وب')) {
+    if (
+      type === 'website' ||
+      cat.includes('سایت') ||
+      cat.includes('وب') ||
+      lowerCat.includes('website')
+    ) {
       return {
-        label: 'ورود به وب‌سایت رسمی',
-        sublabel: 'مشاهده آنلاین در مرورگر',
+        label: t('product.openWebsite'),
+        sublabel: t('product.openWebsiteSub'),
         icon: <FaGlobe className="w-5 h-5 text-emerald-400" />,
         btnClass: 'btn-primary text-white',
       };
     }
 
     return {
-      label: 'مشاهده و استفاده از محصول',
-      sublabel: 'لینک مستقیم به صفحه محصول',
+      label: t('product.viewProduct'),
+      sublabel: t('product.viewProductSub'),
       icon: <FaExternalLinkAlt className="w-4 h-4 text-white" />,
       btnClass: 'btn-primary text-white',
     };
   };
 
   // Other related products
-  const relatedProducts = PRODUCTS.filter(
-    (p) =>
-      p.id !== product.id &&
-      (p.type === product.type || p.category === product.category),
-  ).slice(0, 4);
+  const relatedProducts = getLocalizedProducts(language)
+    .filter(
+      (p) =>
+        p.id !== product.id &&
+        (p.type === product.type || p.category === product.category),
+    )
+    .slice(0, 4);
 
-  const canonicalUrl = `https://mhkarami97.ir/p/${product.id}`;
+  const canonicalUrl = `https://mhkarami97.ir${language === 'en' ? '/en' : ''}/p/${product.id}`;
+  const faUrl = `https://mhkarami97.ir/p/${product.id}`;
+  const enUrl = `https://mhkarami97.ir/en/p/${product.id}`;
   const ogImage = hasScreenshots
     ? `https://mhkarami97.ir${screenshots[0]}`
     : `https://mhkarami97.ir${product.icon}`;
@@ -236,6 +251,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
     description: product.shortDescription || product.fullDescription,
     image: ogImage,
     url: canonicalUrl,
+    inLanguage: language,
     applicationCategory: product.category,
     operatingSystem:
       product.type === 'app'
@@ -258,11 +274,11 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
   return (
     <HelmetProvider>
       <div
-        className="fade-in min-h-screen bg-base-200/40 py-6 px-4 sm:px-6 lg:px-8 text-base-content rtl"
-        dir="rtl"
+        className="fade-in min-h-screen bg-base-200/40 py-6 px-4 sm:px-6 lg:px-8 text-base-content"
+        dir={dir}
       >
         <Helmet>
-          <title>{`${product.title} | محمد حسین کرمی`}</title>
+          <title>{`${product.title} | ${language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی'}`}</title>
           <meta
             name="description"
             content={product.shortDescription || product.fullDescription}
@@ -272,27 +288,42 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
             content={product.tags?.join(', ') || product.name}
           />
           <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hrefLang="fa" href={faUrl} />
+          <link rel="alternate" hrefLang="en" href={enUrl} />
+          <link rel="alternate" hrefLang="x-default" href={faUrl} />
 
           {/* Open Graph */}
           <meta property="og:type" content="website" />
           <meta property="og:url" content={canonicalUrl} />
           <meta
             property="og:title"
-            content={`${product.title} | محمد حسین کرمی`}
+            content={`${product.title} | ${language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی'}`}
           />
           <meta
             property="og:description"
             content={product.shortDescription || product.fullDescription}
           />
           <meta property="og:image" content={ogImage} />
-          <meta property="og:site_name" content="محمد حسین کرمی" />
-          <meta property="og:locale" content="fa_IR" />
+          <meta
+            property="og:site_name"
+            content={
+              language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی'
+            }
+          />
+          <meta
+            property="og:locale"
+            content={language === 'en' ? 'en_US' : 'fa_IR'}
+          />
+          <meta
+            property="og:locale:alternate"
+            content={language === 'en' ? 'fa_IR' : 'en_US'}
+          />
 
           {/* Twitter */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta
             name="twitter:title"
-            content={`${product.title} | محمد حسین کرمی`}
+            content={`${product.title} | ${language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی'}`}
           />
           <meta
             name="twitter:description"
@@ -311,7 +342,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
             className="card bg-base-100/90 backdrop-blur-md shadow-sm border border-base-300 rounded-2xl px-4 py-3 flex flex-row items-center justify-between gap-3"
           >
             <a
-              href="/"
+              href={localizePath('/')}
               onClick={(e) => {
                 if (onNavigateHome) {
                   e.preventDefault();
@@ -320,18 +351,23 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
               }}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-white border border-primary/20 transition-all duration-200"
             >
-              <FaArrowRight className="w-3.5 h-3.5" />
-              <span>بازگشت به صفحه اصلی</span>
+              <FaArrowRight
+                className={`w-3.5 h-3.5 ${language === 'en' ? 'rotate-180' : ''}`}
+              />
+              <span>{t('common.backHome')}</span>
             </a>
 
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-base-content/70">
-              <span className="badge badge-sm badge-outline font-semibold border-primary/40 text-primary">
-                {product.category}
-              </span>
-              <span className="opacity-40">/</span>
-              <span className="text-base-content font-bold truncate max-w-[150px] sm:max-w-xs">
-                {product.name}
-              </span>
+            <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+              <LanguageSwitcher />
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-base-content/70">
+                <span className="badge badge-sm badge-outline font-semibold border-primary/40 text-primary">
+                  {product.category}
+                </span>
+                <span className="opacity-40">/</span>
+                <span className="text-base-content font-bold truncate max-w-[150px] sm:max-w-xs">
+                  {product.name}
+                </span>
+              </div>
             </div>
           </nav>
 
@@ -355,14 +391,14 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 </div>
 
                 {/* Info & Details */}
-                <div className="flex-grow text-center md:text-right space-y-3 w-full">
+                <div className="flex-grow text-center md:text-start space-y-3 w-full">
                   <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                     <span className="badge badge-primary badge-outline font-semibold px-3 py-1">
                       {product.category}
                     </span>
                     {product.type === 'app' && (
                       <span className="badge badge-secondary badge-outline px-3 py-1">
-                        وب‌اپلیکیشن
+                        {t('product.webApp')}
                       </span>
                     )}
                   </div>
@@ -392,12 +428,12 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                             <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
                               <FaAndroid className="w-5 h-5 text-white" />
                             </div>
-                            <div className="text-right">
+                            <div className="text-start">
                               <div className="text-[11px] opacity-80 font-normal">
-                                دریافت نسخه اندروید
+                                {t('product.getAndroidSub')}
                               </div>
                               <div className="text-sm font-bold">
-                                دانلود از کافه بازار
+                                {t('product.getAndroid')}
                               </div>
                             </div>
                           </a>
@@ -412,12 +448,12 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                             <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
                               <FaApple className="w-5 h-5 text-white" />
                             </div>
-                            <div className="text-right">
+                            <div className="text-start">
                               <div className="text-[11px] opacity-80 font-normal">
-                                اجرا در وب، آیفون و دسکتاپ
+                                {t('product.webSub')}
                               </div>
                               <div className="text-sm font-bold">
-                                نسخه تحت وب (PWA)
+                                {t('product.web')}
                               </div>
                             </div>
                           </a>
@@ -440,7 +476,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                             <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
                               {action.icon}
                             </div>
-                            <div className="text-right">
+                            <div className="text-start">
                               <div className="text-[11px] opacity-80 font-normal">
                                 {action.sublabel}
                               </div>
@@ -464,7 +500,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 <div className="flex items-center gap-3">
                   <h2 className="text-base sm:text-lg font-bold text-base-content flex items-center gap-2">
                     <FaImages className="w-4 h-4 text-primary" />
-                    <span>تصاویر برنامه</span>
+                    <span>{t('product.screenshots')}</span>
                     {hasScreenshots}
                   </h2>
                 </div>
@@ -475,10 +511,12 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                       type="button"
                       onClick={() => setIsFullscreen(true)}
                       className="btn btn-ghost btn-sm rounded-xl gap-1.5 border border-base-300 hover:bg-base-200 text-xs text-base-content/80 shadow-sm"
-                      title="مشاهده تمام‌صفحه و بزرگ‌نمایی"
+                      title={t('product.viewActualSize')}
                     >
                       <FaExpand className="w-3 h-3 text-primary" />
-                      <span className="hidden sm:inline">بزرگ‌نمایی</span>
+                      <span className="hidden sm:inline">
+                        {t('product.zoom')}
+                      </span>
                     </button>
 
                     {screenshots.length > 1 && (
@@ -487,7 +525,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                           type="button"
                           onClick={handlePrevImage}
                           className="btn btn-circle btn-xs btn-ghost"
-                          title="تصویر قبلی"
+                          title={t('product.prevImage')}
                         >
                           <FaChevronRight className="w-3 h-3" />
                         </button>
@@ -498,7 +536,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                           type="button"
                           onClick={handleNextImage}
                           className="btn btn-circle btn-xs btn-ghost"
-                          title="تصویر بعدی"
+                          title={t('product.nextImage')}
                         >
                           <FaChevronLeft className="w-3 h-3" />
                         </button>
@@ -514,7 +552,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   <div
                     className="group relative rounded-2xl overflow-hidden bg-gradient-to-b from-base-300/40 via-base-200/50 to-base-300/30 border border-base-300 shadow-inner flex items-center justify-center p-3 sm:p-6 min-h-[340px] sm:min-h-[480px] text-center cursor-pointer select-none transition-all duration-300 hover:shadow-lg"
                     onClick={() => setIsFullscreen(true)}
-                    title="برای مشاهده در اندازه واقعی کلیک کنید"
+                    title={t('product.clickToView')}
                   >
                     {/* Placeholder / Skeleton Loader while image is loading */}
                     {!loadedImages[activeImageIndex] && (
@@ -530,7 +568,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                         <div className="h-2.5 w-24 bg-base-300/60 rounded-full" />
                         <span className="text-xs text-base-content/60 font-medium mt-3 flex items-center gap-1.5">
                           <FaSpinner className="animate-spin text-primary w-3.5 h-3.5" />
-                          در حال بارگذاری تصویر پیش‌نمایش...
+                          {t('product.loadingPreview')}
                         </span>
                       </div>
                     )}
@@ -539,7 +577,10 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                     <img
                       key={screenshots[activeImageIndex]}
                       src={screenshots[activeImageIndex]}
-                      alt={`${product.name} - تصویر ${activeImageIndex + 1}`}
+                      alt={t('product.imageAlt', {
+                        name: product.name,
+                        index: activeImageIndex + 1,
+                      })}
                       onLoad={() =>
                         setLoadedImages((prev) => ({
                           ...prev,
@@ -558,7 +599,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-20">
                       <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral/85 text-white text-xs font-semibold shadow-xl backdrop-blur-md border border-white/10">
                         <FaSearchPlus className="w-3.5 h-3.5 text-primary" />
-                        <span>مشاهده در اندازه واقعی</span>
+                        <span>{t('product.viewActualSize')}</span>
                       </span>
                     </div>
 
@@ -572,7 +613,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                             handlePrevImage();
                           }}
                           className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-base-100/90 hover:bg-primary hover:text-white text-base-content shadow-xl border border-base-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 z-20 hover:scale-110"
-                          title="تصویر قبلی"
+                          title={t('product.prevImage')}
                         >
                           <FaChevronRight className="w-4 h-4" />
                         </button>
@@ -583,7 +624,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                             handleNextImage();
                           }}
                           className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-base-100/90 hover:bg-primary hover:text-white text-base-content shadow-xl border border-base-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 z-20 hover:scale-110"
-                          title="تصویر بعدی"
+                          title={t('product.nextImage')}
                         >
                           <FaChevronLeft className="w-4 h-4" />
                         </button>
@@ -604,11 +645,11 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                               ? 'border-primary ring-4 ring-primary/30 scale-105 shadow-xl'
                               : 'border-base-300 opacity-60 hover:opacity-100 hover:border-base-content/40 hover:scale-105'
                           }`}
-                          title={`مشاهده تصویر ${idx + 1}`}
+                          title={t('product.viewImage', { index: idx + 1 })}
                         >
                           <img
                             src={shot}
-                            alt={`تصویر بندانگشتی ${idx + 1}`}
+                            alt={t('product.thumbnail', { index: idx + 1 })}
                             className="w-full h-full object-cover"
                             loading="lazy"
                           />
@@ -669,7 +710,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   <span className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
                     <FaCheckCircle className="w-4 h-4" />
                   </span>
-                  <span>ویژگی‌ها و قابلیت‌های کلیدی</span>
+                  <span>{t('product.features')}</span>
                 </h2>
               </div>
 
@@ -699,7 +740,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   <span className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
                     <FaInfoCircle className="w-4 h-4" />
                   </span>
-                  <span>درباره {product.name}</span>
+                  <span>{t('product.about', { name: product.name })}</span>
                 </h2>
               </div>
 
@@ -764,10 +805,10 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
             <section className="card bg-base-100 shadow-xl border border-base-300 rounded-3xl p-6 sm:p-8 space-y-5">
               <div className="flex items-center justify-between border-b border-base-300/60 pb-4">
                 <h2 className="text-xl sm:text-2xl font-bold text-base-content">
-                  سایر پروژه‌ها
+                  {t('product.otherProjects')}
                 </h2>
                 <a
-                  href="/"
+                  href={localizePath('/')}
                   onClick={(e) => {
                     if (onNavigateHome) {
                       e.preventDefault();
@@ -776,7 +817,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   }}
                   className="text-xs sm:text-sm text-primary hover:underline font-bold"
                 >
-                  مشاهده همه موارد &larr;
+                  {t('product.viewAll')} &larr;
                 </a>
               </div>
 
@@ -784,7 +825,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 {relatedProducts.map((rel) => (
                   <a
                     key={rel.id}
-                    href={`/p/${rel.id}`}
+                    href={localizePath(`/p/${rel.id}`)}
                     onClick={(e) => handleNavProduct(rel.id, e)}
                     className="group card bg-base-200/50 hover:bg-base-200 border border-base-300 p-4 rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-pointer flex flex-col justify-between"
                   >
@@ -819,19 +860,25 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
           <footer className="text-center text-xs text-base-content/60 py-8 space-y-3">
             <div>
               <a
-                href={`/contact?category=bug&title=${encodeURIComponent(`گزارش مشکل یا پیشنهاد درباره ${product.name}`)}`}
+                href={localizePath(
+                  `/contact?category=bug&title=${encodeURIComponent(
+                    t('product.reportIssueQuery', { name: product.name }),
+                  )}`,
+                )}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-base-100 border border-base-300 hover:border-primary/40 hover:text-primary font-semibold transition-colors shadow-sm"
               >
-                <span>گزارش مشکل یا پیشنهاد قابلیت جدید برای این محصول</span>
+                <span>{t('product.reportIssue')}</span>
               </a>
             </div>
             <p>
-              طراحی و توسعه با ❤️ توسط{' '}
+              {t('product.designedBy')}{' '}
               <a
                 href="https://mhkarami97.ir"
                 className="text-primary hover:underline font-bold"
               >
-                محمد حسین کرمی
+                {language === 'en'
+                  ? 'Mohammad Hossein Karami'
+                  : 'محمد حسین کرمی'}
               </a>
             </p>
           </footer>
@@ -861,7 +908,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 type="button"
                 onClick={() => setIsFullscreen(false)}
                 className="btn btn-circle btn-sm btn-ghost text-white hover:bg-white/20 border border-white/20"
-                title="بستن (Esc)"
+                title={t('product.closeEsc')}
               >
                 <FaTimes className="w-4 h-4" />
               </button>
@@ -874,7 +921,10 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
             >
               <img
                 src={screenshots[activeImageIndex]}
-                alt={`${product.name} - تمام‌صفحه ${activeImageIndex + 1}`}
+                alt={t('product.fullscreenAlt', {
+                  name: product.name,
+                  index: activeImageIndex + 1,
+                })}
                 className="max-h-[80vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl select-none"
               />
 
@@ -885,7 +935,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                     type="button"
                     onClick={handlePrevImage}
                     className="absolute right-2 sm:-right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/30 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all hover:scale-110 shadow-2xl z-20"
-                    title="تصویر قبلی"
+                    title={t('product.prevImage')}
                   >
                     <FaChevronRight className="w-5 h-5" />
                   </button>
@@ -893,7 +943,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                     type="button"
                     onClick={handleNextImage}
                     className="absolute left-2 sm:-left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/30 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all hover:scale-110 shadow-2xl z-20"
-                    title="تصویر بعدی"
+                    title={t('product.nextImage')}
                   >
                     <FaChevronLeft className="w-5 h-5" />
                   </button>

@@ -1,23 +1,42 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import GitProfile from './components/gitprofile';
 import PrivacyPolicy from './components/privacy-policy';
 import ProductDetail from './components/product-detail';
 import ContactPage from './components/contact-page';
 import ResumePage from './components/resume-page';
+import {
+  DEFAULT_LANGUAGE,
+  LanguageProvider,
+  getLanguageFromPath,
+  getStoredLanguage,
+  localizePath,
+  storeLanguage,
+  stripLanguagePrefix,
+  type Language,
+} from './i18n';
+import { localizeConfig } from './i18n/localize-config';
 
-function parseRoute(): {
+type Route = {
   view: 'home' | 'privacy' | 'contact' | 'product' | 'resume';
   slug?: string;
-} {
+};
+
+function parseRoute(): Route {
   if (typeof window === 'undefined') return { view: 'home' };
 
-  const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const pathname =
+    stripLanguagePrefix(window.location.pathname)
+      .toLowerCase()
+      .replace(/\/+$/, '') || '/';
   const searchParams = new URLSearchParams(window.location.search);
 
   // Check query param e.g. ?p=mhk.webtools or ?p=contact (from 404.html redirect)
   const queryP = searchParams.get('p');
   if (queryP) {
-    const normalizedP = queryP.toLowerCase().replace(/\.html$/, '');
+    const normalizedP = queryP
+      .replace(/^en\//i, '')
+      .toLowerCase()
+      .replace(/\.html$/, '');
     if (normalizedP === 'contact') {
       return { view: 'contact' };
     }
@@ -27,7 +46,7 @@ function parseRoute(): {
     if (normalizedP === 'resume') {
       return { view: 'resume' };
     }
-    return { view: 'product', slug: queryP };
+    return { view: 'product', slug: normalizedP };
   }
 
   // Check contact
@@ -55,92 +74,179 @@ function parseRoute(): {
   return { view: 'home' };
 }
 
+/** URL language wins; otherwise fall back to the saved preference. */
+function detectLanguage(): Language {
+  if (typeof window === 'undefined') return DEFAULT_LANGUAGE;
+
+  if (getLanguageFromPath(window.location.pathname) === 'en') {
+    return 'en';
+  }
+
+  const queryP = new URLSearchParams(window.location.search).get('p') || '';
+  if (/^en(\/|$)/i.test(queryP)) {
+    return 'en';
+  }
+
+  return getStoredLanguage();
+}
+
 export function App({ config }: { config: Config }) {
-  const [route, setRoute] = useState(parseRoute());
+  const [route, setRoute] = useState<Route>(parseRoute());
+  const [language, setLanguageState] = useState<Language>(() =>
+    detectLanguage(),
+  );
+
+  const localizedConfig = useMemo(
+    () => localizeConfig(config, language),
+    [config, language],
+  );
+
+  // Apply the persisted/URL language on first load and normalize legacy URLs.
+  useEffect(() => {
+    const resolvedLanguage = detectLanguage();
+    setLanguageState(resolvedLanguage);
+    storeLanguage(resolvedLanguage);
+
+    if (typeof window === 'undefined') return;
+
+    const pathname = window.location.pathname;
+    const pathLanguage = getLanguageFromPath(pathname);
+
+    if (resolvedLanguage === 'en' && pathLanguage === 'fa') {
+      const searchParams = new URLSearchParams(window.location.search);
+      const queryP = searchParams.get('p');
+
+      if (queryP) {
+        const cleaned = queryP.replace(/^en\//i, '').replace(/\.html$/, '');
+        window.history.replaceState({}, '', `/en/${cleaned}`);
+      } else {
+        window.history.replaceState(
+          {},
+          '',
+          localizePath(
+            `${pathname}${window.location.search}${window.location.hash}`,
+            'en',
+          ),
+        );
+      }
+
+      setRoute(parseRoute());
+    }
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
       setRoute(parseRoute());
+      const nextLanguage = detectLanguage();
+      setLanguageState(nextLanguage);
+      storeLanguage(nextLanguage);
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = useCallback((path: string) => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', path);
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('data-language', language);
+  }, [language]);
+
+  const navigate = useCallback(
+    (path: string) => {
+      if (typeof window === 'undefined') return;
+      const target = localizePath(path, language);
+      window.history.pushState({}, '', target);
       setRoute(parseRoute());
       window.scrollTo(0, 0);
-    }
-  }, []);
+    },
+    [language],
+  );
 
-  // Intercept click on any internal <a> tags pointing to /p/ or / or /privacy
+  const changeLanguage = useCallback(
+    (nextLanguage: Language) => {
+      if (typeof window === 'undefined' || nextLanguage === language) return;
+
+      const path = stripLanguagePrefix(window.location.pathname);
+      const suffix = `${window.location.search}${window.location.hash}`;
+      const target = localizePath(`${path}${suffix}`, nextLanguage);
+
+      window.history.pushState({}, '', target);
+      setLanguageState(nextLanguage);
+      storeLanguage(nextLanguage);
+      setRoute(parseRoute());
+      window.scrollTo(0, 0);
+    },
+    [language],
+  );
+
+  // Keep every internal link inside the currently selected language.
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      // Ignore if modified click (Ctrl, Meta, Shift)
       if (
         e.metaKey ||
         e.ctrlKey ||
         e.shiftKey ||
         e.altKey ||
-        e.defaultPrevented
-      )
+        e.defaultPrevented ||
+        e.button !== 0
+      ) {
         return;
+      }
 
-      const target = (e.target as HTMLElement).closest('a');
+      const target = (e.target as HTMLElement)?.closest?.('a');
       if (!target) return;
+      if (target.target && target.target !== '_self') return;
+      if (target.hasAttribute('download')) return;
 
       const href = target.getAttribute('href');
-      if (!href) return;
+      if (!href || href.startsWith('#') || !href.startsWith('/')) return;
+      if (href.startsWith('//')) return;
 
-      // Handle internal product links, contact, privacy, or home link
-      if (
-        href === '/' ||
-        href === '/privacy' ||
-        href === '/contact' ||
-        href === '/resume' ||
-        href.startsWith('/contact?') ||
-        href.startsWith('/p/')
-      ) {
-        e.preventDefault();
-        navigate(href);
-      }
+      const cleanPath = stripLanguagePrefix(href.split(/[?#]/)[0]);
+      const isInternalRoute =
+        cleanPath === '/' ||
+        cleanPath === '/contact' ||
+        cleanPath === '/resume' ||
+        cleanPath === '/privacy' ||
+        /^\/(?:p|product|app|project)\//.test(cleanPath);
+
+      if (!isInternalRoute) return;
+
+      e.preventDefault();
+      navigate(href);
     };
 
     document.addEventListener('click', handleClick);
     return () => document.removeEventListener('click', handleClick);
   }, [navigate]);
 
-  if (route.view === 'contact') {
-    return (
-      <ContactPage
-        onNavigateHome={() => navigate('/')}
-        ownerEmail={config.social?.email}
-        ownerTelegram={config.social?.telegram}
-      />
-    );
-  }
-
-  if (route.view === 'privacy') {
-    return <PrivacyPolicy />;
-  }
-
-  if (route.view === 'resume') {
-    return <ResumePage config={config} onNavigateHome={() => navigate('/')} />;
-  }
-
-  if (route.view === 'product' && route.slug) {
-    return (
-      <ProductDetail
-        slug={route.slug}
-        onNavigateHome={() => navigate('/')}
-        onNavigateProduct={(id) => navigate(`/p/${id}`)}
-      />
-    );
-  }
-
-  return <GitProfile config={config} />;
+  return (
+    <LanguageProvider language={language} setLanguage={changeLanguage}>
+      {route.view === 'contact' ? (
+        <ContactPage
+          onNavigateHome={() => navigate('/')}
+          ownerEmail={config.social?.email}
+          ownerTelegram={config.social?.telegram}
+        />
+      ) : route.view === 'privacy' ? (
+        <PrivacyPolicy />
+      ) : route.view === 'resume' ? (
+        <ResumePage
+          config={localizedConfig}
+          onNavigateHome={() => navigate('/')}
+        />
+      ) : route.view === 'product' && route.slug ? (
+        <ProductDetail
+          slug={route.slug}
+          onNavigateHome={() => navigate('/')}
+          onNavigateProduct={(id) => navigate(`/p/${id}`)}
+        />
+      ) : (
+        <GitProfile config={localizedConfig} />
+      )}
+    </LanguageProvider>
+  );
 }
 
 export default App;

@@ -33,7 +33,8 @@ import {
   LinkItemValue,
 } from '../../interfaces/sanitized-config';
 import { skeleton } from '../../utils';
-import { getProductById } from '../../data/products';
+import { getProductById } from '../../data/products-en';
+import { useLanguage, type Language } from '../../i18n';
 
 type Props = {
   profile: Profile | null;
@@ -53,11 +54,12 @@ const resolveLink = (val?: string) => {
   return `https://${val}`;
 };
 
-const resolveDisplay = (val?: string) => {
+const resolveDisplay = (val?: string, language: Language = 'fa') => {
   if (!val) return '';
-  if (val.startsWith('/p/')) {
-    const slug = val.replace('/p/', '');
-    const product = getProductById(slug);
+  const match = val.match(/^\/(?:en\/)?p\/(.+)$/);
+  if (match) {
+    const slug = match[1];
+    const product = getProductById(slug, language);
     return product ? product.name : slug;
   }
   return val.replace(/^https?:\/\//, '');
@@ -183,6 +185,7 @@ const ListItem: React.FC<{
 };
 
 const ToolsCard = ({ profile, loading, tool }: Props) => {
+  const { language } = useLanguage();
   const renderSkeleton = () => {
     const array = [];
     for (let index = 0; index < 4; index++) {
@@ -209,9 +212,10 @@ const ToolsCard = ({ profile, loading, tool }: Props) => {
     const customIcon = typeof itemVal === 'object' ? itemVal.icon : undefined;
 
     let product = null;
-    if (link.startsWith('/p/')) {
-      const slug = link.replace('/p/', '');
-      product = getProductById(slug);
+    const productMatch = link.match(/^\/(?:en\/)?p\/(.+)$/);
+    if (productMatch) {
+      const slug = productMatch[1];
+      product = getProductById(slug, language);
     }
 
     const title =
@@ -219,7 +223,7 @@ const ToolsCard = ({ profile, loading, tool }: Props) => {
       TITLE_MAP[key.toLowerCase()] ||
       (product ? product.name : humanizeKey(key));
 
-    const value = product ? product.name : resolveDisplay(link);
+    const value = product ? product.name : resolveDisplay(link, language);
 
     let iconNode: React.ReactNode = null;
     if (customIcon) {

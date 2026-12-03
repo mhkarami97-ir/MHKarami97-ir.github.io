@@ -20,15 +20,27 @@ if (!match) {
 
 // Evaluate JS object literal safely
 const products = vm.runInNewContext(match[1]);
-console.log(`[generate-static] Loaded ${products.length} products`);
+const productsEn = JSON.parse(
+  fs.readFileSync(
+    path.join(rootDir, 'src', 'data', 'products-en.json'),
+    'utf-8',
+  ),
+);
+console.log(
+  `[generate-static] Loaded ${products.length} products (fa) and ${
+    Object.keys(productsEn).length
+  } translations (en)`,
+);
 
 const publicDir = path.join(rootDir, 'public');
 const pDir = path.join(publicDir, 'p');
+const enPDir = path.join(publicDir, 'en', 'p');
 fs.mkdirSync(pDir, { recursive: true });
+fs.mkdirSync(enPDir, { recursive: true });
 
 function escapeHtml(str) {
   if (!str) return '';
-  return str
+  return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -36,65 +48,356 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function localizeProduct(product, language) {
+  if (language === 'fa') return product;
+  const translation = productsEn[product.id];
+  if (!translation) return product;
+
+  return {
+    ...product,
+    name: translation.name,
+    title: translation.title,
+    category: translation.category,
+    shortDescription: translation.shortDescription,
+    fullDescription: translation.fullDescription,
+    features: translation.features,
+    tags: translation.tags,
+  };
+}
+
 const lastModDate = process.env.SITEMAP_LASTMOD || '2026-11-30';
 
-const sitemapUrls = [
-  `  <url>
-    <loc>https://mhkarami97.ir/</loc>
-    <lastmod>${lastModDate}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>`,
-  `  <url>
-    <loc>https://mhkarami97.ir/privacy</loc>
-    <lastmod>${lastModDate}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>`,
-  `  <url>
-    <loc>https://mhkarami97.ir/contact</loc>
-    <lastmod>${lastModDate}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`,
-  `  <url>
-    <loc>https://mhkarami97.ir/resume</loc>
-    <lastmod>${lastModDate}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`,
-];
+const LABELS = {
+  fa: {
+    home: 'خانه',
+    back: 'بازگشت به صفحه اصلی',
+    languageSwitch: 'English',
+    languageSwitchHref: 'en',
+    features: 'ویژگی‌ها و قابلیت‌های کلیدی',
+    featuresCount: (n) => `${n} ویژگی`,
+    screenshots: 'تصاویر و پیش‌نمایش محیط برنامه',
+    screenshotsCount: (n) => `${n} تصویر`,
+    about: (name) => `درباره و معرفی کامل ${name}`,
+    security: '🛡️ تضمین امنیت',
+    author: '👤 محمد حسین کرمی',
+    category: 'دسته‌بندی:',
+    license: 'مجوز:',
+    licenseValue: 'کاملاً رایگان برای عموم کاربران',
+    developer: 'توسعه‌دهنده:',
+    designedBy: 'طراحی و توسعه با ❤️ توسط',
+    authorName: 'محمد حسین کرمی',
+    appBadge: 'PWA / وب‌اپلیکیشن',
+    mainImageAlt: (name) => `${name} - تصویر اصلی`,
+    imageAlt: (name, index) => `${name} - تصویر ${index}`,
+    metaAuthor: 'محمد حسین کرمی | Mohammad Hossein Karami',
+    siteName: 'محمد حسین کرمی',
+    htmlLang: 'fa',
+    dir: 'rtl',
+    locale: 'fa_IR',
+    alternateLocale: 'en_US',
+    inLanguage: 'fa',
+    androidSub: 'دریافت نسخه اندروید',
+    androidMain: 'دانلود از کافه بازار',
+    iosSub: 'اجرا در وب، آیفون و دسکتاپ',
+    iosMain: 'نسخه تحت وب (PWA)',
+    jetbrainsMain: 'دریافت از JetBrains Marketplace',
+    jetbrainsSub: 'افزونه رسمی محیط توسعه Rider و IntelliJ',
+    windowsMain: 'دانلود مستقیم برای ویندوز',
+    windowsSub: 'نسخه رسمی ویندوز (GitHub Releases)',
+    nugetMain: 'مشاهده در مخزن NuGet Gallery',
+    nugetSub: 'نصب با دستور dotnet add package',
+    npmMain: 'مشاهده در مخزن npm Registry',
+    npmSub: 'نصب با دستور npm i',
+    browserMain: 'نصب افزونه در مرورگر (اج / کروم)',
+    browserSub: 'نصب رایگان از فروشگاه افزونه‌ها',
+    botMain: 'ورود به ربات در تلگرام',
+    botSub: 'اجرا و استفاده رایگان در تلگرام',
+    websiteMain: 'ورود به وب‌سایت رسمی',
+    websiteSub: 'مشاهده آنلاین در مرورگر',
+    defaultMain: 'مشاهده و استفاده از محصول',
+    defaultSub: 'لینک مستقیم به صفحه محصول',
+  },
+  en: {
+    home: 'Home',
+    back: 'Back to home',
+    languageSwitch: 'فارسی',
+    languageSwitchHref: 'fa',
+    features: 'Key features and capabilities',
+    featuresCount: (n) => `${n} features`,
+    screenshots: 'Screenshots and app preview',
+    screenshotsCount: (n) => `${n} images`,
+    about: (name) => `About ${name}`,
+    security: '🛡️ Security guaranteed',
+    author: '👤 Mohammad Hossein Karami',
+    category: 'Category:',
+    license: 'License:',
+    licenseValue: 'Completely free for all users',
+    developer: 'Developer:',
+    designedBy: 'Designed and developed with ❤️ by',
+    authorName: 'Mohammad Hossein Karami',
+    appBadge: 'PWA / Web app',
+    mainImageAlt: (name) => `${name} - main image`,
+    imageAlt: (name, index) => `${name} - image ${index}`,
+    metaAuthor: 'Mohammad Hossein Karami',
+    siteName: 'Mohammad Hossein Karami',
+    htmlLang: 'en',
+    dir: 'ltr',
+    locale: 'en_US',
+    alternateLocale: 'fa_IR',
+    inLanguage: 'en',
+    androidSub: 'Get the Android version',
+    androidMain: 'Download from Cafe Bazaar',
+    iosSub: 'Run on the web, iPhone, and desktop',
+    iosMain: 'Web version (PWA)',
+    jetbrainsMain: 'Get it on JetBrains Marketplace',
+    jetbrainsSub: 'Official plugin for Rider and IntelliJ',
+    windowsMain: 'Download for Windows',
+    windowsSub: 'Official Windows release (GitHub Releases)',
+    nugetMain: 'View on NuGet Gallery',
+    nugetSub: 'Install with dotnet add package',
+    npmMain: 'View on npm Registry',
+    npmSub: 'Install with npm i',
+    browserMain: 'Install the browser extension (Edge / Chrome)',
+    browserSub: 'Free install from the extension store',
+    botMain: 'Open the Telegram bot',
+    botSub: 'Free to use on Telegram',
+    websiteMain: 'Visit the official website',
+    websiteSub: 'View it online in your browser',
+    defaultMain: 'View and use the product',
+    defaultSub: 'Direct link to the product page',
+  },
+};
 
-for (const p of products) {
-  const itemDir = path.join(pDir, p.id);
-  fs.mkdirSync(itemDir, { recursive: true });
+function buildActionButtons(product, language) {
+  const labels = LABELS[language];
+  let html = '';
 
-  const canonicalUrl = `https://mhkarami97.ir/p/${p.id}`;
+  if (product.type === 'app') {
+    if (product.links && product.links.android) {
+      html += `
+        <a href="${escapeHtml(product.links.android)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-action">
+          <span class="btn-sub">${labels.androidSub}</span>
+          <span class="btn-main">${labels.androidMain}</span>
+        </a>`;
+    }
+    if (product.links && product.links.ios) {
+      html += `
+        <a href="${escapeHtml(product.links.ios)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-secondary-action">
+          <span class="btn-sub">${labels.iosSub}</span>
+          <span class="btn-main">${labels.iosMain}</span>
+        </a>`;
+    }
+    return html;
+  }
+
+  if (!product.links || !product.links.direct) return html;
+
+  const direct = product.links.direct;
+  const cat = product.category || '';
+  const lowerCat = cat.toLowerCase();
+  let mainLabel = labels.defaultMain;
+  let subLabel = labels.defaultSub;
+  let btnStyleClass = 'btn-primary-action';
+
+  if (cat.includes('JetBrains') || direct.includes('jetbrains.com')) {
+    mainLabel = labels.jetbrainsMain;
+    subLabel = labels.jetbrainsSub;
+    btnStyleClass = 'btn-neutral-action';
+  } else if (
+    cat.includes('ویندوز') ||
+    lowerCat.includes('windows') ||
+    (direct.includes('github.com') && direct.includes('/releases'))
+  ) {
+    mainLabel = labels.windowsMain;
+    subLabel = labels.windowsSub;
+    btnStyleClass = 'btn-primary-action';
+  } else if (cat.includes('NuGet') || direct.includes('nuget.org')) {
+    mainLabel = labels.nugetMain;
+    subLabel = labels.nugetSub;
+    btnStyleClass = 'btn-primary-action';
+  } else if (cat.includes('NPM') || direct.includes('npmjs.com')) {
+    mainLabel = labels.npmMain;
+    subLabel = labels.npmSub;
+    btnStyleClass = 'btn-primary-action';
+  } else if (
+    cat.includes('مرورگر') ||
+    lowerCat.includes('browser') ||
+    direct.includes('microsoftedge.com') ||
+    direct.includes('chrome.google.com')
+  ) {
+    mainLabel = labels.browserMain;
+    subLabel = labels.browserSub;
+    btnStyleClass = 'btn-primary-action';
+  } else if (
+    product.type === 'bot' ||
+    direct.includes('t.me') ||
+    direct.includes('telegram.me')
+  ) {
+    mainLabel = labels.botMain;
+    subLabel = labels.botSub;
+    btnStyleClass = 'btn-info-action';
+  } else if (
+    product.type === 'website' ||
+    cat.includes('سایت') ||
+    cat.includes('وب') ||
+    lowerCat.includes('website')
+  ) {
+    mainLabel = labels.websiteMain;
+    subLabel = labels.websiteSub;
+    btnStyleClass = 'btn-primary-action';
+  }
+
+  html += `
+      <a href="${escapeHtml(direct)}" target="_blank" rel="noopener noreferrer" class="btn-action ${btnStyleClass}">
+        <span class="btn-sub">${subLabel}</span>
+        <span class="btn-main">${mainLabel}</span>
+      </a>`;
+  return html;
+}
+
+function buildFeatures(product, language) {
+  const labels = LABELS[language];
+  if (!product.features || product.features.length === 0) return '';
+
+  return `
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">${labels.features}</h2>
+          <span class="badge-count">${labels.featuresCount(product.features.length)}</span>
+        </div>
+        <div class="features-grid">
+          ${product.features
+            .map(
+              (feature) =>
+                `<div class="feature-item"><span class="check">✓</span><span>${escapeHtml(feature)}</span></div>`,
+            )
+            .join('')}
+        </div>
+      </section>`;
+}
+
+function buildScreenshots(product, language) {
+  const labels = LABELS[language];
+  if (!product.screenshots || product.screenshots.length === 0) return '';
+  const name = escapeHtml(product.name);
+
+  return `
+      <section class="section-card screenshot-section">
+        <div class="section-header">
+          <div class="window-controls">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <h2 class="section-title">${labels.screenshots}</h2>
+          <span class="badge-count">${labels.screenshotsCount(product.screenshots.length)}</span>
+        </div>
+        <div class="preview-box">
+          <img src="${product.screenshots[0]}" alt="${labels.mainImageAlt(name)}" class="main-preview-img" loading="eager" />
+        </div>
+        ${
+          product.screenshots.length > 1
+            ? `<div class="screenshots-scroll">
+                ${product.screenshots
+                  .map(
+                    (screenshot, index) =>
+                      `<img src="${screenshot}" alt="${labels.imageAlt(name, index + 1)}" class="screenshot-img" loading="lazy" />`,
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
+      </section>`;
+}
+
+function buildDescription(product, language) {
+  const labels = LABELS[language];
+  if (!product.fullDescription) return '';
+  const name = escapeHtml(product.name);
+  const category = escapeHtml(product.category);
+
+  const paragraphs = product.fullDescription
+    .split('\n\n')
+    .map((para) => {
+      const trimmed = para.trim();
+      if (!trimmed) return '';
+      const lines = trimmed.split('\n');
+      const isList =
+        lines.length > 1 &&
+        lines.every(
+          (line) =>
+            line.trim().startsWith('-') ||
+            line.trim().startsWith('•') ||
+            line.trim().startsWith('*') ||
+            /^\d+\./.test(line.trim()),
+        );
+      if (isList) {
+        return `<ul class="desc-list">${lines
+          .map(
+            (line) =>
+              `<li><span class="bullet">◆</span><span>${escapeHtml(
+                line.replace(/^[-•*]|\d+\./, '').trim(),
+              )}</span></li>`,
+          )
+          .join('')}</ul>`;
+      }
+      return `<p>${escapeHtml(trimmed).replace(/\n/g, '<br/>')}</p>`;
+    })
+    .filter(Boolean)
+    .join('');
+
+  return `
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">${labels.about(name)}</h2>
+          <div class="header-badges">
+            <span>${labels.security}</span>
+            <span>•</span>
+            <span>${labels.author}</span>
+          </div>
+        </div>
+        <div class="description-body">${paragraphs}</div>
+        <div class="desc-footer">
+          <div><strong>${labels.category}</strong> ${category}</div>
+          <div><strong>${labels.license}</strong> ${labels.licenseValue}</div>
+          <div><strong>${labels.developer}</strong> <a href="https://mhkarami97.ir">${labels.authorName}</a></div>
+        </div>
+      </section>`;
+}
+
+function renderProductPage(product, language) {
+  const labels = LABELS[language];
+  const isEnglish = language === 'en';
+  const prefix = isEnglish ? '/en' : '';
+  const canonicalUrl = `https://mhkarami97.ir${prefix}/p/${product.id}`;
+  const faUrl = `https://mhkarami97.ir/p/${product.id}`;
+  const enUrl = `https://mhkarami97.ir/en/p/${product.id}`;
   const ogImage =
-    p.screenshots && p.screenshots.length > 0
-      ? `https://mhkarami97.ir${p.screenshots[0]}`
-      : `https://mhkarami97.ir${p.icon}`;
+    product.screenshots && product.screenshots.length > 0
+      ? `https://mhkarami97.ir${product.screenshots[0]}`
+      : `https://mhkarami97.ir${product.icon}`;
 
-  const metaDesc = escapeHtml(p.shortDescription || p.title);
-  const escapedTitle = escapeHtml(`${p.title} | محمد حسین کرمی`);
-  const escapedName = escapeHtml(p.name);
-  const escapedCategory = escapeHtml(p.category);
+  const metaDesc = escapeHtml(product.shortDescription || product.title);
+  const escapedTitle = escapeHtml(`${product.title} | ${labels.authorName}`);
+  const escapedName = escapeHtml(product.name);
+  const escapedCategory = escapeHtml(product.category);
+  const switchHref = isEnglish ? `/p/${product.id}` : `/en/p/${product.id}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': p.type === 'app' ? 'SoftwareApplication' : 'WebApplication',
-    name: p.name,
-    headline: p.title,
-    description: p.shortDescription || p.fullDescription,
+    '@type': product.type === 'app' ? 'SoftwareApplication' : 'WebApplication',
+    name: product.name,
+    headline: product.title,
+    description: product.shortDescription || product.fullDescription,
     image: ogImage,
     url: canonicalUrl,
-    inLanguage: 'fa',
+    inLanguage: language,
     isAccessibleForFree: true,
-    applicationCategory: p.category,
+    applicationCategory: product.category,
     operatingSystem:
-      p.type === 'app'
+      product.type === 'app'
         ? 'Android, iOS, Web (PWA)'
-        : p.type === 'extension'
+        : product.type === 'extension'
           ? 'Browser (Edge, Chrome)'
           : 'Cross-platform',
     author: {
@@ -117,185 +420,26 @@ for (const p of products) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'خانه',
-        item: 'https://mhkarami97.ir/',
+        name: labels.home,
+        item: `https://mhkarami97.ir${prefix || '/'}`,
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: p.category,
-        item: 'https://mhkarami97.ir/',
+        name: product.category,
+        item: `https://mhkarami97.ir${prefix || '/'}`,
       },
       {
         '@type': 'ListItem',
         position: 3,
-        name: p.name,
+        name: product.name,
         item: canonicalUrl,
       },
     ],
   };
 
-  let actionButtonsHtml = '';
-  if (p.type === 'app') {
-    if (p.links && p.links.android) {
-      actionButtonsHtml += `
-        <a href="${escapeHtml(p.links.android)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-action">
-          <span class="btn-sub">دریافت نسخه اندروید</span>
-          <span class="btn-main">دانلود از کافه بازار</span>
-        </a>`;
-    }
-    if (p.links && p.links.ios) {
-      actionButtonsHtml += `
-        <a href="${escapeHtml(p.links.ios)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-secondary-action">
-          <span class="btn-sub">اجرا در وب، آیفون و دسکتاپ</span>
-          <span class="btn-main">نسخه تحت وب (PWA)</span>
-        </a>`;
-    }
-  } else if (p.links && p.links.direct) {
-    const direct = p.links.direct;
-    const cat = p.category || '';
-    let mainLabel = 'مشاهده و استفاده از محصول';
-    let subLabel = 'لینک مستقیم به صفحه محصول';
-    let btnStyleClass = 'btn-primary-action';
-
-    if (cat.includes('JetBrains') || direct.includes('jetbrains.com')) {
-      mainLabel = 'دریافت از JetBrains Marketplace';
-      subLabel = 'افزونه رسمی محیط توسعه Rider و IntelliJ';
-      btnStyleClass = 'btn-neutral-action';
-    } else if (
-      cat.includes('ویندوز') ||
-      (direct.includes('github.com') && direct.includes('/releases'))
-    ) {
-      mainLabel = 'دانلود مستقیم برای ویندوز';
-      subLabel = 'نسخه رسمی ویندوز (GitHub Releases)';
-      btnStyleClass = 'btn-primary-action';
-    } else if (cat.includes('NuGet') || direct.includes('nuget.org')) {
-      mainLabel = 'مشاهده در مخزن NuGet Gallery';
-      subLabel = 'نصب با دستور dotnet add package';
-      btnStyleClass = 'btn-primary-action';
-    } else if (cat.includes('NPM') || direct.includes('npmjs.com')) {
-      mainLabel = 'مشاهده در مخزن npm Registry';
-      subLabel = 'نصب با دستور npm i';
-      btnStyleClass = 'btn-primary-action';
-    } else if (
-      cat.includes('مرورگر') ||
-      direct.includes('microsoftedge.com') ||
-      direct.includes('chrome.google.com')
-    ) {
-      mainLabel = 'نصب افزونه در مرورگر (اج / کروم)';
-      subLabel = 'نصب رایگان از فروشگاه افزونه‌ها';
-      btnStyleClass = 'btn-primary-action';
-    } else if (
-      p.type === 'bot' ||
-      direct.includes('t.me') ||
-      direct.includes('telegram.me')
-    ) {
-      mainLabel = 'ورود به ربات در تلگرام';
-      subLabel = 'اجرا و استفاده رایگان در تلگرام';
-      btnStyleClass = 'btn-info-action';
-    } else if (
-      p.type === 'website' ||
-      cat.includes('سایت') ||
-      cat.includes('وب')
-    ) {
-      mainLabel = 'ورود به وب‌سایت رسمی';
-      subLabel = 'مشاهده آنلاین در مرورگر';
-      btnStyleClass = 'btn-primary-action';
-    }
-
-    actionButtonsHtml += `
-      <a href="${escapeHtml(direct)}" target="_blank" rel="noopener noreferrer" class="btn-action ${btnStyleClass}">
-        <span class="btn-sub">${subLabel}</span>
-        <span class="btn-main">${mainLabel}</span>
-      </a>`;
-  }
-
-  let featuresHtml = '';
-  if (p.features && p.features.length > 0) {
-    featuresHtml = `
-      <section class="section-card">
-        <div class="section-header">
-          <h2 class="section-title">ویژگی‌ها و قابلیت‌های کلیدی</h2>
-          <span class="badge-count">${p.features.length} ویژگی</span>
-        </div>
-        <div class="features-grid">
-          ${p.features.map((f) => `<div class="feature-item"><span class="check">✓</span><span>${escapeHtml(f)}</span></div>`).join('')}
-        </div>
-      </section>`;
-  }
-
-  let screenshotsHtml = '';
-  if (p.screenshots && p.screenshots.length > 0) {
-    screenshotsHtml = `
-      <section class="section-card screenshot-section">
-        <div class="section-header">
-          <div class="window-controls">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <h2 class="section-title">تصاویر و پیش‌نمایش محیط برنامه</h2>
-          <span class="badge-count">${p.screenshots.length} تصویر</span>
-        </div>
-        <div class="preview-box">
-          <img src="${p.screenshots[0]}" alt="${escapedName} - تصویر اصلی" class="main-preview-img" loading="eager" />
-        </div>
-        ${
-          p.screenshots.length > 1
-            ? `<div class="screenshots-scroll">
-                ${p.screenshots.map((s, i) => `<img src="${s}" alt="${escapedName} - تصویر ${i + 1}" class="screenshot-img" loading="lazy" />`).join('')}
-              </div>`
-            : ''
-        }
-      </section>`;
-  }
-
-  let descHtml = '';
-  if (p.fullDescription) {
-    const paragraphs = p.fullDescription
-      .split('\n\n')
-      .map((para) => {
-        const trimmed = para.trim();
-        if (!trimmed) return '';
-        const lines = trimmed.split('\n');
-        const isList =
-          lines.length > 1 &&
-          lines.every(
-            (l) =>
-              l.trim().startsWith('-') ||
-              l.trim().startsWith('•') ||
-              l.trim().startsWith('*') ||
-              /^\d+\./.test(l.trim()),
-          );
-        if (isList) {
-          return `<ul class="desc-list">${lines.map((l) => `<li><span class="bullet">◆</span><span>${escapeHtml(l.replace(/^[-•*]|\d+\./, '').trim())}</span></li>`).join('')}</ul>`;
-        }
-        return `<p>${escapeHtml(trimmed).replace(/\n/g, '<br/>')}</p>`;
-      })
-      .filter(Boolean)
-      .join('');
-
-    descHtml = `
-      <section class="section-card">
-        <div class="section-header">
-          <h2 class="section-title">درباره و معرفی کامل ${escapedName}</h2>
-          <div class="header-badges">
-            <span>🛡️ تضمین امنیت</span>
-            <span>•</span>
-            <span>👤 محمد حسین کرمی</span>
-          </div>
-        </div>
-        <div class="description-body">${paragraphs}</div>
-        <div class="desc-footer">
-          <div><strong>دسته‌بندی:</strong> ${escapedCategory}</div>
-          <div><strong>مجوز:</strong> کاملاً رایگان برای عموم کاربران</div>
-          <div><strong>توسعه‌دهنده:</strong> <a href="https://mhkarami97.ir">محمد حسین کرمی</a></div>
-        </div>
-      </section>`;
-  }
-
-  const html = `<!doctype html>
-<html lang="fa" dir="rtl" data-theme="procyon">
+  return `<!doctype html>
+<html lang="${labels.htmlLang}" dir="${labels.dir}" data-theme="procyon">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -303,10 +447,13 @@ for (const p of products) {
 
     <meta name="title" content="${escapedTitle}" />
     <meta name="description" content="${metaDesc}" />
-    <meta name="keywords" content="${escapeHtml(p.tags?.join(', ') || p.name)}" />
-    <meta name="author" content="محمد حسین کرمی | Mohammad Hossein Karami" />
+    <meta name="keywords" content="${escapeHtml(product.tags?.join(', ') || product.name)}" />
+    <meta name="author" content="${labels.metaAuthor}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="alternate" hreflang="fa" href="${faUrl}" />
+    <link rel="alternate" hreflang="en" href="${enUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${faUrl}" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -315,8 +462,9 @@ for (const p of products) {
     <meta property="og:description" content="${metaDesc}" />
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:image:alt" content="${escapedTitle}" />
-    <meta property="og:site_name" content="محمد حسین کرمی" />
-    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="${labels.siteName}" />
+    <meta property="og:locale" content="${labels.locale}" />
+    <meta property="og:locale:alternate" content="${labels.alternateLocale}" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -354,24 +502,25 @@ for (const p of products) {
         background-color: var(--bg-page);
         color: var(--text);
         line-height: 1.6;
-        direction: rtl;
-        text-align: right;
+        direction: ${labels.dir};
+        text-align: ${isEnglish ? 'left' : 'right'};
       }
       .container { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
       .nav-top {
-        display: flex; align-items: center; justify-content: space-between;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
         background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
         border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px;
         margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        flex-wrap: wrap;
       }
-      .btn-back {
+      .btn-back, .btn-lang {
         display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
         background: rgba(111,72,255,0.08); border: 1px solid rgba(111,72,255,0.2); border-radius: 12px;
         color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700;
         transition: all 0.2s;
       }
-      .btn-back:hover { background: var(--primary); color: #fff; }
-      .breadcrumb { font-size: 13px; color: #666; display: flex; align-items: center; gap: 8px; }
+      .btn-back:hover, .btn-lang:hover { background: var(--primary); color: #fff; }
+      .breadcrumb { font-size: 13px; color: #666; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .breadcrumb-badge {
         background: rgba(111,72,255,0.1); color: var(--primary); padding: 2px 8px;
         border-radius: 9999px; font-weight: 600; font-size: 12px;
@@ -400,7 +549,7 @@ for (const p of products) {
       .short-desc { font-size: 16px; color: #555; margin-bottom: 22px; line-height: 1.7; }
       .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
       .btn-action {
-        display: inline-flex; flex-direction: column; text-align: right;
+        display: inline-flex; flex-direction: column; text-align: ${isEnglish ? 'left' : 'right'};
         padding: 10px 20px; border-radius: 16px; text-decoration: none;
         transition: all 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
       }
@@ -416,8 +565,9 @@ for (const p of products) {
         padding: 28px; box-shadow: 0 10px 30px -8px rgba(0,0,0,0.05); margin-bottom: 24px;
       }
       .section-header {
-        display: flex; align-items: center; justify-content: space-between;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
         border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+        flex-wrap: wrap;
       }
       .section-title { font-size: 20px; font-weight: 800; color: var(--text); }
       .badge-count {
@@ -487,56 +637,177 @@ for (const p of products) {
     <div id="root">
       <div class="container">
         <nav class="nav-top">
-          <a href="/" class="btn-back">&rarr; بازگشت به صفحه اصلی</a>
+          <a href="${isEnglish ? '/en' : '/'}" class="btn-back">&rarr; ${labels.back}</a>
           <div class="breadcrumb">
-            <span>خانه</span>
+            <span>${labels.home}</span>
             <span>/</span>
             <span class="breadcrumb-badge">${escapedCategory}</span>
             <span>/</span>
             <strong>${escapedName}</strong>
           </div>
+          <a href="${switchHref}" class="btn-lang" hreflang="${labels.languageSwitchHref}" lang="${labels.languageSwitchHref}">${labels.languageSwitch}</a>
         </nav>
 
         <article class="hero-card">
-          <img src="${p.icon}" alt="${escapedName}" class="product-icon" />
+          <img src="${product.icon}" alt="${escapedName}" class="product-icon" />
           <div class="hero-content">
             <div class="badges-row">
               <span class="badge">${escapedCategory}</span>
-              ${p.type === 'app' ? '<span class="badge">PWA / وب‌اپلیکیشن</span>' : ''}
+              ${product.type === 'app' ? `<span class="badge">${labels.appBadge}</span>` : ''}
             </div>
             <h1>${escapedTitle}</h1>
             <p class="short-desc">${metaDesc}</p>
             <div class="actions">
-              ${actionButtonsHtml}
+              ${buildActionButtons(product, language)}
             </div>
           </div>
         </article>
 
-        ${screenshotsHtml}
-        ${featuresHtml}
-        ${descHtml}
+        ${buildScreenshots(product, language)}
+        ${buildFeatures(product, language)}
+        ${buildDescription(product, language)}
 
         <footer>
-          <p>طراحی و توسعه با ❤️ توسط <a href="https://mhkarami97.ir">محمد حسین کرمی</a></p>
+          <p>${labels.designedBy} <a href="https://mhkarami97.ir">${labels.authorName}</a></p>
         </footer>
       </div>
     </div>
+    <script>
+      (function () {
+        var language = '${language}';
+        try {
+          localStorage.setItem('mhkarami97-language', language);
+        } catch (error) {
+          // Ignore storage errors.
+        }
+        var link = document.querySelector('.btn-lang');
+        if (!link) return;
+        link.addEventListener('click', function () {
+          try {
+            localStorage.setItem(
+              'mhkarami97-language',
+              link.getAttribute('hreflang'),
+            );
+          } catch (error) {
+            // Ignore storage errors.
+          }
+        });
+      })();
+    </script>
   </body>
 </html>`;
+}
 
-  fs.writeFileSync(path.join(itemDir, 'index.html'), html, 'utf-8');
+for (const product of products) {
+  const faHtml = renderProductPage(product, 'fa');
+  const faItemDir = path.join(pDir, product.id);
+  fs.mkdirSync(faItemDir, { recursive: true });
+  fs.writeFileSync(path.join(faItemDir, 'index.html'), faHtml, 'utf-8');
 
-  sitemapUrls.push(`  <url>
-    <loc>${canonicalUrl}</loc>
+  const localized = localizeProduct(product, 'en');
+  const enHtml = renderProductPage(localized, 'en');
+  const enItemDir = path.join(enPDir, product.id);
+  fs.mkdirSync(enItemDir, { recursive: true });
+  fs.writeFileSync(path.join(enItemDir, 'index.html'), enHtml, 'utf-8');
+}
+
+const sitemapEntries = [];
+
+function addSitemapEntry({ loc, changefreq, priority, alternates }) {
+  const alternateTags = (alternates || [])
+    .map(
+      ([hreflang, href]) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
+    )
+    .join('\n');
+
+  sitemapEntries.push(`  <url>
+    <loc>${loc}</loc>
     <lastmod>${lastModDate}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+${alternateTags}
   </url>`);
 }
 
+const pageAlternates = (faPath) => [
+  ['fa', `https://mhkarami97.ir${faPath}`],
+  ['en', `https://mhkarami97.ir${faPath === '/' ? '/en' : `/en${faPath}`}`],
+  ['x-default', `https://mhkarami97.ir${faPath}`],
+];
+
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/',
+  changefreq: 'daily',
+  priority: '1.0',
+  alternates: pageAlternates('/', '/'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/en',
+  changefreq: 'daily',
+  priority: '1.0',
+  alternates: pageAlternates('/', '/'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/privacy',
+  changefreq: 'monthly',
+  priority: '0.3',
+  alternates: pageAlternates('/privacy', '/privacy'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/en/privacy',
+  changefreq: 'monthly',
+  priority: '0.3',
+  alternates: pageAlternates('/privacy', '/privacy'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/contact',
+  changefreq: 'monthly',
+  priority: '0.7',
+  alternates: pageAlternates('/contact', '/contact'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/en/contact',
+  changefreq: 'monthly',
+  priority: '0.7',
+  alternates: pageAlternates('/contact', '/contact'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/resume',
+  changefreq: 'monthly',
+  priority: '0.8',
+  alternates: pageAlternates('/resume', '/resume'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/en/resume',
+  changefreq: 'monthly',
+  priority: '0.8',
+  alternates: pageAlternates('/resume', '/resume'),
+});
+
+for (const product of products) {
+  const alternates = [
+    ['fa', `https://mhkarami97.ir/p/${product.id}`],
+    ['en', `https://mhkarami97.ir/en/p/${product.id}`],
+    ['x-default', `https://mhkarami97.ir/p/${product.id}`],
+  ];
+  addSitemapEntry({
+    loc: `https://mhkarami97.ir/p/${product.id}`,
+    changefreq: 'weekly',
+    priority: '0.8',
+    alternates,
+  });
+  addSitemapEntry({
+    loc: `https://mhkarami97.ir/en/p/${product.id}`,
+    changefreq: 'weekly',
+    priority: '0.8',
+    alternates,
+  });
+}
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries.join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
@@ -620,5 +891,5 @@ Sitemap: https://mhkarami97.ir/sitemap-subdomains.xml
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 
 console.log(
-  '[generate-static] Successfully generated static pages, sitemap.xml, sitemap-subdomains.xml, and robots.txt',
+  '[generate-static] Successfully generated bilingual static pages, sitemap.xml, sitemap-subdomains.xml, and robots.txt',
 );

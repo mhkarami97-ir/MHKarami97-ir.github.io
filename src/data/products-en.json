@@ -1,0 +1,2203 @@
+{
+  "mhk.webtools": {
+    "id": "mhk.webtools",
+    "name": "Toolbox",
+    "title": "Toolbox",
+    "category": "App",
+    "shortDescription": "A practical toolbox with more than 60 tools, fully offline and with no data sent to any server",
+    "fullDescription": "Toolbox is a professional collection of everyday tools that works without an internet connection. No extra information is collected from the user, and all data is stored only on your own device; nothing is sent to a server.\n\nThe app is multilingual and offers dark and light modes, so it stays comfortable during long sessions.\n\nText and developer tools: text editor, text generator, word counter, text formatter, text comparison, JSON, regex, metadata, log analysis, and cron jobs.\n\nSecurity and encryption: text encryption, encoder, password generator, secure text, and website block checker.\n\nPersonal and financial management: notes, checklist, habit tracker, daily planner, Pomodoro timer, bill splitting, debt management, personal budget, medication management, warranty management, and home inventory.\n\nMedia and images: image compressor, file compressor, voice changer, watermark, favicon, QR code, color palette, and meme generator.\n\nLocal communication and sharing: local sharing, local video and voice calls, offline Bluetooth chat, offline local event announcements, and event logs.\n\nOther tools: calculator, unit converter, currency converter, date, time, stopwatch, weather, provincial license plates and phone codes, trip planner, meeting finder, map, downloader, Leitner system, typing practice, mind map, metronome, Q&A, person info, story map, planning poker, opportunity canvas, plant care, survival kit, and safe points.",
+    "features": [
+      "Multilingual with dark and light modes",
+      "Fully offline operation with no internet required",
+      "Data stored only on the user's device",
+      "Text and developer tools: editor, JSON, regex, and text comparison",
+      "Security tools: text encryption, password, and secure text",
+      "Management tools: checklist, budget, debt, medication, and warranty",
+      "Media tools: image compressor, voice changer, watermark, and meme generator",
+      "Local sharing and chat over Bluetooth and local network"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Toolbox",
+      "Online Tools",
+      "Offline Tools",
+      "Calculator",
+      "Unit Converter",
+      "Encryption",
+      "Compressor",
+      "Checklist",
+      "Utility App"
+    ]
+  },
+  "mhk.sport": {
+    "id": "mhk.sport",
+    "name": "Body Builder",
+    "title": "Body Builder",
+    "category": "App",
+    "shortDescription": "A complete library of bodybuilding exercises with animations, step-by-step instructions, and workout progress tracking",
+    "fullDescription": "This app provides a complete library of bodybuilding exercises with demonstration animations, so you can see the correct movement pattern for each exercise visually rather than through text or static images alone.\n\nYou can filter and search exercises by muscle group (chest, back, shoulders, arms, legs, abs, and lower back) and by equipment (dumbbells, barbell, machines, resistance bands, or bodyweight). That makes it easier to plan workouts for the gym or for home.\n\nAlongside the animation, each exercise includes step-by-step instructions, safety tips, and common mistakes, so you can learn proper form without an in-person trainer and lower your risk of injury.\n\nYou can build a personalized workout plan from the exercises, log your sets and reps, and follow your progress with charts. The simple, fast interface keeps workout logging smooth.",
+    "features": [
+      "Animation for every bodybuilding exercise",
+      "Filter by muscle group and equipment",
+      "Step-by-step instructions, safety tips, and common mistakes",
+      "Build a personalized workout plan",
+      "Log sets and reps with progress charts",
+      "Responsive design for mobile and tablet",
+      "Install as a PWA and use offline",
+      "On-device data storage and a right-to-left Persian interface"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Body Builder",
+      "Bodybuilding",
+      "Workout",
+      "Sport",
+      "Gym",
+      "Workout Plan",
+      "Exercise Guide"
+    ]
+  },
+  "mhk.calender": {
+    "id": "mhk.calender",
+    "name": "Persian Calendar",
+    "title": "Smart Persian Calendar",
+    "category": "App",
+    "shortDescription": "A smart Persian calendar with holidays, prayer times, date conversion, and age calculation",
+    "fullDescription": "Smart Persian Calendar is a free tool that displays Solar Hijri (Shamsi), Gregorian, and lunar dates side by side and shows the national, religious, and international occasions for each day.\n\n- Display the Persian calendar with the Gregorian and lunar equivalent for each day\n- National, religious, and international occasions and official holidays\n- Date conversion between the Persian, Gregorian, and lunar calendars\n- Prayer times (dawn, noon, sunset, and evening) based on your location\n- Accurate age calculation in years, months, and days, plus a countdown to the next birthday\n\nThe app supports light and dark themes and works fully offline after the first visit. Its simple, fast interface is designed for daily use.",
+    "features": [
+      "Show Persian, Gregorian, and lunar dates side by side",
+      "National, religious, and international occasions and official holidays",
+      "Date conversion between the three calendars",
+      "Prayer times calculated from your location",
+      "Accurate age calculation and birthday countdown",
+      "Light and dark theme support",
+      "Offline operation after the first visit",
+      "Simple, fast, Persian interface"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Persian Calendar",
+      "Calendar",
+      "Prayer Times",
+      "Date Conversion",
+      "Holidays",
+      "Age Calculator"
+    ]
+  },
+  "mhk.shirdalmarket": {
+    "id": "mhk.shirdalmarket",
+    "name": "Shirdal Market",
+    "title": "Shirdal Market | Handicrafts Store",
+    "category": "App",
+    "shortDescription": "An online store for Iranian handicrafts: carpets, gabbeh, pottery, woodcarving, and khatam",
+    "fullDescription": "Shirdal Market is a platform for buying and selling authentic Iranian handicrafts online, such as carpets, gabbeh, pottery, woodcarving, khatam marquetry, and other traditional arts. Its goal is to introduce and preserve Iran's cultural heritage.\n\nIn this app you can view products in full detail, shop securely, track your order, and get in touch with artisans directly.\n\n- Browse products with detailed images and descriptions\n- Categories by type of handicraft and region of production\n- Advanced search and filtering",
+    "features": [
+      "Products with detailed images and descriptions",
+      "Categories by type of handicraft",
+      "Categories by region of production",
+      "Advanced search and filtering",
+      "Secure checkout and order tracking",
+      "Direct contact with artisans",
+      "Responsive design for mobile and tablet",
+      "A showcase of Iran's traditional arts"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Shirdal Market",
+      "Handicrafts",
+      "Online Store",
+      "Carpet",
+      "Pottery",
+      "Khatam",
+      "Iranian Traditional Art"
+    ]
+  },
+  "mhk.finance": {
+    "id": "mhk.finance",
+    "name": "Finance Manager",
+    "title": "My Finance Manager",
+    "category": "App",
+    "shortDescription": "Personal income and expense management with a Persian calendar, multiple wallets, and chart-based reports",
+    "fullDescription": "My Finance Manager is a simple app for recording and controlling your personal income and expenses. You log transactions, use multiple wallets, and view dates the way Persian users expect through a native Persian calendar.\n\n- Record income and expense transactions\n- Multiple wallets\n- Native Persian calendar\n- Dashboard and chart-based reports\n- CSV and JSON export\n- Dark and light mode\n\nThe app installs as a PWA and stores data on your device.",
+    "features": [
+      "Record income and expense transactions",
+      "Manage multiple wallets",
+      "Native Persian calendar",
+      "Financial dashboard",
+      "Chart-based reports",
+      "CSV and JSON export",
+      "Dark and light mode",
+      "PWA installation and on-device data storage"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Finance Management",
+      "Income and Expenses",
+      "Budget",
+      "Wallet",
+      "Transaction",
+      "Personal Accounting"
+    ]
+  },
+  "mhk.task": {
+    "id": "mhk.task",
+    "name": "Task Manager",
+    "title": "Task Reminder",
+    "category": "App",
+    "shortDescription": "Task management and reminders with a Persian calendar; no sign-up and no data sent",
+    "fullDescription": "Task Reminder is a task management app that works without sign-up and sends no data anywhere. All information is stored only on your device.\n\n- Add, edit, check off, and star tasks along with subtasks\n- Multiple lists with custom colors (work, personal, home, and more)\n- Three-level prioritization and automatic daily, weekly, and monthly recurrence\n- A complete Persian (Jalali) calendar\n- Smart grouping: overdue, today, tomorrow, this week, and later\n- Reminders with notifications before the due date\n- Dark and light mode with automatic saving\n\nThe design is responsive and works from mobile to desktop. It suits anyone who wants to manage daily tasks with a Persian calendar and without depending on the internet.",
+    "features": [
+      "Tasks and subtasks with check-off and starring",
+      "Multiple color-coded lists",
+      "Three-level prioritization",
+      "Automatic daily, weekly, and monthly recurrence",
+      "Complete Persian calendar",
+      "Smart grouping by due date",
+      "Notification reminders",
+      "Dark and light mode and responsive design"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Task Management",
+      "Reminder",
+      "To-Do List",
+      "To-Do",
+      "Planning",
+      "Task Organization"
+    ]
+  },
+  "mhk.chavooshan": {
+    "id": "mhk.chavooshan",
+    "name": "Chavooshan",
+    "title": "Chavooshan | Tour Guide Finder and Travel Agency",
+    "category": "App",
+    "shortDescription": "Find trusted tour guides and travel agencies in Iranian cities, with comparisons and user ratings",
+    "fullDescription": "Chavooshan is a platform that introduces tour guides and reputable travel agencies across Iran and connects travelers with them. You can search and compare by city, location, or type of trip.\n\n- Search for guides and agencies by city and location\n- Complete guide profiles including experience, specialties, and tours organized\n- Reviews and ratings from previous travelers\n- Tour categories (nature, culture, adventure, and more)\n- Direct contact with an agency or guide for coordination and booking\n\nThe app is built for domestic and international travelers so they can find a reliable, experienced guide without scattered searching across social media.",
+    "features": [
+      "Search by city and location",
+      "Complete profile for each guide",
+      "View tours organized",
+      "User reviews and ratings",
+      "Categories by type of trip",
+      "Compare guides and agencies",
+      "Direct contact for coordination and booking",
+      "Suitable for domestic and international travelers"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Chavooshan",
+      "Tour Guide",
+      "Travel Agency",
+      "Travel",
+      "Tourism",
+      "Tour",
+      "Nature Tours"
+    ]
+  },
+  "mhk.zolfdota": {
+    "id": "mhk.zolfdota",
+    "name": "Zolf Dota",
+    "title": "Zolf Dota | Order Management and Tracking",
+    "category": "App",
+    "shortDescription": "Order, customer, and real-time tracking link management for social media stores",
+    "fullDescription": "Zolf Dota is an assistant for Instagram and Telegram stores that answers “Where is my order?” with a tracking link. This mobile-first PWA simplifies recording sales, managing customers, and tracking shipments.\n\nYou record an order in seconds and send the customer a dedicated tracking link so they can see the status of their package.\n\n- A dedicated tracking link showing status and postal tracking code\n- Customer management (Mini CRM) with fast search and purchase history\n- Product management with prices and images\n- Financial reports and daily, weekly, and monthly sales statistics\n- Customer analysis by city, gender, and order source\n- Team management with controlled access that does not expose financial data\n\nIt suits Instagram sellers, Telegram admins, and early-stage online stores that want more transparency and less support workload.",
+    "features": [
+      "A dedicated tracking link for each order",
+      "Status and tracking code display",
+      "Customer management (Mini CRM)",
+      "Product management with prices and images",
+      "Daily, weekly, and monthly revenue reports",
+      "Customer analysis by city, gender, and source",
+      "Team building and operator roles",
+      "Responsive PWA with secure data storage"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Zolf Dota",
+      "Order Management",
+      "Order Tracking",
+      "Instagram Store",
+      "CRM",
+      "Online Sales",
+      "Business"
+    ]
+  },
+  "mhk.dorgardoon": {
+    "id": "mhk.dorgardoon",
+    "name": "Dor Gardoon",
+    "title": "Dor Gardoon | Online Appointment Booking",
+    "category": "App",
+    "shortDescription": "Book appointments online at salons, clinics, and gyms with a Persian calendar, no phone calls",
+    "fullDescription": "Dor Gardoon handles appointment booking without the wait on hold. You find the business you want, pick an available date and time from the Persian calendar, and confirm your appointment.\n\n- Search for businesses by category (salon, dentistry, physiotherapy, counseling, skincare clinic, and more)\n- A complete Persian calendar for choosing a date\n- Live display of available time slots that prevents double booking\n- Track appointment status (pending, confirmed, rejected) in your personal panel\n- Cancel an appointment with a single click\n\nBusiness owners can register their business for free, set weekly working hours, and view appointments from a management dashboard, with no receptionist or phone calls required.",
+    "features": [
+      "Search for businesses by category",
+      "Choose an appointment with the Persian calendar",
+      "Live display of available time slots",
+      "Prevention of double booking",
+      "Appointment status tracking in a personal panel",
+      "One-click appointment cancellation",
+      "Free business registration for owners",
+      "Dashboard for managing appointments and working hours"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Dor Gardoon",
+      "Appointment Booking",
+      "Online Booking",
+      "Salon",
+      "Clinic",
+      "Dentistry",
+      "Gym"
+    ]
+  },
+  "mhk.checklist": {
+    "id": "mhk.checklist",
+    "name": "Checklist",
+    "title": "Smart Checklist",
+    "category": "App",
+    "shortDescription": "Ready-made and personal checklists for travel, work, and life; offline with JSON backup",
+    "fullDescription": "Smart Checklist helps you avoid forgetting things in travel, work, and everyday life. It includes more than 17 ready-made, categorized checklists, from road and air travel to job interviews, starting a software project, weddings, digital security, and car maintenance.\n\n- Add or remove items\n- Create a personal checklist from scratch\n- A live progress bar for each category\n- Back up and restore data as a JSON file\n\nThe app is fully offline and data stays only on your device. It supports dark and light modes, a right-to-left layout, and a responsive interface, and it installs on mobile or desktop like a native app.",
+    "features": [
+      "More than 17 ready-made checklists",
+      "Travel, work, car, and digital security categories",
+      "Add and remove custom items",
+      "Create personal checklists",
+      "Live progress bar",
+      "Backup and restore with a JSON file",
+      "Dark and light mode and right-to-left layout",
+      "PWA installation and offline use"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Checklist",
+      "Travel",
+      "To-Do List",
+      "Reminder",
+      "Digital Security",
+      "Car Maintenance"
+    ]
+  },
+  "mhk.molkrey": {
+    "id": "mhk.molkrey",
+    "name": "Molk Rey",
+    "title": "Molk Rey | Building Management",
+    "category": "App",
+    "shortDescription": "Manage building charges, receipts, repairs, and voting for residential and commercial buildings",
+    "fullDescription": "Molk Rey is an integrated Persian building management system that simplifies the work of managers, board members, owners, and residents without notebooks or scattered messaging groups.\n\nFor managers and board members:\n\n- Register buildings and units with owner and resident information\n- Issue charges in bulk using three methods (fixed, per-area, or combined)\n- Review payment receipts with approval or rejection and a recorded reason\n- Building fund with income and expense reports\n- Track repair requests through to resolution\n- Announcements and voting among residents\n- Automatic late-payment penalties\n\nFor owners and residents:\n\n- View invoices and debts\n- Submit payment receipts with photos\n- Create and track repair requests\n- Book the community hall and amenities online\n- Take part in voting and see the results\n- Manage multiple units with one account\n\nThe app is a PWA, right-to-left and responsive, with role-based access (manager, board member, resident, owner), a free plan for small buildings, and a professional plan for larger needs.",
+    "features": [
+      "Manage buildings and units",
+      "Bulk charge issuance with three calculation methods",
+      "Payment receipt review",
+      "Building fund and financial reports",
+      "Repair requests and tracking",
+      "Announcements and voting",
+      "Community hall booking",
+      "Role-based access with free and professional plans"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Molk Rey",
+      "Building Management",
+      "Building Charges",
+      "Board of Directors",
+      "Apartment",
+      "Voting",
+      "Building Repairs"
+    ]
+  },
+  "mhk.zoorvan": {
+    "id": "mhk.zoorvan",
+    "name": "Zoorvan",
+    "title": "Zoorvan | Experience Journal",
+    "category": "App",
+    "shortDescription": "Record, browse, and search real people's experiences with work, shopping, travel, and services",
+    "fullDescription": "Experience Journal is a platform for recording and browsing people's real experiences on a wide range of topics, from working at companies and shopping at stores to traveling to cities and using the services of tradespeople. Its goal is to be a public reference so others have a more realistic view before making decisions.\n\n- Browse experiences by category\n- Search and tags to quickly reach related content\n- View location, description, rating, photos, and videos\n- Post a new experience with a submission form",
+    "features": [
+      "Post an experience with a dedicated form",
+      "Browse experiences by category",
+      "Search and tagging",
+      "Location and description display",
+      "Rate experiences",
+      "Photo and video support",
+      "Responsive design for mobile and tablet",
+      "PWA installation"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Zoorvan",
+      "Experience Journal",
+      "User Reviews",
+      "Work Experience",
+      "Shopping Experience",
+      "Travel Experience",
+      "Reviews"
+    ]
+  },
+  "mhk.zamaanak": {
+    "id": "mhk.zamaanak",
+    "name": "Zamaanak",
+    "title": "Zamaanak | Time and Work Management",
+    "category": "App",
+    "shortDescription": "Track work hours, tasks, and projects with reporting; fully local with no user account",
+    "fullDescription": "Zamaanak is a local app for managing work time, attendance, projects, and daily tasks. It is built for freelancers, employees, and small teams, and keeps data in your own browser (IndexedDB).\n\n- Record work start and end times, breaks, and lunch\n- Define and track daily tasks\n- Manage clients and projects and record expenses\n- Manage leave and holidays\n- Daily, weekly, and monthly reports with overtime and undertime\n- Employee, freelancer, and combined modes\n- Backup and restore, plus device-to-device transfer via QR and WebRTC\n\nNo central server or user account is required, and your information is never sent to any service without your permission.",
+    "features": [
+      "Record work and break hours",
+      "Daily tasks",
+      "Client and project management",
+      "Record project expenses",
+      "Daily, weekly, and monthly reports",
+      "Overtime and undertime calculation",
+      "Data transfer via QR and WebRTC",
+      "Local storage with IndexedDB and no user account"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Zamaanak",
+      "Time Management",
+      "Time Tracking",
+      "Attendance",
+      "Freelancer",
+      "Project Management",
+      "Work Reports"
+    ]
+  },
+  "mhk.hengam": {
+    "id": "mhk.hengam",
+    "name": "Hengam",
+    "title": "Hengam | Smart Shift Schedule Management",
+    "category": "App",
+    "shortDescription": "Shift planning, team management, and swap requests with a Persian calendar",
+    "fullDescription": "Hengam is a system for managing teams and planning work shifts. Managers and supervisors can create teams, manage members, define shift types with specific hours, and publish each team's schedule.\n\nMembers see their personal schedule, mark unavailable or preferred days, and send shift swap requests when needed.\n\n- Manage organizations, teams, and members\n- Color-coded shifts with custom working hours\n- Generate and manage shift schedules\n- Display schedules with a Persian calendar\n- A dedicated dashboard and role-based access\n- Overview of schedules, members, and pending requests\n\nIt suits organizations, support teams, healthcare centers, and shift-based stores, offering a clear experience instead of scattered spreadsheets.",
+    "features": [
+      "Manage organizations, teams, and members",
+      "Define shifts with colors and hours",
+      "Generate and publish shift schedules",
+      "Display with a Persian calendar",
+      "Mark unavailable and preferred days",
+      "Send and track shift swap requests",
+      "Dashboard and role-based access",
+      "Dark and light mode and responsive design"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Hengam",
+      "Shift",
+      "Shift Schedule",
+      "Team Management",
+      "Workforce Management",
+      "Shift Swap",
+      "Healthcare Centers"
+    ]
+  },
+  "mhk.f1": {
+    "id": "mhk.f1",
+    "name": "Formula 1",
+    "title": "F1 Iran | Formula 1 Dashboard",
+    "category": "App",
+    "shortDescription": "A Persian Formula 1 dashboard with standings, race calendar, and driver and team details",
+    "fullDescription": "F1 Iran is a Persian app for following Formula 1. You can see driver and team standings, win counts, the race calendar, and information about completed races all in one place.\n\n- Driver and team standings, including the drivers on each team\n- Win counts for drivers and teams\n- Season calendar and the next race with a countdown\n- Results of completed races\n- Starting grid, pit stops, weather conditions, and race control events\n- Driver and team profiles\n\nThe app has dark and light modes and also works offline with cached data.",
+    "features": [
+      "Driver standings",
+      "Team championship standings",
+      "Win counts for drivers and teams",
+      "Season calendar and next race",
+      "Countdown to the race",
+      "Results, starting grid, and pit stops",
+      "Driver and team profiles",
+      "Dark and light mode and offline support"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Formula 1",
+      "F1",
+      "Motorsport",
+      "Racing",
+      "Standings",
+      "Grand Prix"
+    ]
+  },
+  "mhk.motogp": {
+    "id": "mhk.motogp",
+    "name": "MotoGP",
+    "title": "MotoGP | MotoGP Calendar and Results",
+    "category": "App",
+    "shortDescription": "Race calendar, standings, and Grand Prix results for MotoGP in Persian",
+    "fullDescription": "MotoGP is a free Persian app for following the current Grand Prix motorcycle racing (MotoGP) season. You can view race dates, standings, and race results in a right-to-left interface.\n\n- Countdown to the next race with the exact date and time\n- Full season calendar with completed or upcoming status\n- Rider and team standings with each team's signature color\n- Complete results for each race and the starting grid\n- Dark and light mode\n- A fully right-to-left, Persian interface",
+    "features": [
+      "Countdown to the next race",
+      "Full season calendar",
+      "Completed or upcoming status",
+      "Rider standings",
+      "Team standings with signature colors",
+      "Complete results for each race",
+      "Starting grid",
+      "Dark and light mode and right-to-left interface"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "MotoGP App",
+      "MotoGP",
+      "Motorcycle Racing",
+      "Grand Prix",
+      "Riders",
+      "Race Results"
+    ]
+  },
+  "mhk.shekaste": {
+    "id": "mhk.shekaste",
+    "name": "Shekaste",
+    "title": "Shekaste | Persian Poetry Layout Designer",
+    "category": "App",
+    "shortDescription": "Create free images and videos of Persian poetry for stories, posts, and social media",
+    "fullDescription": "Shekaste is a free online tool that turns Persian poetry into images or videos ready to publish on Instagram, Telegram, Pinterest, LinkedIn, X, and other networks.\n\n- A range of Persian fonts (Nastaliq, Naskh, contemporary, and decorative)\n- Dozens of color themes and traditional Persian ornaments (frames, corners, shamsa)\n- Ready-made templates for stories, posts, Pinterest, LinkedIn, X, A4, and wallpapers\n- Search and insert poetry directly from the Ganjoor archive\n- Control over font size, line spacing, text alignment, and page numbering\n- High-quality PNG export or direct sharing\n- MP4 video creation with your choice of music and custom duration\n\nIt also offers light and dark modes, PWA installation, and offline operation after your first visit. There is no sign-up and no intrusive advertising — it is completely free.",
+    "features": [
+      "A range of Persian fonts",
+      "Color themes and traditional Persian ornaments",
+      "Templates for stories, posts, and wallpapers",
+      "Insert poetry from the Ganjoor archive",
+      "Font size and text alignment controls",
+      "High-quality PNG export",
+      "MP4 video creation with music",
+      "PWA installation with no sign-up or ads"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Shekaste",
+      "Persian Poetry",
+      "Poetry Design",
+      "Story",
+      "Ganjoor",
+      "Nastaliq",
+      "Video Creation"
+    ]
+  },
+  "mhk.buy": {
+    "id": "mhk.buy",
+    "name": "Kharidyar",
+    "title": "Home Inventory | Smart Shopping List",
+    "category": "App",
+    "shortDescription": "Manage your home inventory with an automatic shopping list, so you never forget an essential again",
+    "fullDescription": "This app takes the mental burden out of tracking inventory and writing shopping lists by hand. You add your household items, set their quantities, and let the app handle the rest.\n\n- Automatic shopping list: when an item's quantity hits zero, it moves to the active shopping list\n- Accurate tracking of consumables, groceries, and personal care products\n- Quick quantity updates without complicated menus\n- Flags essentials before they run out completely\n\nNo more guessing what is missing from your cupboards.",
+    "features": [
+      "Track your home inventory",
+      "Automatically move depleted items to the shopping list",
+      "Track consumables and groceries",
+      "Track personal care products",
+      "Fast quantity updates",
+      "Spot items that are running low",
+      "Responsive design for phones and tablets",
+      "Offline PWA with local data"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Kharidyar",
+      "Shopping List",
+      "Home Inventory",
+      "Home Management",
+      "Shopping",
+      "Consumables",
+      "Shopping Planning"
+    ]
+  },
+  "mhk.service": {
+    "id": "mhk.service",
+    "name": "Serviceyar",
+    "title": "Serviceyar | Maintenance Management",
+    "category": "App",
+    "shortDescription": "Service history and reminders for your car, motorcycle, bicycle, and home appliances, with a Jalali calendar",
+    "fullDescription": "Serviceyar manages the service history and recurring maintenance reminders for your home appliances and vehicles, with no notebook required.\n\nFor your car, motorcycle, and bicycle, you log the date and mileage of each service, along with the cost, parts, and service location. The app compares your current mileage with the mileage of the next service and tells you when it is time for an oil change, brake pads, timing belt, or other maintenance.\n\nFor home appliances such as air conditioners, refrigerators, washing machines, dishwashers, boilers, water heaters, and water purifiers, you get a single place for all your maintenance history.\n\n- Pop-up Jalali calendar for choosing dates\n- An \"Upcoming Services\" page sorted by urgency (overdue, due soon, on time)\n- Editable history with date, cost, parts, location, notes, and next service date\n- JSON export and restore on another device\n\nData is stored locally, and no account or internet connection is required.",
+    "features": [
+      "Record service history for cars, motorcycles, and bicycles",
+      "Log current and next service mileage",
+      "Recurring maintenance for home appliances",
+      "Urgency-based reminders",
+      "Pop-up Jalali calendar",
+      "Log costs, parts, and service location",
+      "JSON export and restore",
+      "Local storage with no account"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Serviceyar",
+      "Car Service",
+      "Oil Change",
+      "Service Reminder",
+      "Car Maintenance",
+      "Home Appliances",
+      "Repairs"
+    ]
+  },
+  "mhk.period": {
+    "id": "mhk.period",
+    "name": "Mahak",
+    "title": "Mahak | Menstrual Cycle Tracker",
+    "category": "App",
+    "shortDescription": "A smart, private, offline menstrual cycle tracker with a Jalali calendar",
+    "fullDescription": "Mahak is a simple, accurate, and completely private app for tracking your menstrual cycle. It works without sign-up, without an account, and without a server, and it does not need an internet connection after installation.\n\nPredictions use a weighted moving-average algorithm that becomes more accurate with every entry. A fully featured, color-coded Jalali calendar separately displays the current window, previous periods, the next prediction, and the fertile window.\n\n- Quickly log period start and end dates, with the option to correct them\n- Dashboard with a circular chart and countdown\n- Displays all four phases: menstrual, follicular, ovulation, and luteal\n- Daily logging of mood, pain, and flow intensity\n- Track for yourself or use Partner Tracking with a read-only view\n- Daily tips based on your current phase\n- JSON export and a six-month PDF report\n- A guide page covering warning signs\n\nThe information in this app is for general educational purposes and is not a substitute for medical diagnosis or advice.",
+    "features": [
+      "Log period start and end dates",
+      "Dashboard with chart and countdown",
+      "View all four cycle phases",
+      "Color-coded Jalali calendar with fertile window",
+      "Log mood, pain, and flow",
+      "Partner tracking mode",
+      "JSON and PDF export",
+      "Light and dark themes with local data"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Mahak",
+      "Period Tracker",
+      "Menstrual Cycle",
+      "Women's Health",
+      "Period Calendar",
+      "Privacy",
+      "Fertile Window"
+    ]
+  },
+  "mhk.safar": {
+    "id": "mhk.safar",
+    "name": "Safarban",
+    "title": "Safarban | Trip Logging and Planning",
+    "category": "App",
+    "shortDescription": "Log your travels province by province and plan complete trips with a Jalali calendar",
+    "fullDescription": "Safarban is a simple companion for recording travel memories and planning your next trips. All 31 provinces of Iran come preloaded so you can log places city by city — for example, Fars Province, Shiraz, and the Tomb of Hafez. You can also enable frequently visited countries.\n\nWhen you visit a place, simply tick it off. If you have seen several places on one trip, select them all at once and enter the Jalali date, total cost, number of days, mileage, and notes in a single step.\n\n- Trip planning with a title, Jalali start date, number of days, and budget (the end date is calculated automatically)\n- Seven-day weather forecast for your destination\n- Choose your transport, travel companions, documents, and gear, and note cultural tips\n- Daily destinations with start times and durations, time-conflict warnings, and accommodation details\n- Daily event logging and trip status from \"Planning\" to \"Completed\"\n- Printable export of the entire itinerary\n\nFull backups are created and restored with a single button. Everything is stored on your phone, and an account or internet connection is optional.",
+    "features": [
+      "Log places across all 31 provinces of Iran",
+      "Add frequently visited countries",
+      "Log multiple places at once with cost, date, and mileage",
+      "Trip planning with a Jalali calendar",
+      "7-day weather forecast for your destination",
+      "Daily itinerary with time-conflict warnings",
+      "Log events and trip status",
+      "Full backup and printable export"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Safarban",
+      "Trip Planner",
+      "Trip Logging",
+      "Travel Journal",
+      "Iranian Provinces",
+      "Tourism",
+      "Travel Budget"
+    ]
+  },
+  "mhk.school": {
+    "id": "mhk.school",
+    "name": "Modiryar",
+    "title": "Smart School Timetable Builder",
+    "category": "App",
+    "shortDescription": "Generate and edit school weekly timetables offline with a smart scheduling engine",
+    "fullDescription": "Building a school's weekly timetable is one of the most time-consuming tasks for principals and academic vice principals. This offline system follows Iranian school scheduling rules and produces conflict-free timetables from elementary through upper secondary school.\n\n- Supports elementary, lower secondary, and upper secondary levels (Experimental Sciences track)\n- Smart scheduling engine: prevents the same subject from repeating on a given day or in a fixed period, assigns the first period to Quran/religious studies, and distributes teacher hours fairly\n- Six-step wizard, from selecting the level to entering teachers and morning/afternoon shifts\n- Drag-and-drop editor for rearranging periods, subjects, and teachers\n- PDF (A4 landscape) or PNG image export for printing and sharing\n\nData stays on your device in IndexedDB, and the app runs on mobile, tablet, and desktop with a right-to-left interface and the Vazirmatn font.",
+    "features": [
+      "Supports elementary through upper secondary levels",
+      "Conflict-free smart scheduling engine",
+      "Automatically assigns the first period to Quran and religious studies",
+      "Fair distribution of teacher hours",
+      "Six-step wizard",
+      "Drag-and-drop editor",
+      "PDF and PNG export",
+      "Offline operation with IndexedDB"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Modiryar",
+      "School Timetable",
+      "School Principal",
+      "Academic Vice Principal",
+      "Class Scheduling",
+      "Academic Planning",
+      "Teachers"
+    ]
+  },
+  "mhk.nerkh": {
+    "id": "mhk.nerkh",
+    "name": "Nerkh",
+    "title": "Nerkh | Dollar, Gold, and Coin Prices",
+    "category": "App",
+    "shortDescription": "Live prices for the dollar, euro, gold, coins, and crypto with charts and offline mode",
+    "fullDescription": "Nerkh is the simplest way to check live prices in the Iranian market. See the dollar, euro, pound, dirham, 18K and 24K gold, Emami coin, Bahar Azadi coin, Bitcoin, Tether, Ethereum, and Cardano at a glance, and open dozens of other currencies and assets with a single click.\n\n- Automatic updates every minute\n- Smart browser storage: when the internet drops or the main service fails, the last valid price is displayed\n- Three chained data sources so a valid rate is always available\n- Add currencies or assets to your Favorites\n- Instant search across currencies, gold, coins, and cryptocurrencies\n- Price charts for day, week, month, and year ranges\n- Dark and light themes that match your device",
+    "features": [
+      "Live currency, gold, and coin prices",
+      "All major cryptocurrencies",
+      "Automatic updates every minute",
+      "Shows the last valid price when offline",
+      "Three chained data sources",
+      "Favorites list",
+      "Instant search",
+      "Day, week, month, and year charts"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Nerkh",
+      "Dollar Rate",
+      "Gold Price",
+      "Coin Price",
+      "Cryptocurrency",
+      "Bitcoin",
+      "Exchange Rate"
+    ]
+  },
+  "mhk.health": {
+    "id": "mhk.health",
+    "name": "Salamat",
+    "title": "Salamat | Your Daily Health Companion",
+    "category": "App",
+    "shortDescription": "Track nutrition, physical activity, checkups, medication, and habits daily — simple and private",
+    "fullDescription": "Salamat is a simple, private companion for tracking your health every day. With no forced calorie counting and no \"forbidden\" language, it helps you build better habits.\n\nNutrition:\n\n- Quickly log meals with ready-made buttons\n- Food labels (high sugar, high salt, fried, processed)\n- Water and sugary-drink counters, and a \"weekly allowance\" instead of outright bans\n- World Health Organization (WHO) recommended limits for free sugar, salt, and fat, plus simpler alternatives\n\nPhysical activity:\n\n- Log walking, moderate and vigorous activity, and strength training\n- Weekly progress bar based on 150 minutes of moderate or 75 minutes of vigorous activity\n- \"Stand up and move\" reminders\n\nCheckups and medical tracking:\n\n- Checkup calendar (blood pressure, cholesterol, eyes, skin, vaccinations)\n- Lab result logging and trend charts for blood pressure, weight, and blood sugar\n- Health record (blood type, allergies, conditions, doctors)\n- Medication and vitamin reminders, doctor appointments, and PDF export to share with your doctor\n\nHabits and shared features:\n\n- Daily check-ins for mood, energy, pain, and stress, plus sleep logging\n- Personal and shared habits with streaks and breathing exercises\n- Shared challenges, weekly meal plans, and shopping lists\n\nYour data stays on your device, and you can export it as JSON. Salamat is not a medical tool and does not replace your doctor's advice; if you have an underlying condition, set your goals with your doctor.",
+    "features": [
+      "Log meals and label foods",
+      "Water and sugary-drink counters",
+      "Activity logging with WHO weekly targets",
+      "Movement reminders to reduce sitting time",
+      "Checkup calendar and lab result logging",
+      "Health record and PDF export",
+      "Medication and vitamin reminders",
+      "Habits, shared challenges, and local privacy"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Health",
+      "Nutrition",
+      "Physical Activity",
+      "Checkups",
+      "Medication Reminder",
+      "Healthy Habits"
+    ]
+  },
+  "mhk.weather": {
+    "id": "mhk.weather",
+    "name": "Weather",
+    "title": "Iran Weather",
+    "category": "App",
+    "shortDescription": "Current conditions, forecasts, and air quality for all 31 provinces of Iran, powered by GFS data",
+    "fullDescription": "Iran Weather is a fast, lightweight app for checking current conditions and forecasts for all 31 provinces of Iran. Data comes from the GFS global model and the Windy service, updates hourly, and the time of the last update is shown at the top of the screen.\n\n- Home screen: favorite cities (Tehran, Karaj, Mashhad, and Isfahan by default), cards for all provinces, and quick search\n- Each card: temperature, conditions, feels-like temperature, wind, humidity, pressure, high/low, 24-hour precipitation, and cloud cover\n- Details: wind direction, clouds at three levels, atmospheric instability (CAPE), sunrise and sunset, and hourly forecasts\n- Practical reports: what to wear and whether to take an umbrella, wind, heat, cold, frost, fog, and thunder warnings, the best time for outdoor activity, and clothes-drying conditions\n- Charts for 24 hours, 48 hours, 7 days, and all data\n- Air quality (CAMS): AQI, PM2.5, PM10, dust, and pollutant gases",
+    "features": [
+      "Conditions and forecasts for all 31 provinces",
+      "GFS and Windy data with hourly updates",
+      "Favorite cities and quick search",
+      "Wind, pressure, cloud, and CAPE details",
+      "Hourly and daily forecasts",
+      "Practical clothing, warning, and activity reports",
+      "Charts from 24 hours to 7 days",
+      "Air quality with AQI and PM2.5"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Weather",
+      "Meteorology",
+      "Weather Forecast",
+      "Air Quality",
+      "Air Pollution",
+      "AQI",
+      "Iranian Provinces"
+    ]
+  },
+  "mhk.english": {
+    "id": "mhk.english",
+    "name": "Easy Learn",
+    "title": "Easy Learn | Essential English Vocabulary",
+    "category": "App",
+    "shortDescription": "Learn the 4,000 essential English words with flashcards, exercises, audio, images, and offline mode",
+    "fullDescription": "Easy Learn turns the 4000 Essential English Words series into a simple, distraction-free experience. Review with flashcards, practice meaning, images, sentences, and spelling, and track your progress.\n\nEffective learning:\n\n- Review each word with its meaning, example sentence, image, and audio\n- Spaced repetition that surfaces important words at the right time\n- Know/Don't know markers and favorites\n- Daily progress and weekly activity\n\nPractice:\n\n- Mixed practice with meaning, images, sentences, and spelling\n- Meaning matching, picture quizzes, fill-in-the-blank, and dictation\n- Timed challenges and a matching game\n- Practice for missed words and a placement test\n\nThe app works without sign-up. Lesson audio and images can be downloaded for offline use, data stays on your device, and backup and restore are supported. Both Persian and English interfaces are available.",
+    "features": [
+      "4,000 essential English words",
+      "Flashcards with meaning, image, sentence, and audio",
+      "Spaced repetition",
+      "Spelling, dictation, and fill-in-the-blank practice",
+      "Timed challenges and a matching game",
+      "Placement test",
+      "Downloadable audio and images for offline use",
+      "Backup and Persian/English interfaces"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "English Language",
+      "Language Learning",
+      "English",
+      "English Vocabulary",
+      "Flashcards",
+      "4000 Essential English Words",
+      "Spaced Repetition"
+    ]
+  },
+  "mhk.memory": {
+    "id": "mhk.memory",
+    "name": "Khaterenameh",
+    "title": "Khaterenameh | Secure Diary",
+    "category": "App",
+    "shortDescription": "A personal, private, offline diary with a Jalali calendar and local storage",
+    "fullDescription": "Khaterenameh is a safe haven for recording your feelings, thoughts, and everyday moments. Its architecture is entirely client-side (Client-Only) and works without a backend or an internet connection, so no server ever has access to your writing, photos, or voice recordings.\n\nThe app is designed for writing daily entries with a Jalali calendar and a right-to-left Persian interface.",
+    "features": [
+      "Entirely client-side architecture (Client-Only)",
+      "No backend and no data sent to a server",
+      "Offline operation",
+      "Stores text, photos, and audio on your device",
+      "Jalali calendar",
+      "Right-to-left Persian interface",
+      "Responsive design for phones and tablets",
+      "PWA installation"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Khaterenameh",
+      "Diary",
+      "Personal Memories",
+      "Notebook",
+      "Privacy",
+      "Offline",
+      "Jalali Calendar"
+    ]
+  },
+  "mhk.ai.tools": {
+    "id": "mhk.ai.tools",
+    "name": "AI Studio",
+    "title": "AI Studio | Voice Splitter",
+    "category": "App",
+    "shortDescription": "AI tools that run in your browser: Persian TTS with voice cloning and vocal separation",
+    "fullDescription": "AI Studio is a serverless web platform that runs machine learning models directly in your browser. Audio files and text are never sent to a server, and once the models have been downloaded for the first time, the app works offline as a PWA.\n\n- Persian text-to-speech (Persian TTS) using the ONNX engine and the Pocket-TTS model, with voice cloning from a sample of about five seconds\n- Advanced text processing: text normalization, grapheme-to-phoneme (G2P) conversion, and a SentencePiece tokenizer\n- Voice Splitter powered by the htdemucs model with WebGPU or WASM acceleration to separate vocals from music\n- Built with Vue 3, TypeScript, and Vite, and uses Web Workers to keep the interface from freezing\n\nClient-side processing means your data stays private.",
+    "features": [
+      "Persian text-to-speech",
+      "Voice cloning from a short sample",
+      "Vocal separation from music",
+      "Runs models in the browser",
+      "WebGPU or WASM acceleration",
+      "Offline operation after downloading models",
+      "Web Workers for a smooth interface",
+      "Full privacy with no data sent to a server"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Artificial Intelligence",
+      "AI",
+      "Persian TTS",
+      "Voice Cloning",
+      "Voice Splitter",
+      "WebGPU",
+      "ONNX"
+    ]
+  },
+  "mhk.ghazal": {
+    "id": "mhk.ghazal",
+    "name": "Ghazal",
+    "title": "Ghazal | Persian Poetry Library, Learning, and Memorization",
+    "category": "App",
+    "shortDescription": "An offline Persian poetry library with literature lessons, Hafez fortune-telling, and spaced-repetition memorization",
+    "fullDescription": "Ghazal is more than a poetry collection; it is an offline, all-in-one suite for enjoying, learning, exploring the history of, and memorizing Persian poetry. From the ghazals of Hafez and Saadi to Rumi's Masnavi and Ferdowsi's Shahnameh, everything is at your fingertips with beautiful Persian typography.\n\n- A poetry treasury that is fully available offline\n- A memorization toolkit based on the SM-2 spaced-repetition algorithm\n- An encyclopedia and in-depth lessons on literature and rhetorical devices\n- Historical exploration, lineage, and a map of regions\n- Hafez fortune-telling and sharing tools\n- Privacy and backup",
+    "features": [
+      "Offline Persian poetry library",
+      "Poetry memorization with spaced repetition (SM-2)",
+      "Literature encyclopedia and lessons",
+      "Lessons on rhetorical devices",
+      "Historical exploration and regional map",
+      "Hafez fortune-telling",
+      "Poetry sharing",
+      "Privacy and backup"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Ghazal",
+      "Persian Poetry",
+      "Hafez",
+      "Rumi",
+      "Hafez Fortune",
+      "Poetry Memorization",
+      "Literature"
+    ]
+  },
+  "mhk.movie": {
+    "id": "mhk.movie",
+    "name": "Cinema",
+    "title": "Cinema | Release Dates and Streaming",
+    "category": "App",
+    "shortDescription": "A Jalali calendar of theatrical releases, digital releases, and online streaming for movies and series",
+    "fullDescription": "The \"Movie & Series Calendar\" app shows theatrical release dates, digital releases (WEB-DL), and Blu-ray releases for the latest movies and series, in both Jalali and Gregorian calendars.\n\n- Jalali and Gregorian calendars for theatrical and digital releases\n- Offline catalog and search for thousands of movies and series\n- Filter by genre, release year, rating, and platform (Netflix, Apple TV, Prime, and more)\n- Watchlist and favorites without sign-up\n- Complete details: plot summary, runtime, age rating, teasers, and trailers\n- A lightweight, ad-free interface with a dark theme",
+    "features": [
+      "Jalali and Gregorian release calendars",
+      "Digital and Blu-ray release dates",
+      "Offline catalog and search",
+      "Filter by genre, year, rating, and platform",
+      "Watchlist and favorites",
+      "Full details including teasers and trailers",
+      "Lightweight, ad-free interface",
+      "Dark theme and PWA installation"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Cinema",
+      "Movies",
+      "Series",
+      "Release Dates",
+      "Movie Calendar",
+      "Netflix",
+      "Watchlist"
+    ]
+  },
+  "mhk.habit": {
+    "id": "mhk.habit",
+    "name": "Kavosh",
+    "title": "Kavosh | Goal Management and Habit Tracking",
+    "category": "App",
+    "shortDescription": "A habit tracker and hierarchical goal manager with a Jalali calendar — offline and private",
+    "fullDescription": "Kavosh is a homegrown, independent system for smart goal-setting and building lasting habits. It draws on behavioral psychology to turn big annual and seasonal goals into everyday actions.\n\nAll data is stored only on your device's local storage, with no sign-up, external server, or data collection (Local-First).\n\n- Solar Hijri (Jalali) calendar with leap years and weeks starting on Saturday\n- A GitHub-style annual heatmap that shows how consistent your habits are\n- Annual, seasonal, and monthly goals up to three levels deep, with automatic progress calculated from sub-goal weights\n- Prerequisites and dependencies between goals, with protection against circular dependencies\n- Kanban view: Idea, Planning, In Progress, Done, or Paused\n- Flexible streaks with \"freeze days\" and milestones at 7, 21, and 66 days\n- Behavioral cues and \"if-then\" planning\n- Log reasons for skipping and analyze obstacles and vulnerable days\n- Weekly and monthly review sessions\n- PIN lock and encrypted backups with AES-GCM 256 and PBKDF2\n- ICS export for your phone's calendar and CSV for Excel\n\nThe app is a PWA, installs on Android, iOS, Windows, and macOS, works 100% offline, and features the Vazirmatn font and a dark mode.",
+    "features": [
+      "Jalali calendar with an annual heatmap",
+      "Annual, seasonal, and monthly goals",
+      "Parent goal progress calculated by weight",
+      "Prerequisites and dependencies between goals",
+      "Kanban view",
+      "Streaks with freeze days and milestones",
+      "Obstacle analysis and periodic reviews",
+      "PIN lock, AES-GCM backup, and ICS/CSV export"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Kavosh",
+      "Habit Tracker",
+      "Goal Setting",
+      "Goal Management",
+      "Atomic Habits",
+      "Kanban",
+      "Streaks"
+    ]
+  },
+  "crm.zamaanak": {
+    "id": "crm.zamaanak",
+    "name": "Peyvand",
+    "title": "Peyvand | Personal Relationship Notebook and CRM",
+    "category": "App",
+    "shortDescription": "Manage personal relationships, a contact graph, and customer visit history — offline and encrypted",
+    "fullDescription": "Peyvand (Kanun) is a modern, internet-independent tool for maintaining valuable relationships and building customer loyalty, so you never forget a customer's preferences, an old friend's birthday, or how you met a colleague.\n\n- Offline and Local-First: no intermediary server, with AES-GCM encryption and biometric lock (fingerprint or face recognition)\n- Visual relationship graph for friends, colleagues, family, and referrals, with an \"Introduction Path\" tool that finds the shortest chain of connection\n- Visit history logging: Jalali date, service type, amount, invoice photo, and notes\n- Smart alerts and customer retention\n- Privacy Mask mode that hides financial figures with a single tap\n- Financial reports: total revenue, current month's sales, most popular services, and top 5 customers\n- Encrypted export, optional sync with your personal Google Drive, and vCard and Excel import/export",
+    "features": [
+      "Offline with AES-GCM encryption",
+      "Biometric lock",
+      "Interactive relationship graph",
+      "Introduction path between people",
+      "Visit history and invoice logging",
+      "Smart customer return alerts",
+      "Privacy Mask mode",
+      "Financial reports and optional Google Drive sync"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Peyvand",
+      "CRM",
+      "Customer Management",
+      "Personal Relationships",
+      "Phone Book",
+      "Customer Loyalty",
+      "Relationship Graph"
+    ]
+  },
+  "mhk.gamebox": {
+    "id": "mhk.gamebox",
+    "name": "Game Box",
+    "title": "Game Box",
+    "category": "App",
+    "shortDescription": "A box of offline two-player and AI-powered games: Rock Paper Scissors, Tic-Tac-Toe, Pong, and Snake",
+    "fullDescription": "Game Box is a collection of simple games for fun that can be played both two-player and against AI. The games are also available offline, so you can enjoy them anywhere.\n\n- Games like Rock Paper Scissors, Tic-Tac-Toe, Pong, Snake, and more\n- Two-player mode and play against AI\n- Bilingual interface with dark and light modes\n- Request a new game from the in-app contact section",
+    "features": [
+      "Rock Paper Scissors, Tic-Tac-Toe, Pong, and Snake",
+      "Two-player mode",
+      "Play against AI",
+      "Works offline",
+      "Bilingual interface",
+      "Dark and light mode",
+      "Request new games from inside the app",
+      "Responsive design for phones and tablets"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Game Box",
+      "Games",
+      "Offline Games",
+      "Two-Player Games",
+      "Tic-Tac-Toe",
+      "Rock Paper Scissors",
+      "Entertainment"
+    ]
+  },
+  "mhk.chista": {
+    "id": "mhk.chista",
+    "name": "Chista",
+    "title": "Chista | A Friendly Online Quiz",
+    "category": "App",
+    "shortDescription": "Trivia contests with friends; solo and two-player quizzes across a range of categories",
+    "fullDescription": "Chista is a Persian online quiz app. Test your knowledge across different categories and compete with friends. It is built for people who love trivia and want to put their general knowledge to the test.\n\n- Solo quizzes in general knowledge, sports, history, science, and geography\n- Two-player (duel) mode for live competitions with friends\n- Scoreboard and top-player rankings\n- In-app coins and rewards system\n- New questions added daily\n- Simple, fast, Persian-language design",
+    "features": [
+      "Solo quizzes across a variety of categories",
+      "Two-player (duel) mode",
+      "Live competition with friends",
+      "Scoreboard and rankings",
+      "Coin and reward system",
+      "New questions every day",
+      "Simple Persian-language design",
+      "Install from Cafe Bazaar"
+    ],
+    "tags": [
+      "App",
+      "PWA",
+      "Android",
+      "Cafe Bazaar",
+      "Chista",
+      "Quiz",
+      "Trivia",
+      "General Knowledge",
+      "Brain Game",
+      "Duel",
+      "Entertainment"
+    ]
+  },
+  "my-persian-dashboard": {
+    "id": "my-persian-dashboard",
+    "name": "New Tab",
+    "title": "My Persian Dashboard | New Tab Browser Extension",
+    "category": "Browser Extension",
+    "shortDescription": "A Persian new-tab dashboard with a Solar Hijri calendar, weather, notes, to-do lists, and quick shortcuts",
+    "fullDescription": "The \"My Persian Dashboard\" extension turns your browser's new tab page into an organized, calm space. Its modern, right-to-left design brings everything together on a single page.\n\n- Solar Hijri calendar with daily events and official holidays\n- Real-time weather based on your location\n- Quick notes\n- Daily to-do lists\n- Quick shortcuts to essential sites and services",
+    "features": [
+      "Full Solar Hijri calendar with official holidays",
+      "Location-based weather display",
+      "Quick note-taking",
+      "Daily to-do management",
+      "Customizable quick shortcuts",
+      "Modern right-to-left design",
+      "Installable on Microsoft Edge",
+      "Replaces the default new tab page"
+    ],
+    "tags": [
+      "Extension",
+      "Browser Extension",
+      "Browser",
+      "Edge",
+      "New Tab",
+      "New Tab Page",
+      "Persian Dashboard",
+      "Solar Hijri Calendar"
+    ]
+  },
+  "font-changer": {
+    "id": "font-changer",
+    "name": "Font Changer",
+    "title": "Font Changer | Extension for Switching Web Pages to Standard Google Fonts",
+    "category": "Browser Extension",
+    "shortDescription": "Replaces website fonts with legible Persian fonts such as Vazirmatn in Edge and Chrome",
+    "fullDescription": "Font Changer replaces unreadable or outdated site fonts with modern, standard Google fonts such as Vazirmatn. The extension is built on Manifest V3.\n\n- Applies fonts across all pages\n- Restricts changes to right-to-left (RTL) sites only\n- Font weight adjustment from 300 to 700\n- Controls text appearance",
+    "features": [
+      "Choice of standard Persian fonts such as Vazirmatn",
+      "Automatically applies only to right-to-left sites",
+      "Font weight adjustment from 300 to 700",
+      "Applies across every page",
+      "Built on Manifest V3",
+      "No slowdown in page load times",
+      "Compatible with Edge and Chrome",
+      "Full control over text appearance"
+    ],
+    "tags": [
+      "Extension",
+      "Browser Extension",
+      "Browser",
+      "Edge",
+      "Chrome",
+      "Font Changer",
+      "Persian Font",
+      "Vazirmatn",
+      "Manifest V3"
+    ]
+  },
+  "easy-translate": {
+    "id": "easy-translate",
+    "name": "Easy Translate",
+    "title": "Easy Translate | Bilingual Text Translator Extension for Microsoft Edge",
+    "category": "Browser Extension",
+    "shortDescription": "Translates selected text with multiple engines, AI, audio pronunciation, and translation history",
+    "fullDescription": "MHK Translate (Easy Translate) is a lightweight, fast extension for translating selected text on web pages, with support for Persian and English.\n\n- Multiple fallback providers for when a service goes down\n- Integration with custom AI for a better grasp of idioms\n- Audio playback of word pronunciations\n- Categorized translation history\n- A Persian-language, streamlined interface",
+    "features": [
+      "Instant translation of selected text on any site",
+      "Multiple translation engines with automatic fallback",
+      "AI integration",
+      "Audio pronunciation of words",
+      "Translation history",
+      "Persian and English support",
+      "Lightweight Persian-language interface",
+      "Installable on Edge"
+    ],
+    "tags": [
+      "Extension",
+      "Browser Extension",
+      "Browser",
+      "Edge",
+      "Easy Translate",
+      "Translator",
+      "Text Translation",
+      "MHK Translate",
+      "Pronunciation"
+    ]
+  },
+  "ai-meet": {
+    "id": "ai-meet",
+    "name": "AI Meet",
+    "title": "AI Meet | Smart Recording, Transcription, and Summarization Extension for Google Meet",
+    "category": "Browser Extension",
+    "shortDescription": "Smart recording, transcription, and summarization of Google Meet sessions with full Persian support in Chrome and Edge",
+    "fullDescription": "AI Meet is a Chrome and Edge extension (Manifest V3) for recording, transcribing, and summarizing Google Meet sessions, with full Persian support. It runs entirely client-side; no developer server is involved in processing, and transcripts stay only in your browser and on your device.\n\n- Records and transcribes meeting audio\n- Speaker separation and timestamps\n- AI-powered summaries of key points\n- Extracts the decisions and action items from a meeting\n- Text and Markdown export",
+    "features": [
+      "Accurate meeting recording and transcription",
+      "Excellent Persian support",
+      "Speaker separation",
+      "Timestamps in conversations",
+      "AI-powered summarization",
+      "Extracts decisions and action items",
+      "Text and Markdown export",
+      "Client-side processing that protects privacy"
+    ],
+    "tags": [
+      "Extension",
+      "Browser Extension",
+      "Browser",
+      "Edge",
+      "Chrome",
+      "AI Meet",
+      "Google Meet",
+      "Meeting Transcription",
+      "Meeting Summarization"
+    ]
+  },
+  "EasyMultiCacheManager": {
+    "id": "EasyMultiCacheManager",
+    "name": "EasyMultiCacheManager",
+    "title": "EasyMultiCacheManager | Unified Multi-Level Cache Management for .NET",
+    "category": ".NET Package (NuGet)",
+    "shortDescription": "Implement multi-level caching strategies (MemoryCache, Redis, database, and API) in .NET projects",
+    "fullDescription": "EasyMultiCacheManager is a simple, flexible solution for implementing multi-level caching. With its fluent builder pattern, you configure in-memory cache, Redis, databases, and web services as sequential layers with automatic fallback, easing the load on your database.",
+    "features": [
+      "Multi-level support for MemoryCache, Redis, relational databases, and Web APIs",
+      "Smart fallback between layers",
+      "Readable configuration with the CacheBuilder pattern",
+      "Lower response times in high-traffic services",
+      "Install from NuGet",
+      "Suited to .NET and C# projects",
+      "Open-source code on GitHub",
+      "Layers you can combine as needed"
+    ],
+    "tags": [
+      "NuGet",
+      ".NET",
+      "C#",
+      "Package",
+      "EasyMultiCacheManager",
+      "Cache",
+      "Redis",
+      "MemoryCache",
+      "Multi-Level Cache"
+    ]
+  },
+  "EasyPersianNormalizer": {
+    "id": "EasyPersianNormalizer",
+    "name": "EasyPersianNormalizer",
+    "title": "EasyPersianNormalizer | .NET NuGet Package",
+    "category": ".NET Package (NuGet)",
+    "shortDescription": "The Easy Persian Normalizer .NET package for normalizing Persian text",
+    "fullDescription": "Easy Persian Normalizer is a .NET package for normalizing Persian text, installed from NuGet. A library of the same name has also been published for npm. Full details of the .NET version's capabilities are available on the NuGet page.",
+    "features": [
+      "Persian text normalization in .NET",
+      "Compatible with .NET 8 and later",
+      "Clean code built on Clean Code principles",
+      "High performance",
+      "Easy installation via the NuGet CLI",
+      "Install from Visual Studio",
+      "Documentation on the NuGet page",
+      "Same name as the npm library"
+    ],
+    "tags": [
+      "NuGet",
+      ".NET",
+      "C#",
+      "Package",
+      "EasyPersianNormalizer",
+      "Text Normalization",
+      "Persian Text",
+      "Persian"
+    ]
+  },
+  "EasyPool": {
+    "id": "EasyPool",
+    "name": "EasyPool",
+    "title": "EasyPool | An Efficient Object Pool Package for .NET",
+    "category": ".NET Package (NuGet)",
+    "shortDescription": "A thread-safe implementation of the Object Pool pattern in C# for recycling heavy objects and reducing Garbage Collector load",
+    "fullDescription": "EasyPool is designed to manage memory and the lifecycle of heavy objects efficiently in applications that demand high performance. Pre-created objects are kept in a pool and recycled after use, so there is far less need to constantly create and destroy them, and the Garbage Collector is involved less often.",
+    "features": [
+      "Fewer memory allocations and GC-induced pauses",
+      "Configurable initial size and maximum concurrent objects",
+      "Custom cleanup logic when an object is returned",
+      "Safe in multi-threaded environments (thread-safe)",
+      "Optimized for .NET",
+      "Install from NuGet",
+      "Suited to heavy workloads",
+      "Open-source code on GitHub"
+    ],
+    "tags": [
+      "NuGet",
+      ".NET",
+      "C#",
+      "Package",
+      "EasyPool",
+      "Object Pool",
+      "Garbage Collector",
+      "Thread-Safe",
+      "Memory Optimization"
+    ]
+  },
+  "SkipList": {
+    "id": "SkipList",
+    "name": "SkipList",
+    "title": "EasySkipList | A Fast, Thread-Safe Skip List Data Structure for .NET",
+    "category": ".NET Package (NuGet)",
+    "shortDescription": "A thread-safe skip list data structure for ordered collections in C# with logarithmic complexity",
+    "fullDescription": "EasySkipList is a modern, efficient implementation of the skip list data structure for .NET. It is designed for storing and traversing ordered collections in single- and multi-threaded scenarios, with O(log n) complexity for search, insertion, and deletion. It provides two classes, SkipList and ConcurrentSkipList, and is a quick drop-in replacement for classic balanced trees.",
+    "features": [
+      "O(log n) complexity for search, insertion, and deletion",
+      "ConcurrentSkipList class for concurrent access",
+      "Less lock contention in high-throughput systems",
+      "Support for generic types",
+      "Compatible with .NET 8",
+      "Install from NuGet",
+      "Suited to ordered collections",
+      "Open-source code on GitHub"
+    ],
+    "tags": [
+      "NuGet",
+      ".NET",
+      "C#",
+      "Package",
+      "SkipList",
+      "EasySkipList",
+      "Data Structure",
+      "Concurrent",
+      "O(log n)"
+    ]
+  },
+  "easy-persian-text-normalizer": {
+    "id": "easy-persian-text-normalizer",
+    "name": "Persian normalizer",
+    "title": "Easy Persian Text Normalizer | An Ultra-Fast Persian Text Normalization Library",
+    "category": "NPM Package",
+    "shortDescription": "A fast, dependency-free JavaScript/TypeScript library for normalizing Persian text",
+    "fullDescription": "Easy Persian Text Normalizer is a fast, lightweight, zero-dependency tool for standardizing Persian text in Node.js, browsers, and web frameworks. Written in the spirit of Domain-Driven Design and Clean Code, it corrects inconsistent letters, Arabic and English digits, and non-standard spacing and zero-width non-joiner (ZWNJ) usage.",
+    "features": [
+      "Unifies Arabic yeh and kaf with their Persian forms",
+      "Removes unwanted diacritics and tashdid",
+      "Standardizes ZWNJ, tatweel, and invisible Unicode characters",
+      "Bidirectional conversion between English, Arabic, and Persian digits",
+      "Zero dependencies",
+      "ESM and CJS output",
+      "TypeScript types",
+      "Compatible with Node.js and browsers"
+    ],
+    "tags": [
+      "NPM",
+      "JavaScript",
+      "TypeScript",
+      "Persian",
+      "Normalizer",
+      "Node.js",
+      "Text Normalization",
+      "Zero Dependencies"
+    ]
+  },
+  "demystified-stack-trace-links": {
+    "id": "demystified-stack-trace-links",
+    "name": "Exception View",
+    "title": "Demystified Stack Trace Links | JetBrains Rider Plugin",
+    "category": "JetBrains Plugin",
+    "shortDescription": "A Rider plugin that makes stack trace links formatted by Demystifier and Serilog clickable",
+    "fullDescription": "This plugin fixes an issue in JetBrains Rider that arises when using Serilog.Enrichers.Demystifier (the WithDemystifiedStackTraces option): stack trace frames formatted by Demystifier, including the async Task return-type prefix, compiler-generated method names, and repeated frame suffixes, were not clickable in the Run, Debug, and Terminal consoles.\n\nWith the plugin installed, stack trace lines become live links again, and a single click takes you to the exact line of source code.",
+    "features": [
+      "Clickable file paths and line numbers in Run, Debug, and Terminal",
+      "Support for async/await methods",
+      "Compatible with Demystifier stack traces",
+      "Fast navigation to the failure point in C# code",
+      "Compatible with recent Rider versions",
+      "Suited to the .NET ecosystem",
+      "Saves debugging time",
+      "Open-source code on GitHub"
+    ],
+    "tags": [
+      "JetBrains",
+      "Plugin",
+      "IDE",
+      "Rider",
+      "Exception View",
+      "Stack Trace",
+      "Serilog",
+      "Demystifier",
+      "C#"
+    ]
+  },
+  "KeyFlip": {
+    "id": "KeyFlip",
+    "name": "KeyFlip",
+    "title": "KeyFlip | A Smart Tool for Automatic and Manual Typing-Language Correction on Windows",
+    "category": "Windows Software",
+    "shortDescription": "Automatically and manually fixes mistyped Persian/English keyboard layouts on Windows; portable, no installation required",
+    "fullDescription": "If you notice mid-typing that your keyboard was on the wrong language (for example, \"hdk\" when you meant \"این\", or \"فاهس\" when you meant \"this\"), KeyFlip detects the selected word or text, swaps in the correct equivalent, and changes the Windows keyboard language too if needed.\n\nKeyFlip ships as a single standalone, portable executable and uses minimal resources.",
+    "features": [
+      "Smart conversion of text typed in the wrong layout (English ⇄ Persian)",
+      "Custom shortcut key for instant conversion",
+      "Automatic Windows keyboard language switching",
+      "Portable, no installation required",
+      "Low RAM and CPU usage",
+      "Works in any application",
+      "Both automatic and manual correction",
+      "Open-source code on GitHub"
+    ],
+    "tags": [
+      "Windows Software",
+      "Windows",
+      "KeyFlip",
+      "Keyboard",
+      "Typing",
+      "Keyboard Language Switching",
+      "Keyboard Layout",
+      "Portable"
+    ]
+  },
+  "Radpa": {
+    "id": "Radpa",
+    "name": "Radpa",
+    "title": "Radpa | A Local Monitor for App Usage Time, Hardware Resources, and Network Traffic on Windows",
+    "category": "Windows Software",
+    "shortDescription": "A lightweight, open-source, fully local tool for Windows 10 and 11 that monitors app usage time, resource consumption, and network traffic",
+    "fullDescription": "Radpa is a lightweight, modern, open-source, fully local tool for Windows 10 and 11, built with .NET 10 and Avalonia. It shows, for each application, how long it was open, how long it was visible on screen, how long it was actively used, how much CPU, RAM, disk, and GPU it consumed, and which network adapter carried its upload and download traffic and to which external destinations.\n\n- 100% local, with no telemetry, user accounts, or cloud sync\n- Native support for right-to-left Persian and English with the Vazirmatn UI font, optional Persian digits, and dark or light themes\n- Privacy by default: window title storage and raw network traffic monitoring (ETW) are off, and AES-256-GCM encryption with Windows DPAPI is optional\n- Smart grouping of multi-process apps such as browsers and VS Code, with editable rules\n- CSV and JSON export, plus printable right-to-left HTML reports",
+    "features": [
+      "Separate tracking of open, on-screen, and active usage time",
+      "CPU, RAM, disk, and GPU measurement",
+      "Network traffic monitoring split by upload and download",
+      "TCP/UDP and Wi-Fi/Ethernet/VPN support",
+      "Fully local, offline operation",
+      "Avalonia interface with Persian and dark/light themes",
+      "Grouping of multi-process applications",
+      "CSV, JSON, and HTML export"
+    ],
+    "tags": [
+      "Radpa",
+      "Radpa",
+      "Windows Software",
+      "Windows",
+      "Avalonia",
+      ".NET",
+      "System Monitor",
+      "Resource Monitoring",
+      "Open Source"
+    ]
+  },
+  "what_my_price_bot": {
+    "id": "what_my_price_bot",
+    "name": "Live Gold Price",
+    "title": "Live Gold Price | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for checking live gold prices, free and available 24/7",
+    "fullDescription": "The Live Gold Price Telegram bot, available at @what_my_price_bot, is free and accessible 24/7 on Telegram, and is designed for viewing live gold prices.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to check live gold prices",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Live Gold Price",
+      "Gold",
+      "Gold Price",
+      "Coin"
+    ]
+  },
+  "my_persian_fortune_telling_bot": {
+    "id": "my_persian_fortune_telling_bot",
+    "name": "Fortune Telling",
+    "title": "Fortune Telling | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for getting fortune readings, free and available 24/7",
+    "fullDescription": "The Fortune Telling Telegram bot, available at @my_persian_fortune_telling_bot, is free and accessible 24/7 on Telegram, and is designed for receiving fortune readings.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to get a fortune reading",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Fortune Telling",
+      "Fortune",
+      "Horoscope",
+      "Daily Fortune"
+    ]
+  },
+  "my_english_persian_learner_bot": {
+    "id": "my_english_persian_learner_bot",
+    "name": "Language Learning",
+    "title": "Language Learning | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for learning English and Persian, free and available 24/7",
+    "fullDescription": "The Language Learning Telegram bot, available at @my_english_persian_learner_bot, is free and accessible 24/7 on Telegram, and is designed for learning English and Persian.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to learn English and Persian",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Language Learning",
+      "English",
+      "Language Education",
+      "Vocabulary"
+    ]
+  },
+  "my_persian_poem_bot": {
+    "id": "my_persian_poem_bot",
+    "name": "Persian Poetry",
+    "title": "Persian Poetry | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for exploring Persian poetry, free and available 24/7",
+    "fullDescription": "The Persian Poetry Telegram bot, available at @my_persian_poem_bot, is free and accessible 24/7 on Telegram, and is designed for exploring Persian poetry.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to explore Persian poetry",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Persian Poetry",
+      "Poetry",
+      "Persian Literature",
+      "Hafez"
+    ]
+  },
+  "my_persian_date_bot": {
+    "id": "my_persian_date_bot",
+    "name": "Persian Calendar",
+    "title": "Persian Calendar | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for working with the Persian calendar and dates, free and available 24/7",
+    "fullDescription": "The Persian Calendar Telegram bot, available at @my_persian_date_bot, is free and accessible 24/7 on Telegram, and is designed for working with the Persian calendar and dates.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to work with the Persian calendar and dates",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Persian Calendar",
+      "Calendar",
+      "Persian Date",
+      "Date Conversion"
+    ]
+  },
+  "what_my_weather_bot": {
+    "id": "what_my_weather_bot",
+    "name": "Weather",
+    "title": "Weather | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for checking weather conditions, free and available 24/7",
+    "fullDescription": "The Weather Telegram bot, available at @what_my_weather_bot, is free and accessible 24/7 on Telegram, and is designed for viewing weather conditions.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to check weather conditions",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Weather",
+      "Meteorology",
+      "Weather Forecast",
+      "Temperature"
+    ]
+  },
+  "my_unit_convert_bot": {
+    "id": "my_unit_convert_bot",
+    "name": "Unit Converter",
+    "title": "Unit Converter | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for converting units, free and available 24/7",
+    "fullDescription": "The Unit Converter Telegram bot, available at @my_unit_convert_bot, is free and accessible 24/7 on Telegram, and is designed for converting units.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to convert units",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Unit Converter",
+      "Unit Conversion",
+      "Converter",
+      "Calculator"
+    ]
+  },
+  "my_font_changer_bot": {
+    "id": "my_font_changer_bot",
+    "name": "Font Changer",
+    "title": "Font Changer | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for changing text fonts, free and available 24/7",
+    "fullDescription": "The Font Changer Telegram bot, available at @my_font_changer_bot, is free and accessible 24/7 on Telegram, and is designed for changing text fonts.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to change text fonts",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Font Changer",
+      "Font",
+      "Fancy Text"
+    ]
+  },
+  "my_unknown_message_bot": {
+    "id": "my_unknown_message_bot",
+    "name": "Anonymous Message",
+    "title": "Anonymous Message | Telegram Bot",
+    "category": "Telegram Bot",
+    "shortDescription": "A Telegram bot for sending and receiving anonymous messages, free and available 24/7",
+    "fullDescription": "The Anonymous Message Telegram bot, available at @my_unknown_message_bot, is free and accessible 24/7 on Telegram, and is designed for sending and receiving anonymous messages.\n\nTo get started, simply open the bot in Telegram and use its buttons; no separate app installation is required.",
+    "features": [
+      "Free access on Telegram",
+      "Quick way to send and receive anonymous messages",
+      "Available 24/7",
+      "Simple button-based interface",
+      "No separate app installation required",
+      "Works on Telegram for mobile and desktop"
+    ],
+    "tags": [
+      "Bot",
+      "Telegram",
+      "Chatbot",
+      "Telegram Bot",
+      "Anonymous Message",
+      "Anonymous Chat",
+      "Anonymous"
+    ]
+  },
+  "tarfand": {
+    "id": "tarfand",
+    "name": "iTarfand",
+    "title": "iTarfand",
+    "category": "Website",
+    "shortDescription": "Practical tips and tricks in technology | A site from the mhkarami97.ir collection",
+    "fullDescription": "iTarfand is a website for publishing practical tips and tricks in the field of technology.\n\niTarfand is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "Technology tips and articles",
+      "Content organized by topic",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "iTarfand",
+      "Tips and Tricks",
+      "Technology",
+      "Tutorials"
+    ]
+  },
+  "blog": {
+    "id": "blog",
+    "name": "Blog",
+    "title": "Blog",
+    "category": "Website",
+    "shortDescription": "A blog about everyday programming | A site from the mhkarami97.ir collection",
+    "fullDescription": "The blog is where I write about my day-to-day programming experiences.\n\nThe blog is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "Programming articles and notes",
+      "Browse posts by date and tag",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Blog",
+      "Programming",
+      "Tech Blog",
+      "Software Development"
+    ]
+  },
+  "book": {
+    "id": "book",
+    "name": "Library",
+    "title": "Library",
+    "category": "Website",
+    "shortDescription": "A list of books I have read | A site from the mhkarami97.ir collection",
+    "fullDescription": "The Library is a list of the books I have read.\n\nThe Library is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "A list of books read",
+      "Easy browsing of books",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Library",
+      "Book",
+      "Reading",
+      "Library",
+      "Book Recommendations"
+    ]
+  },
+  "video": {
+    "id": "video",
+    "name": "Film Library",
+    "title": "Film Library",
+    "category": "Website",
+    "shortDescription": "A list of movies watched | A site from the mhkarami97.ir collection",
+    "fullDescription": "The Film Library is a list of the movies I have watched.\n\nThe Film Library is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "A list of movies watched",
+      "Easy browsing of movies",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Film Library",
+      "Movie",
+      "Cinema",
+      "Video",
+      "Movie Recommendations"
+    ]
+  },
+  "travel": {
+    "id": "travel",
+    "name": "Travelogue",
+    "title": "Travelogue",
+    "category": "Website",
+    "shortDescription": "Trips taken; a record and review of travelogues | A site from the mhkarami97.ir collection",
+    "fullDescription": "The Travelogue is where the trips I have taken are recorded.\n\nThe Travelogue is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "A record of trips taken",
+      "Browse trips",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Travelogue",
+      "Travel",
+      "Tourism",
+      "Travel"
+    ]
+  },
+  "trip": {
+    "id": "trip",
+    "name": "Clips",
+    "title": "Home | Travel Clips",
+    "category": "Website",
+    "shortDescription": "Travel clips | A site from the mhkarami97.ir collection",
+    "fullDescription": "Clips is a collection of video clips from the trips I have taken.\n\nClips is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "Travel clips",
+      "Browse trips",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Clip",
+      "Travel",
+      "Travel Video",
+      "Trip"
+    ]
+  },
+  "poem": {
+    "id": "poem",
+    "name": "Poetry House",
+    "title": "Poetry House",
+    "category": "Website",
+    "shortDescription": "Poems read; browse poets' verses by date and tag",
+    "fullDescription": "Poetry House is a website for keeping and browsing the poems I have read. Each poem is displayed with the poet's name, publication date, and tags, and the list of poems is paginated.\n\nPoetry House is part of the mhkarami97.ir family of websites. It is available for free through mobile and desktop browsers, and no app installation is needed to browse it.",
+    "features": [
+      "Poems shown with the poet's name and date",
+      "Paginated list with tags",
+      "Compatible with mobile and desktop",
+      "Accessed in the browser with no installation required",
+      "Part of the mhkarami97.ir family of sites",
+      "Free access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Poetry House",
+      "Poetry",
+      "Persian Poetry",
+      "Rumi",
+      "Literature"
+    ]
+  },
+  "trick": {
+    "id": "trick",
+    "name": "Tips & Tricks",
+    "title": "Tips & Tricks",
+    "category": "Website",
+    "shortDescription": "Practical tips and tricks | A site from the mhkarami97.ir collection",
+    "fullDescription": "Tips & Tricks is a collection of practical, everyday tips.\n\nTips & Tricks is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Short, practical tips",
+      "Browse the content",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Tips & Tricks",
+      "Practical Tips",
+      "Tips and Tricks",
+      "Trick",
+      "Trick"
+    ]
+  },
+  "sentence": {
+    "id": "sentence",
+    "name": "Motivational Quotes",
+    "title": "Motivational Quotes",
+    "category": "Website",
+    "shortDescription": "Motivational quotes from great minds | A site from the mhkarami97.ir collection",
+    "fullDescription": "Motivational Quotes is a collection of inspiring quotes from great thinkers.\n\nMotivational Quotes is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Motivational quotes from great minds",
+      "Quickly browse the quotes",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Motivational Quotes",
+      "Motivational Quote",
+      "Motivation",
+      "Words of the Greats",
+      "Quotes"
+    ]
+  },
+  "link": {
+    "id": "link",
+    "name": "Link Directory",
+    "title": "Link",
+    "category": "Website",
+    "shortDescription": "Links to useful websites | A site from the mhkarami97.ir collection",
+    "fullDescription": "Link Directory is a curated list of links to useful websites.\n\nLink Directory is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "A list of useful websites",
+      "Quick access to the links",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Link Directory",
+      "Link",
+      "Useful Websites",
+      "Link"
+    ]
+  },
+  "event": {
+    "id": "event",
+    "name": "Event",
+    "title": "Home | karam Travel",
+    "category": "Website",
+    "shortDescription": "Nature trip events | A site from the mhkarami97.ir collection",
+    "fullDescription": "Event is where nature trips and outdoor events are announced.\n\nEvent is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Announcements of nature trip events",
+      "Browse upcoming events",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Event",
+      "Nature Trips",
+      "Event",
+      "Karam Travel"
+    ]
+  },
+  "film": {
+    "id": "film",
+    "name": "Educational Videos",
+    "title": "Educational Videos",
+    "category": "Website",
+    "shortDescription": "Instructional videos | A site from the mhkarami97.ir collection",
+    "fullDescription": "Educational Videos is a collection of instructional videos.\n\nEducational Videos is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Instructional videos",
+      "Easily browse the tutorials",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Educational Videos",
+      "Video Tutorials",
+      "Learn by video",
+      "Learning"
+    ]
+  },
+  "experience": {
+    "id": "experience",
+    "name": "Experience",
+    "title": "Experience",
+    "category": "Website",
+    "shortDescription": "Record your experiences | A site from the mhkarami97.ir collection",
+    "fullDescription": "Experience is a website for recording and browsing personal experiences.\n\nExperience is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Record your experiences",
+      "Browse experiences",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Experience",
+      "Experience",
+      "Experience Journal"
+    ]
+  },
+  "learn": {
+    "id": "learn",
+    "name": "Class",
+    "title": "Learning",
+    "category": "Website",
+    "shortDescription": "Lessons and educational material | A site from the mhkarami97.ir collection",
+    "fullDescription": "Class is a collection of lesson material.\n\nClass is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Lesson material",
+      "Browse the lessons",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Class",
+      "Learning",
+      "Lesson",
+      "Learn"
+    ]
+  },
+  "dictionary": {
+    "id": "dictionary",
+    "name": "Dictionary",
+    "title": "Dictionary",
+    "category": "Website",
+    "shortDescription": "Useful vocabulary | A site from the mhkarami97.ir collection",
+    "fullDescription": "Dictionary is a list of useful words.\n\nDictionary is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "A list of useful words",
+      "Browse and learn new vocabulary",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Dictionary",
+      "Word",
+      "Glossary",
+      "Dictionary"
+    ]
+  },
+  "algorithm": {
+    "id": "algorithm",
+    "name": "Algorithm",
+    "title": "Home | Algorithm",
+    "category": "Website",
+    "shortDescription": "Algorithm problems | A site from the mhkarami97.ir collection",
+    "fullDescription": "Algorithm is a website for browsing algorithm problems.\n\nAlgorithm is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Algorithm problems",
+      "Problem-solving practice",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Algorithm",
+      "Data Structures",
+      "Problem Solving",
+      "Algorithm"
+    ]
+  },
+  "list": {
+    "id": "list",
+    "name": "Life List",
+    "title": "List",
+    "category": "Website",
+    "shortDescription": "Life List | A site from the mhkarami97.ir collection",
+    "fullDescription": "Life List is a list of life's essentials.\n\nLife List is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "A list of life's essentials",
+      "Browse the lists",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Life List",
+      "List",
+      "Life List",
+      "List"
+    ]
+  },
+  "prompt": {
+    "id": "prompt",
+    "name": "Prompt",
+    "title": "Prompt",
+    "category": "Website",
+    "shortDescription": "A collection of prompts | A site from the mhkarami97.ir collection",
+    "fullDescription": "Prompt is a collection of prompts.\n\nPrompt is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "A collection of prompts",
+      "Copy and reuse",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Prompt",
+      "Prompt",
+      "Artificial Intelligence",
+      "Prompt",
+      "ChatGPT"
+    ]
+  },
+  "date": {
+    "id": "date",
+    "name": "History",
+    "title": "History",
+    "category": "Website",
+    "shortDescription": "Historical events | A site from the mhkarami97.ir collection",
+    "fullDescription": "History is a website about historical events; it is not a calendar or a date-conversion tool.\n\nHistory is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Historical events",
+      "Browse historical milestones",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "History",
+      "Historical Events",
+      "History"
+    ]
+  },
+  "teach": {
+    "id": "teach",
+    "name": "Teaching",
+    "title": "Teaching",
+    "category": "Website",
+    "shortDescription": "Educational content | A site from the mhkarami97.ir collection",
+    "fullDescription": "Teaching is a collection of educational content.\n\nTeaching is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Educational content",
+      "Browse the lessons",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Teaching",
+      "Educational Content",
+      "Teach"
+    ]
+  },
+  "economy": {
+    "id": "economy",
+    "name": "Economy",
+    "title": "Economy",
+    "category": "Website",
+    "shortDescription": "Economics in plain language | A site from the mhkarami97.ir collection",
+    "fullDescription": "Economy is a website that explains economic concepts in plain language.\n\nEconomy is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Economic concepts explained in plain language",
+      "Browse the content",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Economy",
+      "Plain Economics",
+      "Economy"
+    ]
+  },
+  "politic": {
+    "id": "politic",
+    "name": "Politics",
+    "title": "Politics",
+    "category": "Website",
+    "shortDescription": "Politics in plain language | A site from the mhkarami97.ir collection",
+    "fullDescription": "Politics is a website that explains political concepts in plain language.\n\nPolitics is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Political concepts explained in plain language",
+      "Browse the content",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Politics",
+      "Political Science",
+      "Politics"
+    ]
+  },
+  "science": {
+    "id": "science",
+    "name": "Science",
+    "title": "Science",
+    "category": "Website",
+    "shortDescription": "Science in plain language | A site from the mhkarami97.ir collection",
+    "fullDescription": "Science is a website that explains scientific concepts in plain language.\n\nScience is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Scientific concepts explained in plain language",
+      "Browse the content",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Science",
+      "Science",
+      "Science"
+    ]
+  },
+  "person": {
+    "id": "person",
+    "name": "Psychology",
+    "title": "Adamizad",
+    "category": "Website",
+    "shortDescription": "Content on anthropology and psychology",
+    "fullDescription": "Psychology (Adamizad) offers content on anthropology and the human sciences.\n\nPsychology is part of the mhkarami97.ir family of websites. It is free to use in mobile and desktop browsers, and needs no app installation to browse.",
+    "features": [
+      "Psychology and anthropology content",
+      "Browse the content",
+      "Works on mobile and desktop",
+      "Accessible from your browser with no installation",
+      "Part of the mhkarami97.ir site collection",
+      "Free to access"
+    ],
+    "tags": [
+      "Site",
+      "Website",
+      "Psychology",
+      "Anthropology",
+      "Adamizad",
+      "Person"
+    ]
+  }
+}

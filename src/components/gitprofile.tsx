@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios, { AxiosError } from 'axios';
 import { formatDistance } from 'date-fns';
 import {
@@ -8,7 +8,7 @@ import {
   INVALID_GITHUB_USERNAME_ERROR,
   setTooManyRequestError,
 } from '../constants/errors';
-import { HelmetProvider } from 'react-helmet-async';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
 import '../assets/index.css';
 import { getInitialTheme, getSanitizedConfig, setupHotjar } from '../utils';
 import { SanitizedConfig } from '../interfaces/sanitized-config';
@@ -40,6 +40,7 @@ import TelegramListCard from './telegram-list-card';
 import ToolsCard from './tool-card';
 import GameIconsCard from './game-icons-card';
 import SoftwareCard from './software-card';
+import { useLanguage } from '../i18n';
 
 /**
  * Renders the GitProfile component.
@@ -48,8 +49,10 @@ import SoftwareCard from './software-card';
  * @return {JSX.Element} the rendered GitProfile component
  */
 const GitProfile = ({ config }: { config: Config }) => {
-  const [sanitizedConfig] = useState<SanitizedConfig | Record<string, never>>(
-    getSanitizedConfig(config),
+  const { language, t } = useLanguage();
+  const sanitizedConfig = useMemo(
+    () => getSanitizedConfig(config) as SanitizedConfig,
+    [config],
   );
   const [theme, setTheme] = useState<string>(DEFAULT_THEMES[0]);
   const [error, setError] = useState<CustomError | null>(null);
@@ -193,6 +196,18 @@ const GitProfile = ({ config }: { config: Config }) => {
     }
   };
 
+  const seoTitle =
+    config.seo?.title ||
+    (language === 'en'
+      ? 'Mohammad Hossein Karami | Senior Software Engineer'
+      : 'محمد حسین کرمی | Mohammad Hossein Karami');
+  const seoDescription =
+    config.seo?.description ||
+    (language === 'en'
+      ? 'Mohammad Hossein Karami — senior software engineer, full-stack .NET developer, and builder of practical web apps, open-source packages, and developer tools.'
+      : 'محمد حسین کرمی (Mohammad Hossein Karami) | برنامه‌نویس ارشد و توسعه‌دهنده نرم‌افزار');
+  const seoUrl = `https://mhkarami97.ir${language === 'en' ? '/en' : '/'}`;
+
   return (
     <HelmetProvider>
       <div className="fade-in h-screen">
@@ -208,6 +223,38 @@ const GitProfile = ({ config }: { config: Config }) => {
               googleAnalyticsId={sanitizedConfig.googleAnalytics.id}
               appliedTheme={theme}
             />
+            <Helmet>
+              <title>{seoTitle}</title>
+              <meta name="description" content={seoDescription} />
+              <link rel="canonical" href={seoUrl} />
+              <link
+                rel="alternate"
+                hrefLang="fa"
+                href="https://mhkarami97.ir/"
+              />
+              <link
+                rel="alternate"
+                hrefLang="en"
+                href="https://mhkarami97.ir/en"
+              />
+              <link
+                rel="alternate"
+                hrefLang="x-default"
+                href="https://mhkarami97.ir/"
+              />
+              <meta property="og:title" content={seoTitle} />
+              <meta property="og:description" content={seoDescription} />
+              <meta property="og:url" content={seoUrl} />
+              <meta property="og:type" content="website" />
+              <meta
+                property="og:locale"
+                content={language === 'en' ? 'en_US' : 'fa_IR'}
+              />
+              <meta
+                property="og:locale:alternate"
+                content={language === 'en' ? 'fa_IR' : 'en_US'}
+              />
+            </Helmet>
             <div className={`p-4 lg:p-10 min-h-full ${BG_COLOR}`}>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 rounded-box">
                 <div className="col-span-1">
@@ -221,7 +268,11 @@ const GitProfile = ({ config }: { config: Config }) => {
                       />
                     )}
                     <AvatarCard
-                      profile={profile}
+                      profile={
+                        profile && language === 'en'
+                          ? { ...profile, bio: t('home.bio') }
+                          : profile
+                      }
                       loading={loading}
                       avatarRing={sanitizedConfig.themeConfig.displayAvatarRing}
                       resumeFileUrl={sanitizedConfig.resume.fileUrl}
@@ -352,7 +403,7 @@ const GitProfile = ({ config }: { config: Config }) => {
                           loading={loading}
                           software={sanitizedConfig.software}
                         />
-                      )}                      
+                      )}
                       {sanitizedConfig.npm.items.length !== 0 && (
                         <NpmCard loading={loading} npms={sanitizedConfig.npm} />
                       )}

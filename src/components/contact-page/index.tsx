@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import {
   FaArrowRight,
@@ -19,13 +19,16 @@ import {
   FaTelegram,
   FaTrashAlt,
 } from 'react-icons/fa';
+import { useLanguage, type TFunction } from '../../i18n';
+import LanguageSwitcher from '../language-switcher';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvkanyvw';
 const MAX_INPUT_IMAGE_SIZE_BYTES = 12 * 1024 * 1024; // 12 MB pre-compression limit
 const TARGET_BASE64_MAX_CHARS = 58000; // ~43 KB binary, safe for Formspree JSON & Gmail
 
 const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as
-  string | undefined;
+  | string
+  | undefined;
 const CLOUDINARY_UPLOAD_PRESET = import.meta.env
   .VITE_CLOUDINARY_UPLOAD_PRESET as string | undefined;
 
@@ -43,53 +46,33 @@ interface CategoryOption {
   icon: React.ReactNode;
 }
 
-const CATEGORIES: CategoryOption[] = [
+const CATEGORY_META: Array<{
+  id: CategoryId;
+  badgeClass: string;
+  icon: React.ReactNode;
+}> = [
   {
     id: 'bug',
-    label: 'گزارش مشکل / باگ',
-    shortLabel: 'گزارش مشکل',
-    titlePlaceholder: 'مثلاً: خطا در باز شدن صفحه یا دکمه دانلود',
-    descriptionHint:
-      'لطفاً توضیح دهید دقیقاً چه کاری انجام دادید، چه خطایی دیدید و در چه دستگاه یا مرورگری بودید.',
     badgeClass: 'text-error bg-error/10 border-error/25',
     icon: <FaBug className="w-4 h-4" />,
   },
   {
     id: 'feature',
-    label: 'پیشنهاد ویژگی جدید',
-    shortLabel: 'فیچر جدید',
-    titlePlaceholder: 'مثلاً: افزودن قابلیت خروجی PDF یا حالت جدید',
-    descriptionHint:
-      'ایده یا قابلیت جدیدی که مد نظرتان است و اینکه چه مشکلی را برایتان حل می‌کند توضیح دهید.',
     badgeClass: 'text-amber-700 bg-amber-500/15 border-amber-500/30',
     icon: <FaLightbulb className="w-4 h-4" />,
   },
   {
     id: 'collaboration',
-    label: 'درخواست همکاری',
-    shortLabel: 'همکاری',
-    titlePlaceholder: 'مثلاً: همکاری در توسعه پروژه وب یا اپلیکیشن',
-    descriptionHint:
-      'درباره موضوع پروژه، نوع همکاری، زمان‌بندی یا لینک‌های مرتبط توضیح دهید.',
     badgeClass: 'text-emerald-700 bg-emerald-500/15 border-emerald-500/30',
     icon: <FaHandshake className="w-4 h-4" />,
   },
   {
     id: 'question',
-    label: 'سوال و راهنمایی',
-    shortLabel: 'سوال',
-    titlePlaceholder: 'مثلاً: سوال درباره نحوه استفاده از یکی از ابزارها',
-    descriptionHint:
-      'سوال خود را با جزئیات بنویسید تا سریع‌تر و دقیق‌تر راهنمایی‌تان کنم.',
     badgeClass: 'text-sky-700 bg-sky-500/15 border-sky-500/30',
     icon: <FaQuestionCircle className="w-4 h-4" />,
   },
   {
     id: 'other',
-    label: 'سایر موارد',
-    shortLabel: 'سایر',
-    titlePlaceholder: 'عنوان پیام خود را بنویسید...',
-    descriptionHint: 'هر پیام، نظر یا پیشنهادی دارید با جزئیات بنویسید.',
     badgeClass: 'text-primary bg-primary/10 border-primary/25',
     icon: <FaCommentDots className="w-4 h-4" />,
   },
@@ -167,15 +150,17 @@ function isValidTelegramId(raw: string): boolean {
   return /^@[a-zA-Z0-9_]{4,32}$/.test(normalized);
 }
 
-async function compressImageToBase64(file: File): Promise<ProcessedImage> {
+async function compressImageToBase64(
+  file: File,
+  t: TFunction,
+): Promise<ProcessedImage> {
   const objectUrl = URL.createObjectURL(file);
 
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const image = new Image();
       image.onload = () => resolve(image);
-      image.onerror = () =>
-        reject(new Error('امکان خواندن تصویر انتخاب‌شده وجود ندارد.'));
+      image.onerror = () => reject(new Error(t('contact.errorImageRead')));
       image.src = objectUrl;
     });
 
@@ -194,7 +179,7 @@ async function compressImageToBase64(file: File): Promise<ProcessedImage> {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     if (!ctx) {
-      throw new Error('مرورگر از پردازش تصویر پشتیبانی نمی‌کند.');
+      throw new Error(t('contact.errorBrowserImage'));
     }
 
     for (const attempt of attempts) {
@@ -236,7 +221,7 @@ async function compressImageToBase64(file: File): Promise<ProcessedImage> {
   }
 }
 
-async function uploadToCloudinary(file: File): Promise<string> {
+async function uploadToCloudinary(file: File, t: TFunction): Promise<string> {
   if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
     throw new Error('Cloudinary is not configured.');
   }
@@ -255,7 +240,7 @@ async function uploadToCloudinary(file: File): Promise<string> {
 
   const json = await response.json().catch(() => null);
   if (!response.ok || !json?.secure_url) {
-    throw new Error(json?.error?.message || 'آپلود تصویر ناموفق بود.');
+    throw new Error(json?.error?.message || t('contact.uploadError'));
   }
 
   return json.secure_url as string;
@@ -266,6 +251,18 @@ const ContactPage: React.FC<ContactPageProps> = ({
   ownerEmail = 'mhkarami97@gmail.com',
   ownerTelegram = 'mhkarami_97',
 }) => {
+  const { language, dir, t, localizePath } = useLanguage();
+  const categories = useMemo<CategoryOption[]>(
+    () =>
+      CATEGORY_META.map((meta) => ({
+        ...meta,
+        label: t(`contact.cat.${meta.id}`),
+        shortLabel: t(`contact.cat.${meta.id}Short`),
+        titlePlaceholder: t(`contact.cat.${meta.id}Title`),
+        descriptionHint: t(`contact.cat.${meta.id}Hint`),
+      })),
+    [t],
+  );
   const [category, setCategory] = useState<CategoryId>('bug');
   const [title, setTitle] = useState<string>('');
   const [description, setDescription] = useState<string>('');
@@ -301,7 +298,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
       const qTitle = params.get('title');
       if (
         qCategory &&
-        CATEGORIES.some((catOption) => catOption.id === qCategory)
+        CATEGORY_META.some((catOption) => catOption.id === qCategory)
       ) {
         setCategory(qCategory);
       }
@@ -312,36 +309,32 @@ const ContactPage: React.FC<ContactPageProps> = ({
   }, []);
 
   const activeCategory =
-    CATEGORIES.find((item) => item.id === category) || CATEGORIES[0];
+    categories.find((item) => item.id === category) || categories[0];
 
   const handleSelectFile = async (file: File | null | undefined) => {
     setErrorMessage(null);
     if (!file) return;
 
     if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
-      setErrorMessage(
-        'لطفاً فقط تصویر استاندارد (PNG، JPG، WebP یا GIF) انتخاب کنید.',
-      );
+      setErrorMessage(t('contact.errorFileType'));
       return;
     }
 
     if (file.size > MAX_INPUT_IMAGE_SIZE_BYTES) {
       setErrorMessage(
-        `حجم فایل انتخاب‌شده (${formatBytes(file.size)}) بیشتر از ۱۲ مگابایت است.`,
+        t('contact.errorFileSize', { size: formatBytes(file.size) }),
       );
       return;
     }
 
     setIsProcessingImage(true);
     try {
-      const processed = await compressImageToBase64(file);
+      const processed = await compressImageToBase64(file, t);
       setProcessedImage(processed);
       setImageMode('upload');
     } catch (err) {
       setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : 'خطا در پردازش تصویر. لطفاً تصویر دیگری انتخاب کنید.',
+        err instanceof Error ? err.message : t('contact.errorImageProcess'),
       );
     } finally {
       setIsProcessingImage(false);
@@ -373,33 +366,38 @@ const ContactPage: React.FC<ContactPageProps> = ({
 
   const getReplyMethodLabel = (): string => {
     const normalizedTg = normalizeTelegramId(telegramId);
-    if (replyMethod === 'email') return `ایمیل (${email.trim()})`;
-    if (replyMethod === 'telegram') return `تلگرام (${normalizedTg})`;
-    return `ایمیل (${email.trim()}) و تلگرام (${normalizedTg})`;
+    if (replyMethod === 'email')
+      return t('contact.replyEmailValue', { value: email.trim() });
+    if (replyMethod === 'telegram')
+      return t('contact.replyTelegramValue', { value: normalizedTg });
+    return t('contact.replyBothValue', {
+      email: email.trim(),
+      telegram: normalizedTg,
+    });
   };
 
   const validateForm = (): string | null => {
     if (!title.trim() || title.trim().length < 3) {
-      return 'لطفاً یک عنوان کوتاه و واضح (حداقل ۳ کاراکتر) وارد کنید.';
+      return t('contact.validationTitle');
     }
     if (!description.trim() || description.trim().length < 10) {
-      return 'لطفاً توضیحات را با جزئیات بیشتر (حداقل ۱۰ کاراکتر) بنویسید.';
+      return t('contact.validationDescription');
     }
     if (
       imageMode === 'url' &&
       imageUrlInput.trim() &&
       !isValidHttpUrl(imageUrlInput)
     ) {
-      return 'لینک تصویر واردشده معتبر نیست (باید با https:// یا http:// شروع شود).';
+      return t('contact.validationImageUrl');
     }
     if (!isValidEmail(email)) {
-      return 'لطفاً یک آدرس ایمیل معتبر وارد کنید.';
+      return t('contact.validationEmail');
     }
     if (
       (replyMethod === 'telegram' || replyMethod === 'both') &&
       !isValidTelegramId(telegramId)
     ) {
-      return 'لطفاً شناسه تلگرام معتبر وارد کنید (مثلاً @username با حداقل ۵ کاراکتر).';
+      return t('contact.validationTelegram');
     }
     return null;
   };
@@ -414,7 +412,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
         title: title.trim(),
         email: email.trim(),
         replyMethodLabel: getReplyMethodLabel(),
-        imageSummary: 'نداشت',
+        imageSummary: t('contact.imageNone'),
       });
       return;
     }
@@ -443,20 +441,22 @@ const ContactPage: React.FC<ContactPageProps> = ({
         payload.telegram_id = normalizeTelegramId(telegramId);
       }
 
-      let imageSummary = 'نداشت';
+      let imageSummary = t('contact.imageNone');
 
       if (imageMode === 'url' && imageUrlInput.trim()) {
         payload.image_url = imageUrlInput.trim();
-        imageSummary = 'لینک تصویر ارسال شد';
+        imageSummary = t('contact.imageLinkSent');
       } else if (imageMode === 'upload' && processedImage) {
         if (CLOUDINARY_CLOUD_NAME && CLOUDINARY_UPLOAD_PRESET) {
-          const uploadedUrl = await uploadToCloudinary(processedImage.file);
+          const uploadedUrl = await uploadToCloudinary(processedImage.file, t);
           payload.image_url = uploadedUrl;
-          imageSummary = 'آپلود با کیفیت کامل (لینک)';
+          imageSummary = t('contact.imageUploadedFull');
         } else {
           payload.image_info = `${processedImage.fileName} (${processedImage.width}x${processedImage.height}, ${formatBytes(processedImage.compressedSize)})`;
           payload.image_base64 = processedImage.base64DataUrl;
-          imageSummary = `تصویر پیوست شد (${formatBytes(processedImage.compressedSize)})`;
+          imageSummary = t('contact.imageAttached', {
+            size: formatBytes(processedImage.compressedSize),
+          });
         }
       }
 
@@ -490,14 +490,14 @@ const ContactPage: React.FC<ContactPageProps> = ({
 
       setErrorMessage(
         rawErrors
-          ? `ارسال ناموفق بود: ${rawErrors}`
-          : 'متأسفانه در ارسال پیام خطایی رخ داد. لطفاً دوباره تلاش کنید.',
+          ? t('contact.errorSendPrefix') + ` ${rawErrors}`
+          : t('contact.errorSendGeneric'),
       );
     } catch (err) {
       setErrorMessage(
         err instanceof Error && err.message
-          ? `خطا در ارسال: ${err.message}`
-          : 'خطا در ارتباط با سرور. لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.',
+          ? `${t('contact.errorRequestPrefix')} ${err.message}`
+          : t('contact.errorNetwork'),
       );
     } finally {
       setIsSubmitting(false);
@@ -516,27 +516,51 @@ const ContactPage: React.FC<ContactPageProps> = ({
   return (
     <HelmetProvider>
       <div
-        className="fade-in min-h-screen bg-base-200/40 py-5 px-3.5 sm:py-8 sm:px-6 lg:px-8 text-base-content rtl"
-        dir="rtl"
+        className="fade-in min-h-screen bg-base-200/40 py-5 px-3.5 sm:py-8 sm:px-6 lg:px-8 text-base-content"
+        dir={dir}
+        lang={language}
         onPaste={handlePaste}
       >
         <Helmet>
-          <title>تماس با من و گزارش مشکل | محمد حسین کرمی</title>
-          <meta
-            name="description"
-            content="فرم تماس، گزارش باگ، پیشنهاد ویژگی جدید و درخواست همکاری با محمد حسین کرمی."
+          <title>{t('contact.title')}</title>
+          <meta name="description" content={t('contact.metaDescription')} />
+          <link
+            rel="canonical"
+            href={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/contact`}
           />
-          <link rel="canonical" href="https://mhkarami97.ir/contact" />
-          <meta
-            property="og:title"
-            content="تماس با من و گزارش مشکل | محمد حسین کرمی"
+          <link
+            rel="alternate"
+            hrefLang="fa"
+            href="https://mhkarami97.ir/contact"
           />
+          <link
+            rel="alternate"
+            hrefLang="en"
+            href="https://mhkarami97.ir/en/contact"
+          />
+          <link
+            rel="alternate"
+            hrefLang="x-default"
+            href="https://mhkarami97.ir/contact"
+          />
+          <meta property="og:title" content={t('contact.title')} />
           <meta
             property="og:description"
-            content="گزارش خطا، پیشنهاد قابلیت جدید یا ارسال درخواست همکاری به صورت مستقیم."
+            content={t('contact.ogDescription')}
           />
-          <meta property="og:url" content="https://mhkarami97.ir/contact" />
+          <meta
+            property="og:url"
+            content={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/contact`}
+          />
           <meta property="og:type" content="website" />
+          <meta
+            property="og:locale"
+            content={language === 'en' ? 'en_US' : 'fa_IR'}
+          />
+          <meta
+            property="og:locale:alternate"
+            content={language === 'en' ? 'fa_IR' : 'en_US'}
+          />
         </Helmet>
 
         <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
@@ -546,7 +570,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
             className="card bg-base-100/90 backdrop-blur-md shadow-sm border border-base-300 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-row items-center justify-between gap-2"
           >
             <a
-              href="/"
+              href={localizePath('/')}
               onClick={(e) => {
                 if (onNavigateHome) {
                   e.preventDefault();
@@ -555,16 +579,21 @@ const ContactPage: React.FC<ContactPageProps> = ({
               }}
               className="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-white border border-primary/20 transition-all duration-200 min-h-[40px]"
             >
-              <FaArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>بازگشت به صفحه اصلی</span>
+              <FaArrowRight
+                className={`w-3.5 h-3.5 flex-shrink-0 ${language === 'en' ? 'rotate-180' : ''}`}
+              />
+              <span>{t('common.backHome')}</span>
             </a>
 
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-base-content/70">
-              <span className="hidden sm:inline">خانه</span>
-              <span className="hidden sm:inline opacity-40">/</span>
-              <span className="badge badge-sm badge-outline font-semibold border-primary/40 text-primary">
-                تماس و پشتیبانی
-              </span>
+            <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+              <LanguageSwitcher />
+              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-base-content/70">
+                <span className="hidden sm:inline">{t('common.home')}</span>
+                <span className="hidden sm:inline opacity-40">/</span>
+                <span className="badge badge-sm badge-outline font-semibold border-primary/40 text-primary">
+                  {t('contact.breadcrumb')}
+                </span>
+              </div>
             </div>
           </nav>
 
@@ -575,15 +604,13 @@ const ContactPage: React.FC<ContactPageProps> = ({
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-primary-content shadow-sm">
                   <FaPaperPlane className="w-3 h-3" />
-                  ارسال مستقیم به ایمیل
+                  {t('contact.badge')}
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-base-content tracking-tight">
-                  تماس با من و ثبت بازخورد
+                  {t('contact.heroTitle')}
                 </h1>
                 <p className="text-sm sm:text-base text-base-content/75 leading-relaxed max-w-2xl">
-                  اگر مشکلی در یکی از پروژه‌ها دیده‌اید، ایده‌ای برای قابلیت
-                  جدید دارید، یا قصد همکاری دارید، جزئیات را اینجا بفرستید تا از
-                  طریق ایمیل یا تلگرام به شما پاسخ دهم.
+                  {t('contact.heroDescription')}
                 </p>
               </div>
             </header>
@@ -601,30 +628,33 @@ const ContactPage: React.FC<ContactPageProps> = ({
 
                   <div className="space-y-2 max-w-md mx-auto">
                     <h2 className="text-xl sm:text-2xl font-extrabold text-base-content">
-                      پیام شما با موفقیت ارسال شد!
+                      {t('contact.successTitle')}
                     </h2>
                     <p className="text-sm sm:text-base text-base-content/75 leading-relaxed">
-                      ممنون از وقتی که گذاشتید. پیام شما دریافت شد و نتیجه از
-                      طریق روش انتخابی به شما اعلام خواهد شد.
+                      {t('contact.successDescription')}
                     </p>
                   </div>
 
-                  <div className="max-w-lg mx-auto text-right rounded-2xl bg-white/70 border border-base-300 p-4 sm:p-5 space-y-2.5 text-sm">
+                  <div className="max-w-lg mx-auto text-start rounded-2xl bg-white/70 border border-base-300 p-4 sm:p-5 space-y-2.5 text-sm">
                     <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
-                      <span className="text-base-content/65">دسته‌بندی:</span>
+                      <span className="text-base-content/65">
+                        {t('contact.summaryCategory')}
+                      </span>
                       <span className="font-bold text-base-content">
                         {submittedSummary.categoryLabel}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
-                      <span className="text-base-content/65">عنوان:</span>
+                      <span className="text-base-content/65">
+                        {t('contact.summaryTitle')}
+                      </span>
                       <span className="font-semibold text-base-content truncate max-w-[200px] sm:max-w-xs">
                         {submittedSummary.title}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
                       <span className="text-base-content/65">
-                        روش اعلام نتیجه:
+                        {t('contact.summaryReply')}
                       </span>
                       <span
                         className="font-semibold text-primary text-left truncate max-w-[200px] sm:max-w-xs"
@@ -634,7 +664,9 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-base-content/65">وضعیت تصویر:</span>
+                      <span className="text-base-content/65">
+                        {t('contact.summaryImage')}
+                      </span>
                       <span className="font-medium">
                         {submittedSummary.imageSummary}
                       </span>
@@ -647,10 +679,10 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       onClick={handleResetAll}
                       className="btn btn-primary rounded-2xl w-full sm:w-auto px-6 min-h-[48px]"
                     >
-                      ارسال پیام دیگر
+                      {t('contact.sendAnother')}
                     </button>
                     <a
-                      href="/"
+                      href={localizePath('/')}
                       onClick={(e) => {
                         if (onNavigateHome) {
                           e.preventDefault();
@@ -659,7 +691,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       }}
                       className="btn btn-ghost bg-white/60 border border-base-300 rounded-2xl w-full sm:w-auto px-6 min-h-[48px]"
                     >
-                      بازگشت به خانه
+                      {t('contact.backHome')}
                     </a>
                   </div>
                 </section>
@@ -680,17 +712,18 @@ const ContactPage: React.FC<ContactPageProps> = ({
                   {/* 1. Category Selector */}
                   <div className="space-y-2.5">
                     <label className="block text-sm sm:text-base font-bold text-base-content">
-                      ۱. دسته‌بندی موضوع <span className="text-error">*</span>
+                      {t('contact.categoryLabel')}{' '}
+                      <span className="text-error">*</span>
                     </label>
                     <div
                       role="radiogroup"
-                      aria-label="دسته‌بندی موضوع"
+                      aria-label={t('contact.categoryAria')}
                       className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"
                     >
-                      {CATEGORIES.map((item, idx) => {
+                      {categories.map((item, idx) => {
                         const isSelected = category === item.id;
                         const spanLastOnMobile =
-                          idx === CATEGORIES.length - 1
+                          idx === categories.length - 1
                             ? 'col-span-2 sm:col-span-1'
                             : '';
 
@@ -732,7 +765,8 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         htmlFor="contact-title"
                         className="block text-sm sm:text-base font-bold text-base-content"
                       >
-                        ۲. عنوان <span className="text-error">*</span>
+                        {t('contact.titleLabel')}{' '}
+                        <span className="text-error">*</span>
                       </label>
                       <span
                         className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${activeCategory.badgeClass}`}
@@ -760,10 +794,13 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         htmlFor="contact-description"
                         className="block text-sm sm:text-base font-bold text-base-content"
                       >
-                        ۳. توضیحات کامل <span className="text-error">*</span>
+                        {t('contact.descriptionLabel')}{' '}
+                        <span className="text-error">*</span>
                       </label>
                       <span className="text-xs text-base-content/65 font-mono">
-                        {description.trim().length} کاراکتر
+                        {t('contact.chars', {
+                          count: description.trim().length,
+                        })}
                       </span>
                     </div>
                     <textarea
@@ -783,9 +820,9 @@ const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <label className="block text-sm sm:text-base font-bold text-base-content">
-                        ۴. تصویر یا اسکرین‌شات{' '}
+                        {t('contact.imageLabel')}{' '}
                         <span className="text-xs font-normal text-base-content/65">
-                          (اختیاری)
+                          {t('contact.optional')}
                         </span>
                       </label>
 
@@ -800,7 +837,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           }`}
                         >
                           <FaImage className="w-3.5 h-3.5" />
-                          <span>انتخاب فایل عکس</span>
+                          <span>{t('contact.uploadFile')}</span>
                         </button>
                         <button
                           type="button"
@@ -812,7 +849,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           }`}
                         >
                           <FaLink className="w-3.5 h-3.5" />
-                          <span>لینک تصویر</span>
+                          <span>{t('contact.imageLink')}</span>
                         </button>
                       </div>
                     </div>
@@ -834,7 +871,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           <div className="rounded-2xl border-2 border-dashed border-primary/40 bg-white/70 p-6 flex flex-col items-center justify-center gap-2 min-h-[124px]">
                             <FaSpinner className="w-6 h-6 text-primary animate-spin" />
                             <p className="text-sm font-semibold text-base-content">
-                              در حال بهینه‌سازی و آماده‌سازی تصویر...
+                              {t('contact.processing')}
                             </p>
                           </div>
                         ) : !processedImage ? (
@@ -871,12 +908,10 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             </div>
                             <div className="space-y-0.5">
                               <p className="text-sm font-semibold text-base-content">
-                                برای انتخاب عکس ضربه بزنید یا تصویر را اینجا رها
-                                کنید
+                                {t('contact.dropHint')}
                               </p>
                               <p className="text-xs text-base-content/65">
-                                بهینه‌سازی خودکار تصویر • امکان Paste با Ctrl+V
-                                • فرمت PNG, JPG, WebP
+                                {t('contact.dropSub')}
                               </p>
                             </div>
                           </div>
@@ -885,11 +920,11 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             <div className="w-full sm:w-28 h-40 sm:h-24 rounded-xl overflow-hidden bg-base-200 border border-base-300 flex-shrink-0">
                               <img
                                 src={processedImage.base64DataUrl}
-                                alt="پیش‌نمایش تصویر پیوست"
+                                alt={t('contact.imagePreviewAlt')}
                                 className="w-full h-full object-contain sm:object-cover"
                               />
                             </div>
-                            <div className="flex-grow min-w-0 w-full text-center sm:text-right space-y-1">
+                            <div className="flex-grow min-w-0 w-full text-center sm:text-start space-y-1">
                               <div className="flex items-center justify-center sm:justify-start gap-2">
                                 <FaImage className="w-4 h-4 text-primary flex-shrink-0" />
                                 <span
@@ -913,7 +948,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                                 onClick={() => fileInputRef.current?.click()}
                                 className="btn btn-sm btn-ghost bg-white border border-base-300 rounded-xl min-h-[40px] flex-1 sm:flex-initial"
                               >
-                                تغییر عکس
+                                {t('contact.changeImage')}
                               </button>
                               <button
                                 type="button"
@@ -921,7 +956,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                                 className="btn btn-sm btn-error btn-outline rounded-xl min-h-[40px] gap-1.5 flex-1 sm:flex-initial"
                               >
                                 <FaTrashAlt className="w-3.5 h-3.5" />
-                                <span>حذف</span>
+                                <span>{t('contact.remove')}</span>
                               </button>
                             </div>
                           </div>
@@ -942,8 +977,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           <FaLink className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                         <p className="text-xs text-base-content/65">
-                          اگر تصویر را در سرویس دیگری آپلود کرده‌اید، لینک
-                          مستقیم آن را اینجا وارد کنید.
+                          {t('contact.imageUrlHint')}
                         </p>
                       </div>
                     )}
@@ -957,7 +991,8 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         htmlFor="contact-email"
                         className="block text-sm sm:text-base font-bold text-base-content"
                       >
-                        ۵. ایمیل شما <span className="text-error">*</span>
+                        {t('contact.emailLabel')}{' '}
+                        <span className="text-error">*</span>
                       </label>
                       <div className="relative">
                         <input
@@ -976,36 +1011,35 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         <FaEnvelope className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                       <p className="text-xs text-base-content/65">
-                        ایمیل شما صرفاً برای ثبت درخواست و ارتباط بعدی استفاده
-                        می‌شود.
+                        {t('contact.emailHint')}
                       </p>
                     </div>
 
                     {/* Preferred Reply Method */}
                     <div className="space-y-2">
                       <label className="block text-sm sm:text-base font-bold text-base-content">
-                        ۶. روش اعلام نتیجه به شما{' '}
+                        {t('contact.replyLabel')}{' '}
                         <span className="text-error">*</span>
                       </label>
                       <div
                         role="radiogroup"
-                        aria-label="روش اعلام نتیجه"
+                        aria-label={t('contact.replyAria')}
                         className="grid grid-cols-3 gap-2"
                       >
                         {[
                           {
                             id: 'email' as ReplyMethod,
-                            label: 'ایمیل',
+                            label: t('contact.reply.email'),
                             icon: <FaEnvelope className="w-3.5 h-3.5" />,
                           },
                           {
                             id: 'telegram' as ReplyMethod,
-                            label: 'تلگرام',
+                            label: t('contact.reply.telegram'),
                             icon: <FaTelegram className="w-4 h-4" />,
                           },
                           {
                             id: 'both' as ReplyMethod,
-                            label: 'هر دو',
+                            label: t('contact.reply.both'),
                             icon: <FaCheckCircle className="w-3.5 h-3.5" />,
                           },
                         ].map((option) => {
@@ -1031,10 +1065,10 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       </div>
                       <p className="text-xs text-base-content/65">
                         {replyMethod === 'email'
-                          ? 'پاسخ و نتیجه بررسی به ایمیل بالا ارسال می‌شود.'
+                          ? t('contact.reply.emailHint')
                           : replyMethod === 'telegram'
-                            ? 'نتیجه بررسی به شناسه تلگرام شما پیام داده می‌شود.'
-                            : 'نتیجه بررسی هم به ایمیل و هم به تلگرام شما ارسال می‌شود.'}
+                            ? t('contact.reply.telegramHint')
+                            : t('contact.reply.bothHint')}
                       </p>
                     </div>
                   </div>
@@ -1046,7 +1080,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         htmlFor="contact-telegram"
                         className="block text-sm sm:text-base font-bold text-base-content"
                       >
-                        شناسه تلگرام شما (Username){' '}
+                        {t('contact.telegramLabel')}{' '}
                         <span className="text-error">*</span>
                       </label>
                       <div className="relative">
@@ -1064,16 +1098,15 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         <FaTelegram className="w-5 h-5 text-sky-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                       <p className="text-xs text-base-content/70">
-                        شناسه تلگرام را با{' '}
+                        {t('contact.telegramHintPrefix')}{' '}
                         <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
                           @
                         </code>{' '}
-                        یا لینک{' '}
+                        {t('contact.telegramHintMiddle')}{' '}
                         <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
                           t.me/username
                         </code>{' '}
-                        وارد کنید و مطمئن شوید پیام از اکانت‌های ناشناس در
-                        تنظیمات حریم خصوصی تلگرامتان بسته نباشد.
+                        {t('contact.telegramHintSuffix')}
                       </p>
                     </div>
                   )}
@@ -1096,8 +1129,9 @@ const ContactPage: React.FC<ContactPageProps> = ({
                     <div className="flex items-center gap-2 text-xs text-base-content/70">
                       <FaInfoCircle className="w-4 h-4 text-primary flex-shrink-0" />
                       <span>
-                        فیلدهای ستاره‌دار (<span className="text-error">*</span>
-                        ) الزامی هستند.
+                        {t('contact.requiredNote')} (
+                        <span className="text-error">*</span>){' '}
+                        {t('contact.requiredNoteSuffix')}
                       </span>
                     </div>
 
@@ -1109,12 +1143,12 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       {isSubmitting ? (
                         <>
                           <FaSpinner className="w-4 h-4 animate-spin" />
-                          <span>در حال ارسال...</span>
+                          <span>{t('contact.submitting')}</span>
                         </>
                       ) : (
                         <>
                           <FaPaperPlane className="w-4 h-4" />
-                          <span>ارسال پیام</span>
+                          <span>{t('contact.submit')}</span>
                         </>
                       )}
                     </button>
@@ -1126,8 +1160,8 @@ const ContactPage: React.FC<ContactPageProps> = ({
 
           {/* Direct Contact Alternative Bar */}
           <section className="card bg-base-100/80 border border-base-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
-            <span className="text-base-content/75 font-medium text-center sm:text-right">
-              راه‌های ارتباط مستقیم دیگر:
+            <span className="text-base-content/75 font-medium text-center sm:text-start">
+              {t('contact.directWays')}
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {ownerTelegram && (
@@ -1155,9 +1189,11 @@ const ContactPage: React.FC<ContactPageProps> = ({
 
           <footer className="text-center text-xs text-base-content/65 pb-6">
             <p>
-              طراحی و توسعه توسط{' '}
+              {language === 'en'
+                ? 'Designed and developed by'
+                : 'طراحی و توسعه توسط'}{' '}
               <a
-                href="/"
+                href={localizePath('/')}
                 onClick={(e) => {
                   if (onNavigateHome) {
                     e.preventDefault();
@@ -1166,7 +1202,9 @@ const ContactPage: React.FC<ContactPageProps> = ({
                 }}
                 className="text-primary hover:underline font-bold"
               >
-                محمد حسین کرمی
+                {language === 'en'
+                  ? 'Mohammad Hossein Karami'
+                  : 'محمد حسین کرمی'}
               </a>
             </p>
           </footer>

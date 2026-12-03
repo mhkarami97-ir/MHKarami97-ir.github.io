@@ -2,20 +2,42 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply the saved language before React loads to avoid a flash of the wrong direction.
+      (function () {
+        try {
+          var path = window.location.pathname;
+          var isEnglishPath = /^\/en(?:\/|$)/.test(path);
+          var saved = window.localStorage.getItem('mhkarami97-language');
+          if (!isEnglishPath && saved === 'en') {
+            var target = path === '/' ? '/en' : '/en' + path;
+            window.location.replace(
+              target + window.location.search + window.location.hash,
+            );
+            return;
+          }
+          var language = isEnglishPath ? 'en' : 'fa';
+          document.documentElement.lang = language;
+          document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+        } catch (error) {
+          // Ignore storage or navigation errors.
+        }
+      })();
+    </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%- metaTitle %></title>
 
     <meta name="title" content="<%- metaTitle %>" />
-    <meta name="description" content="<%- metaDescription %>" />
+    <meta name="description" content="<%- metaDescription %>" data-rh="true" />
 
     <meta itemprop="name" content="<%- metaTitle %>" />
     <meta itemprop="description" content="<%- metaDescription %>" />
     <meta itemprop="image" content="<%- metaImageURL %>" />
 
-    <meta property="og:title" content="<%- metaTitle %>" />
-    <meta property="og:description" content="<%- metaDescription %>" />
+    <meta property="og:title" content="<%- metaTitle %>" data-rh="true" />
+    <meta property="og:description" content="<%- metaDescription %>" data-rh="true" />
     <meta property="og:image" content="<%- metaImageURL %>" />
     <meta property="og:image:secure_url" content="<%- metaImageURL %>" />
     <meta property="og:image:width" content="512" />
@@ -39,12 +61,16 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <link rel="canonical" href="https://mhkarami97.ir/" />
+    <link rel="canonical" href="https://mhkarami97.ir/" data-rh="true" />
+    <link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/" data-rh="true" />
+    <link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en" data-rh="true" />
+    <link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/" data-rh="true" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mhkarami97.ir/" />
+    <meta property="og:type" content="website" data-rh="true" />
+    <meta property="og:url" content="https://mhkarami97.ir/" data-rh="true" />
     <meta property="og:site_name" content="Mohammad Hossein Karami" />
-    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale" content="fa_IR" data-rh="true" />
+    <meta property="og:locale:alternate" content="en_US" data-rh="true" />
 
     <meta name="twitter:site" content="@mhkarami97" />
     <meta name="twitter:creator" content="@mhkarami97" />

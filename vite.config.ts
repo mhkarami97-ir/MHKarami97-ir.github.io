@@ -6,15 +6,178 @@ import { VitePWA } from 'vite-plugin-pwa';
 import CONFIG from './gitprofile.config';
 import { createHtmlPlugin } from 'vite-plugin-html';
 
-/**
- * Generates dist/contact/index.html from the built dist/index.html so that
- * /contact (advertised in sitemap.xml) responds with HTTP 200, route-specific
- * metadata, and full React hydration instead of falling back to 404.html.
- */
-function contactStaticPagePlugin(): Plugin {
+type Language = 'fa' | 'en';
+
+type StaticPage = {
+  /** Path without language prefix, e.g. `/contact`. */
+  path: string;
+  schemaType: string;
+  fa: { title: string; description: string; back: string };
+  en: { title: string; description: string; back: string };
+};
+
+const SITE_URL = 'https://mhkarami97.ir';
+
+const STATIC_PAGES: StaticPage[] = [
+  {
+    path: '/contact',
+    schemaType: 'ContactPage',
+    fa: {
+      title: 'تماس با من و گزارش مشکل | محمد حسین کرمی',
+      description:
+        'فرم تماس، گزارش باگ، پیشنهاد ویژگی جدید و درخواست همکاری با محمد حسین کرمی.',
+      back: 'بازگشت به صفحه اصلی',
+    },
+    en: {
+      title: 'Contact me and report an issue | Mohammad Hossein Karami',
+      description:
+        'Contact form, bug reports, feature requests, and collaboration inquiries for Mohammad Hossein Karami.',
+      back: 'Back to home',
+    },
+  },
+  {
+    path: '/privacy',
+    schemaType: 'WebPage',
+    fa: {
+      title: 'سیاست حفظ حریم خصوصی | محمد حسین کرمی',
+      description:
+        'سیاست حفظ حریم خصوصی برنامه‌های منتشرشده توسط محمد حسین کرمی؛ داده‌ها به‌صورت محلی روی دستگاه شما ذخیره می‌شوند.',
+      back: 'بازگشت به صفحه اصلی',
+    },
+    en: {
+      title: 'Privacy Policy | Mohammad Hossein Karami',
+      description:
+        'Privacy Policy for the apps published by Mohammad Hossein Karami. All data is stored locally on your device.',
+      back: 'Back to home',
+    },
+  },
+  {
+    path: '/resume',
+    schemaType: 'ProfilePage',
+    fa: {
+      title: 'رزومه محمد حسین کرمی | Senior Software Engineer',
+      description:
+        'رزومه محمد حسین کرمی، برنامه‌نویس ارشد نرم‌افزار و توسعه‌دهنده فول‌استک .NET؛ سابقه رهبری تیم، معماری نرم‌افزار و ساخت محصولات وب.',
+      back: 'بازگشت به صفحه اصلی',
+    },
+    en: {
+      title: 'Mohammad Hossein Karami | Senior Software Engineer',
+      description:
+        'Resume of Mohammad Hossein Karami, senior software engineer and full-stack .NET developer with experience in team leadership, software architecture, and building web products.',
+      back: 'Back to home',
+    },
+  },
+];
+
+function replaceHead(
+  html: string,
+  {
+    title,
+    description,
+    url,
+    language,
+    schemaType,
+  }: {
+    title: string;
+    description: string;
+    url: string;
+    language: Language;
+    schemaType: string;
+  },
+): string {
+  const dir = language === 'fa' ? 'rtl' : 'ltr';
+  const faUrl = url.replace('/en/', '/').replace(/\/en$/, '/');
+  const enUrl =
+    faUrl === `${SITE_URL}/`
+      ? `${SITE_URL}/en`
+      : faUrl.replace(SITE_URL, `${SITE_URL}/en`);
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': schemaType,
+    url,
+    name: title,
+    description,
+    inLanguage: language,
+    mainEntity: { '@id': `${SITE_URL}/#person` },
+  });
+
+  return html
+    .replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*\/?>/g, '')
+    .replace(/<html[^>]*>/, `<html lang="${language}" dir="${dir}">`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+    .replace(
+      /<meta name="title"[^>]*\/?>/,
+      `<meta name="title" content="${title}" />`,
+    )
+    .replace(
+      /<meta itemprop="name"[^>]*\/?>/,
+      `<meta itemprop="name" content="${title}" />`,
+    )
+    .replace(
+      /<meta itemprop="description"[^>]*\/?>/,
+      `<meta itemprop="description" content="${description}" />`,
+    )
+    .replace(
+      /<meta name="description"[^>]*\/?>/,
+      `<meta name="description" content="${description}" data-rh="true" />`,
+    )
+    .replace(
+      /<link rel="canonical"[^>]*\/?>/,
+      `<link rel="canonical" href="${url}" data-rh="true" />
+    <link rel="alternate" hreflang="fa" href="${faUrl}" data-rh="true" />
+    <link rel="alternate" hreflang="en" href="${enUrl}" data-rh="true" />
+    <link rel="alternate" hreflang="x-default" href="${faUrl}" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:url"[^>]*\/?>/,
+      `<meta property="og:url" content="${url}" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:title"[^>]*\/?>/,
+      `<meta property="og:title" content="${title}" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:description"[^>]*\/?>/,
+      `<meta property="og:description" content="${description}" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:type"[^>]*\/?>/,
+      `<meta property="og:type" content="website" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:locale:alternate"[^>]*\/?>/,
+      `<meta property="og:locale:alternate" content="${language === 'fa' ? 'en_US' : 'fa_IR'}" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:locale"(?!:)[^>]*\/?>/,
+      `<meta property="og:locale" content="${language === 'fa' ? 'fa_IR' : 'en_US'}" data-rh="true" />`,
+    )
+    .replace(
+      /<meta property="og:image:alt"[^>]*\/?>/,
+      `<meta property="og:image:alt" content="${title}" />`,
+    )
+    .replace(
+      /<meta name="twitter:image:alt"[^>]*\/?>/,
+      `<meta name="twitter:image:alt" content="${title}" />`,
+    )
+    .replace(
+      /<meta name="twitter:title"[^>]*\/?>/,
+      `<meta name="twitter:title" content="${title}" />`,
+    )
+    .replace(
+      /<meta name="twitter:description"[^>]*\/?>/,
+      `<meta name="twitter:description" content="${description}" />`,
+    )
+    .replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json">${schema}</script>`,
+    );
+}
+
+function staticPagesPlugin(): Plugin {
   let outDir = 'dist';
   return {
-    name: 'contact-static-page',
+    name: 'bilingual-static-pages',
     apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
@@ -22,75 +185,41 @@ function contactStaticPagePlugin(): Plugin {
     closeBundle() {
       const indexHtmlPath = path.join(outDir, 'index.html');
       if (!fs.existsSync(indexHtmlPath)) return;
-      let html = fs.readFileSync(indexHtmlPath, 'utf-8');
-      const contactTitle = 'تماس با من و گزارش مشکل | محمد حسین کرمی';
-      const contactDesc =
-        'فرم تماس، گزارش باگ، پیشنهاد ویژگی جدید و درخواست همکاری با محمد حسین کرمی.';
-      const contactUrl = 'https://mhkarami97.ir/contact';
-      const contactSchema = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'ContactPage',
-        url: contactUrl,
-        name: contactTitle,
-        description: contactDesc,
-        inLanguage: 'fa',
-        mainEntity: { '@id': 'https://mhkarami97.ir/#person' },
-      });
+      const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
 
-      html = html
-        .replace(/<title>[\s\S]*?<\/title>/, `<title>${contactTitle}</title>`)
-        .replace(
-          /<meta name="title" content="[^"]*"\s*\/?>/,
-          `<meta name="title" content="${contactTitle}" />`,
-        )
-        .replace(
-          /<meta name="description" content="[^"]*"\s*\/?>/,
-          `<meta name="description" content="${contactDesc}" />`,
-        )
-        .replace(
-          /<link rel="canonical" href="[^"]*"\s*\/?>/,
-          `<link rel="canonical" href="${contactUrl}" />`,
-        )
-        .replace(
-          /<meta property="og:url" content="[^"]*"\s*\/?>/,
-          `<meta property="og:url" content="${contactUrl}" />`,
-        )
-        .replace(
-          /<meta property="og:title" content="[^"]*"\s*\/?>/,
-          `<meta property="og:title" content="${contactTitle}" />`,
-        )
-        .replace(
-          /<meta property="og:description" content="[^"]*"\s*\/?>/,
-          `<meta property="og:description" content="${contactDesc}" />`,
-        )
-        .replace(
-          /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
-          `<meta name="twitter:title" content="${contactTitle}" />`,
-        )
-        .replace(
-          /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
-          `<meta name="twitter:description" content="${contactDesc}" />`,
-        )
-        .replace(
-          /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-          `<script type="application/ld+json">${contactSchema}</script>`,
-        )
-        .replace(
-          /<div id="root">[\s\S]*?<\/div>/,
-          `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><h1>${contactTitle}</h1><p>${contactDesc}</p><p><a href="/">بازگشت به صفحه اصلی</a></p></main></div>`,
-        );
+      for (const page of STATIC_PAGES) {
+        for (const language of ['fa', 'en'] as Language[]) {
+          const content = page[language];
+          const prefix = language === 'en' ? '/en' : '';
+          const url = `${SITE_URL}${prefix}${page.path}`;
+          const dir = language === 'fa' ? 'rtl' : 'ltr';
+          const rootFallback = `<div id="root"><main dir="${dir}" style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><h1>${content.title}</h1><p>${content.description}</p><p><a href="${prefix || '/'}">${content.back}</a></p></main></div>`;
 
-      const contactDir = path.join(outDir, 'contact');
-      fs.mkdirSync(contactDir, { recursive: true });
-      fs.writeFileSync(path.join(contactDir, 'index.html'), html, 'utf-8');
+          const html = replaceHead(baseHtml, {
+            title: content.title,
+            description: content.description,
+            url,
+            language,
+            schemaType: page.schemaType,
+          }).replace(/<div id="root">[\s\S]*?<\/div>/, rootFallback);
+
+          const targetDir = path.join(
+            outDir,
+            ...(language === 'en' ? ['en'] : []),
+            ...page.path.split('/').filter(Boolean),
+          );
+          fs.mkdirSync(targetDir, { recursive: true });
+          fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
+        }
+      }
     },
   };
 }
 
-function resumeStaticPagePlugin(): Plugin {
+function englishHomePagePlugin(): Plugin {
   let outDir = 'dist';
   return {
-    name: 'resume-static-page',
+    name: 'english-home-page',
     apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
@@ -98,67 +227,32 @@ function resumeStaticPagePlugin(): Plugin {
     closeBundle() {
       const indexHtmlPath = path.join(outDir, 'index.html');
       if (!fs.existsSync(indexHtmlPath)) return;
-      let html = fs.readFileSync(indexHtmlPath, 'utf-8');
-      const resumeTitle = 'رزومه محمد حسین کرمی | Senior Software Engineer';
-      const resumeDesc =
-        'رزومه محمد حسین کرمی، برنامه‌نویس ارشد نرم‌افزار و توسعه‌دهنده فول‌استک .NET؛ سابقه رهبری تیم، معماری نرم‌افزار و ساخت محصولات وب.';
-      const resumeUrl = 'https://mhkarami97.ir/resume';
-      const resumeSchema = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'ProfilePage',
-        url: resumeUrl,
-        name: resumeTitle,
-        description: resumeDesc,
-        inLanguage: 'fa',
-        mainEntity: { '@id': 'https://mhkarami97.ir/#person' },
-      });
+      const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
 
-      html = html
-        .replace(/<title>[\s\S]*?<\/title>/, `<title>${resumeTitle}</title>`)
+      const title = 'Mohammad Hossein Karami | Senior Software Engineer';
+      const description =
+        'Mohammad Hossein Karami — senior software engineer, full-stack .NET developer, and builder of practical web apps, open-source packages, and developer tools.';
+      const url = `${SITE_URL}/en`;
+
+      const fallback = `<div id="root"><main dir="ltr" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><header><h1>Mohammad Hossein Karami</h1><p>Senior software engineer (.NET / C#, SQL, Angular, Vue.js) building web apps, PWAs, free tools, and open-source packages.</p></header><section><h2>Projects and web apps</h2><ul><li><a href="/en/p/mhk.webtools">Web Toolbox (ai.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.sport">Fitness (sport.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.calender">Smart Solar Calendar (calender.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.shirdalmarket">Shirdal Market (shirdalmarket.ir)</a></li><li><a href="/en/p/mhk.finance">Finance Manager (finance.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.task">Task Manager (task.mhkarami97.ir)</a></li></ul></section><nav><a href="/en/contact">Contact me</a> | <a href="/en/privacy">Privacy</a></nav></main></div>`;
+
+      const html = replaceHead(baseHtml, {
+        title,
+        description,
+        url,
+        language: 'en',
+        schemaType: 'ProfilePage',
+      })
+        .replace(/<div id="root">[\s\S]*?<\/div>/, fallback)
+        .replace(/"inLanguage":\s*"fa"/g, '"inLanguage": "en"')
         .replace(
-          /<meta name="title" content="[^"]*"\s*\/?>/,
-          `<meta name="title" content="${resumeTitle}" />`,
-        )
-        .replace(
-          /<meta name="description" content="[^"]*"\s*\/?>/,
-          `<meta name="description" content="${resumeDesc}" />`,
-        )
-        .replace(
-          /<link rel="canonical" href="[^"]*"\s*\/?>/,
-          `<link rel="canonical" href="${resumeUrl}" />`,
-        )
-        .replace(
-          /<meta property="og:url" content="[^"]*"\s*\/?>/,
-          `<meta property="og:url" content="${resumeUrl}" />`,
-        )
-        .replace(
-          /<meta property="og:title" content="[^"]*"\s*\/?>/,
-          `<meta property="og:title" content="${resumeTitle}" />`,
-        )
-        .replace(
-          /<meta property="og:description" content="[^"]*"\s*\/?>/,
-          `<meta property="og:description" content="${resumeDesc}" />`,
-        )
-        .replace(
-          /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
-          `<meta name="twitter:title" content="${resumeTitle}" />`,
-        )
-        .replace(
-          /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
-          `<meta name="twitter:description" content="${resumeDesc}" />`,
-        )
-        .replace(
-          /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-          `<script type="application/ld+json">${resumeSchema}</script>`,
-        )
-        .replace(
-          /<div id="root">[\s\S]*?<\/div>/,
-          `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><h1>${resumeTitle}</h1><p>${resumeDesc}</p><p><a href="/">بازگشت به صفحه اصلی</a></p></main></div>`,
+          /"url":\s*"https:\/\/mhkarami97\.ir\/"/g,
+          '"url": "https://mhkarami97.ir/en"',
         );
 
-      const resumeDir = path.join(outDir, 'resume');
-      fs.mkdirSync(resumeDir, { recursive: true });
-      fs.writeFileSync(path.join(resumeDir, 'index.html'), html, 'utf-8');
+      const enDir = path.join(outDir, 'en');
+      fs.mkdirSync(enDir, { recursive: true });
+      fs.writeFileSync(path.join(enDir, 'index.html'), html, 'utf-8');
     },
   };
 }
@@ -177,8 +271,8 @@ export default defineConfig({
         },
       },
     }),
-    contactStaticPagePlugin(),
-    resumeStaticPagePlugin(),
+    staticPagesPlugin(),
+    englishHomePagePlugin(),
     ...(CONFIG.enablePWA
       ? [
           VitePWA({

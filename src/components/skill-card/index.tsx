@@ -8,8 +8,8 @@ const SkillCard = ({
   skills: string[];
 }) => {
   const renderSkeleton = () => {
-    var array = [];
-    for (var index = 0; index < 12; index++) {
+    const array = [];
+    for (let index = 0; index < 12; index++) {
       array.push(
         <div key={index}>
           {skeleton({ widthCls: 'w-16', heightCls: 'h-4', className: 'm-1' })}

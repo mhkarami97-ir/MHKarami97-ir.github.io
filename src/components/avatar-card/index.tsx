@@ -2,6 +2,7 @@ import { FALLBACK_IMAGE } from '../../constants';
 import { Profile } from '../../interfaces/profile';
 import { skeleton } from '../../utils';
 import LazyImage from '../lazy-image';
+import { useLanguage } from '../../i18n';
 
 interface AvatarCardProps {
   profile: Profile | null;
@@ -24,6 +25,8 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
   avatarRing,
   resumeFileUrl,
 }): JSX.Element => {
+  const { t, localizePath } = useLanguage();
+
   return (
     <div className="card shadow-lg compact bg-base-100">
       <div className="grid place-items-center py-8">
@@ -76,13 +79,10 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
               : profile.bio}
           </div>
           <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
-            <a href="https://magic.mhkarami97.ir/">Magic Box</a>
+            <a href={localizePath('/contact')}>{t('common.contact')}</a>
           </div>
           <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
-            <a href="/contact">تماس با ما</a>
-          </div>
-          <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
-            <a href="/resume">مشاهده رزومه</a>
+            <a href={localizePath('/resume')}>{t('common.resume')}</a>
           </div>
         </div>
         {resumeFileUrl &&
@@ -98,7 +98,7 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
               download
               rel="noreferrer"
             >
-              Download Resume
+              {t('common.downloadResume')}
             </a>
           ))}
       </div>
