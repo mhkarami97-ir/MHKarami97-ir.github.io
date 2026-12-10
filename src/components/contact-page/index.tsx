@@ -15,8 +15,10 @@ import {
   FaLink,
   FaPaperPlane,
   FaQuestionCircle,
+  FaSearch,
   FaSpinner,
   FaTelegram,
+  FaTimes,
   FaTrashAlt,
 } from 'react-icons/fa';
 import { useLanguage, type TFunction } from '../../i18n';
@@ -82,6 +84,7 @@ interface ContactPageProps {
   onNavigateHome?: () => void;
   ownerEmail?: string;
   ownerTelegram?: string;
+  apps?: Array<{ name: string }>;
 }
 
 interface ProcessedImage {
@@ -96,6 +99,7 @@ interface ProcessedImage {
 
 interface SubmittedSummary {
   categoryLabel: string;
+  appName: string;
   title: string;
   email: string;
   replyMethodLabel: string;
@@ -250,6 +254,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
   onNavigateHome,
   ownerEmail = 'mhkarami97@gmail.com',
   ownerTelegram = 'mhkarami_97',
+  apps = [],
 }) => {
   const { language, dir, t, localizePath } = useLanguage();
   const categories = useMemo<CategoryOption[]>(
@@ -264,6 +269,9 @@ const ContactPage: React.FC<ContactPageProps> = ({
     [t],
   );
   const [category, setCategory] = useState<CategoryId>('bug');
+  const [appName, setAppName] = useState<string>('');
+  const [isAppListOpen, setIsAppListOpen] = useState<boolean>(false);
+  const [highlightedAppIndex, setHighlightedAppIndex] = useState<number>(-1);
   const [title, setTitle] = useState<string>('');
   const [description, setDescription] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -285,6 +293,21 @@ const ContactPage: React.FC<ContactPageProps> = ({
     useState<SubmittedSummary | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const appPickerRef = useRef<HTMLDivElement | null>(null);
+
+  const appOptions = useMemo(() => {
+    const unique = new Set<string>();
+    apps.forEach((app) => {
+      const name = app?.name?.trim();
+      if (name) unique.add(name);
+    });
+    return Array.from(unique);
+  }, [apps]);
+  const filteredApps = useMemo(() => {
+    const query = appName.trim().toLowerCase();
+    if (!query) return appOptions;
+    return appOptions.filter((name) => name.toLowerCase().includes(query));
+  }, [appName, appOptions]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -296,6 +319,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
       const params = new URLSearchParams(window.location.search);
       const qCategory = params.get('category') as CategoryId | null;
       const qTitle = params.get('title');
+      const qApp = params.get('app');
       if (
         qCategory &&
         CATEGORY_META.some((catOption) => catOption.id === qCategory)
@@ -304,6 +328,9 @@ const ContactPage: React.FC<ContactPageProps> = ({
       }
       if (qTitle) {
         setTitle(qTitle);
+      }
+      if (qApp) {
+        setAppName(qApp.slice(0, 80));
       }
     }
   }, []);
@@ -345,6 +372,44 @@ const ContactPage: React.FC<ContactPageProps> = ({
     setProcessedImage(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
+    }
+  };
+
+  const selectApp = (name: string) => {
+    setAppName(name);
+    setIsAppListOpen(false);
+    setHighlightedAppIndex(-1);
+  };
+
+  const handleAppKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setIsAppListOpen(true);
+      setHighlightedAppIndex((prev) =>
+        filteredApps.length === 0 ? -1 : (prev + 1) % filteredApps.length,
+      );
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setIsAppListOpen(true);
+      setHighlightedAppIndex((prev) =>
+        filteredApps.length === 0
+          ? -1
+          : prev <= 0
+            ? filteredApps.length - 1
+            : prev - 1,
+      );
+    } else if (e.key === 'Enter') {
+      if (
+        isAppListOpen &&
+        highlightedAppIndex >= 0 &&
+        filteredApps[highlightedAppIndex]
+      ) {
+        e.preventDefault();
+        selectApp(filteredApps[highlightedAppIndex]);
+      }
+    } else if (e.key === 'Escape') {
+      setIsAppListOpen(false);
+      setHighlightedAppIndex(-1);
     }
   };
 
@@ -409,6 +474,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
     if (honeypot.trim()) {
       setSubmittedSummary({
         categoryLabel: activeCategory.label,
+        appName: appName.trim(),
         title: title.trim(),
         email: email.trim(),
         replyMethodLabel: getReplyMethodLabel(),
@@ -432,10 +498,16 @@ const ContactPage: React.FC<ContactPageProps> = ({
         description: description.trim(),
         email: email.trim(),
         reply_method: getReplyMethodLabel(),
-        _subject: `[${activeCategory.label}] ${title.trim()}`,
+        _subject: appName.trim()
+          ? `[${activeCategory.label}] [${appName.trim()}] ${title.trim()}`
+          : `[${activeCategory.label}] ${title.trim()}`,
         _replyto: email.trim(),
         _gotcha: honeypot,
       };
+
+      if (appName.trim()) {
+        payload.app = appName.trim();
+      }
 
       if (replyMethod === 'telegram' || replyMethod === 'both') {
         payload.telegram_id = normalizeTelegramId(telegramId);
@@ -474,6 +546,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
       if (response.ok) {
         setSubmittedSummary({
           categoryLabel: activeCategory.label,
+          appName: appName.trim(),
           title: title.trim(),
           email: email.trim(),
           replyMethodLabel: getReplyMethodLabel(),
@@ -506,6 +579,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
 
   const handleResetAll = () => {
     setSubmittedSummary(null);
+    setAppName('');
     setTitle('');
     setDescription('');
     setImageUrlInput('');
@@ -586,7 +660,6 @@ const ContactPage: React.FC<ContactPageProps> = ({
             </a>
 
             <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
-              <LanguageSwitcher />
               <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-base-content/70">
                 <span className="hidden sm:inline">{t('common.home')}</span>
                 <span className="hidden sm:inline opacity-40">/</span>
@@ -644,6 +717,16 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         {submittedSummary.categoryLabel}
                       </span>
                     </div>
+                    {submittedSummary.appName && (
+                      <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
+                        <span className="text-base-content/65">
+                          {t('contact.summaryApp')}
+                        </span>
+                        <span className="font-semibold text-base-content truncate max-w-[200px] sm:max-w-xs">
+                          {submittedSummary.appName}
+                        </span>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
                       <span className="text-base-content/65">
                         {t('contact.summaryTitle')}
@@ -756,6 +839,121 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         );
                       })}
                     </div>
+                  </div>
+
+                  {/* Related App (optional) */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="contact-app"
+                        className="block text-sm sm:text-base font-bold text-base-content"
+                      >
+                        {t('contact.appLabel')}{' '}
+                        <span className="text-xs font-normal text-base-content/65">
+                          {t('contact.optional')}
+                        </span>
+                      </label>
+                      {appName && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAppName('');
+                            setIsAppListOpen(false);
+                            setHighlightedAppIndex(-1);
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-base-content/60 hover:text-error transition-colors"
+                        >
+                          <FaTimes className="w-3 h-3" />
+                          <span>{t('contact.appClear')}</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div
+                      ref={appPickerRef}
+                      className="relative"
+                      onBlur={(e) => {
+                        if (
+                          !e.currentTarget.contains(
+                            e.relatedTarget as Node | null,
+                          )
+                        ) {
+                          setIsAppListOpen(false);
+                          setHighlightedAppIndex(-1);
+                        }
+                      }}
+                    >
+                      <input
+                        id="contact-app"
+                        name="app"
+                        type="text"
+                        autoComplete="off"
+                        role="combobox"
+                        aria-expanded={isAppListOpen}
+                        aria-controls="contact-app-list"
+                        aria-autocomplete="list"
+                        value={appName}
+                        onChange={(e) => {
+                          setAppName(e.target.value);
+                          setIsAppListOpen(true);
+                          setHighlightedAppIndex(-1);
+                        }}
+                        onFocus={() => setIsAppListOpen(true)}
+                        onKeyDown={handleAppKeyDown}
+                        placeholder={t('contact.appPlaceholder')}
+                        className="input input-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base min-h-[48px] pl-4 pr-11"
+                      />
+                      <FaSearch className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+
+                      {isAppListOpen && (
+                        <ul
+                          id="contact-app-list"
+                          role="listbox"
+                          className="absolute z-30 mt-2 max-h-60 w-full overflow-auto rounded-2xl border border-base-300 bg-base-100 shadow-xl p-1.5 space-y-0.5"
+                        >
+                          {filteredApps.length > 0 ? (
+                            filteredApps.map((name, idx) => {
+                              const isHighlighted = idx === highlightedAppIndex;
+                              const isSelected = name === appName;
+                              return (
+                                <li
+                                  key={name}
+                                  role="option"
+                                  aria-selected={isSelected}
+                                >
+                                  <button
+                                    type="button"
+                                    tabIndex={-1}
+                                    onMouseDown={(e) => e.preventDefault()}
+                                    onMouseEnter={() =>
+                                      setHighlightedAppIndex(idx)
+                                    }
+                                    onClick={() => selectApp(name)}
+                                    className={`w-full text-start px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                                      isHighlighted
+                                        ? 'bg-primary/10 text-primary'
+                                        : isSelected
+                                          ? 'bg-primary text-primary-content'
+                                          : 'text-base-content/85 hover:bg-base-200'
+                                    }`}
+                                  >
+                                    {name}
+                                  </button>
+                                </li>
+                              );
+                            })
+                          ) : (
+                            <li className="px-3 py-2 text-xs text-base-content/65">
+                              {t('contact.appEmpty')}
+                            </li>
+                          )}
+                        </ul>
+                      )}
+                    </div>
+
+                    <p className="text-xs text-base-content/65">
+                      {t('contact.appHint')}
+                    </p>
                   </div>
 
                   {/* 2. Title */}
@@ -1187,7 +1385,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </section>
 
-          <footer className="text-center text-xs text-base-content/65 pb-6">
+          <footer className="text-center text-xs text-base-content/65 pb-6 space-y-3 flex flex-col items-center">
             <p>
               {language === 'en'
                 ? 'Designed and developed by'
@@ -1207,6 +1405,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                   : 'محمد حسین کرمی'}
               </a>
             </p>
+            <LanguageSwitcher />
           </footer>
         </div>
       </div>

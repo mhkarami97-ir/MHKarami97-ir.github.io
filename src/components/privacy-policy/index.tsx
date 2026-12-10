@@ -240,7 +240,6 @@ const PrivacyPolicy = () => {
             <span className="text-xs text-base-content/60 font-mono">
               mhkarami97.ir{language === 'en' ? '/en' : ''}/privacy
             </span>
-            <LanguageSwitcher />
           </div>
 
           {/* Main Card */}
@@ -286,12 +285,15 @@ const PrivacyPolicy = () => {
             {/* Footer inside card */}
             <div className="bg-base-200/50 border-t border-base-300 px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between text-xs text-base-content/60 gap-3">
               <span>{t('privacy.footerRights')}</span>
-              <a
-                href={localizePath('/')}
-                className="text-primary hover:underline font-medium inline-flex items-center gap-1"
-              >
-                {t('privacy.footerBack')} {footerArrow}
-              </a>
+              <div className="flex items-center gap-3">
+                <LanguageSwitcher />
+                <a
+                  href={localizePath('/')}
+                  className="text-primary hover:underline font-medium inline-flex items-center gap-1"
+                >
+                  {t('privacy.footerBack')} {footerArrow}
+                </a>
+              </div>
             </div>
           </article>
         </div>

@@ -358,7 +358,6 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
             </a>
 
             <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
-              <LanguageSwitcher />
               <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-base-content/70">
                 <span className="badge badge-sm badge-outline font-semibold border-primary/40 text-primary">
                   {product.category}
@@ -861,7 +860,9 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
             <div>
               <a
                 href={localizePath(
-                  `/contact?category=bug&title=${encodeURIComponent(
+                  `/contact?category=bug&app=${encodeURIComponent(
+                    product.name,
+                  )}&title=${encodeURIComponent(
                     t('product.reportIssueQuery', { name: product.name }),
                   )}`,
                 )}
@@ -881,6 +882,9 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   : 'محمد حسین کرمی'}
               </a>
             </p>
+            <div className="flex justify-center pt-1">
+              <LanguageSwitcher />
+            </div>
           </footer>
         </div>
 

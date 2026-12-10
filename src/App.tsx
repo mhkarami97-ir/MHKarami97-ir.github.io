@@ -228,6 +228,7 @@ export function App({ config }: { config: Config }) {
           onNavigateHome={() => navigate('/')}
           ownerEmail={config.social?.email}
           ownerTelegram={config.social?.telegram}
+          apps={localizedConfig.apps?.items || []}
         />
       ) : route.view === 'privacy' ? (
         <PrivacyPolicy />

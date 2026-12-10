@@ -108,6 +108,13 @@ const fa: Dictionary = {
   'contact.breadcrumb': 'تماس و پشتیبانی',
   'contact.categoryLabel': '۱. دسته‌بندی موضوع',
   'contact.categoryAria': 'دسته‌بندی موضوع',
+  'contact.appLabel': 'اپلیکیشن مرتبط',
+  'contact.appPlaceholder': 'نام اپ را جستجو کنید یا خودتان تایپ کنید...',
+  'contact.appHint':
+    'اختیاری است؛ اگر اپ موردنظر در لیست نیست، نام آن را تایپ کنید.',
+  'contact.appEmpty':
+    'اپی با این نام پیدا نشد؛ می‌توانید همین نام را وارد کنید.',
+  'contact.appClear': 'پاک کردن اپلیکیشن',
   'contact.cat.bug': 'گزارش مشکل / باگ',
   'contact.cat.bugShort': 'گزارش مشکل',
   'contact.cat.bugTitle': 'مثلاً: خطا در باز شدن صفحه یا دکمه دانلود',
@@ -180,6 +187,7 @@ const fa: Dictionary = {
   'contact.summaryTitle': 'عنوان:',
   'contact.summaryReply': 'روش اعلام نتیجه:',
   'contact.summaryImage': 'وضعیت تصویر:',
+  'contact.summaryApp': 'اپلیکیشن:',
   'contact.sendAnother': 'ارسال پیام دیگر',
   'contact.backHome': 'بازگشت به خانه',
   'contact.imageNone': 'نداشت',
@@ -435,6 +443,12 @@ const en: Dictionary = {
   'contact.breadcrumb': 'Contact & support',
   'contact.categoryLabel': '1. Topic category',
   'contact.categoryAria': 'Topic category',
+  'contact.appLabel': 'Related app',
+  'contact.appPlaceholder': 'Search or type an app name...',
+  'contact.appHint':
+    'Optional; if the app is not listed, type its name yourself.',
+  'contact.appEmpty': 'No app found with that name; you can still use it.',
+  'contact.appClear': 'Clear app',
   'contact.cat.bug': 'Bug report',
   'contact.cat.bugShort': 'Bug report',
   'contact.cat.bugTitle':
@@ -510,6 +524,7 @@ const en: Dictionary = {
   'contact.summaryTitle': 'Subject:',
   'contact.summaryReply': 'Reply method:',
   'contact.summaryImage': 'Image status:',
+  'contact.summaryApp': 'App:',
   'contact.sendAnother': 'Send another message',
   'contact.backHome': 'Back to home',
   'contact.imageNone': 'None',

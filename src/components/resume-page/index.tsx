@@ -213,7 +213,6 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             <span className="resume-toolbar-hint">{t('resume.kicker')}</span>
 
             <div className="flex items-center gap-2">
-              <LanguageSwitcher />
               <button
                 type="button"
                 className="resume-btn resume-btn--primary"
@@ -459,6 +458,9 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
           <footer className="resume-footer">
             <span>mhkarami97.ir</span>
             <span>{t('resume.footer')}</span>
+            <span className="no-print">
+              <LanguageSwitcher />
+            </span>
           </footer>
         </article>
       </div>
