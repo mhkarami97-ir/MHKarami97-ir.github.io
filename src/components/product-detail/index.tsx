@@ -255,7 +255,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
     applicationCategory: product.category,
     operatingSystem:
       product.type === 'app'
-        ? 'Android, iOS, Web (PWA)'
+        ? 'Android, iOS, Web'
         : product.type === 'extension'
           ? 'Browser (Edge, Chrome)'
           : 'Cross-platform',

@@ -26,7 +26,7 @@ const STATIC_PAGES: StaticPage[] = [
       title: 'تماس با من و گزارش مشکل | محمد حسین کرمی',
       description:
         'فرم تماس، گزارش باگ، پیشنهاد ویژگی جدید و درخواست همکاری با محمد حسین کرمی.',
-      back: 'بازگشت به صفحه اصلی',
+      back: 'بازگشت',
     },
     en: {
       title: 'Contact me and report an issue | Mohammad Hossein Karami',
@@ -42,7 +42,7 @@ const STATIC_PAGES: StaticPage[] = [
       title: 'سیاست حفظ حریم خصوصی | محمد حسین کرمی',
       description:
         'سیاست حفظ حریم خصوصی برنامه‌های منتشرشده توسط محمد حسین کرمی؛ داده‌ها به‌صورت محلی روی دستگاه شما ذخیره می‌شوند.',
-      back: 'بازگشت به صفحه اصلی',
+      back: 'بازگشت',
     },
     en: {
       title: 'Privacy Policy | Mohammad Hossein Karami',
@@ -58,7 +58,7 @@ const STATIC_PAGES: StaticPage[] = [
       title: 'رزومه محمد حسین کرمی | Senior Software Engineer',
       description:
         'رزومه محمد حسین کرمی، برنامه‌نویس ارشد نرم‌افزار و توسعه‌دهنده فول‌استک .NET؛ سابقه رهبری تیم، معماری نرم‌افزار و ساخت محصولات وب.',
-      back: 'بازگشت به صفحه اصلی',
+      back: 'بازگشت',
     },
     en: {
       title: 'Mohammad Hossein Karami | Senior Software Engineer',

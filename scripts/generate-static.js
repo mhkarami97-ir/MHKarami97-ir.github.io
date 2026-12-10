@@ -70,7 +70,7 @@ const lastModDate = process.env.SITEMAP_LASTMOD || '2026-11-30';
 const LABELS = {
   fa: {
     home: 'خانه',
-    back: 'بازگشت به صفحه اصلی',
+    back: 'بازگشت',
     languageSwitch: 'English',
     languageSwitchHref: 'en',
     features: 'ویژگی‌ها و قابلیت‌های کلیدی',
@@ -99,7 +99,7 @@ const LABELS = {
     androidSub: 'دریافت نسخه اندروید',
     androidMain: 'دانلود از کافه بازار',
     iosSub: 'اجرا در وب، آیفون و دسکتاپ',
-    iosMain: 'نسخه تحت وب (PWA)',
+    iosMain: 'نسخه تحت وب',
     jetbrainsMain: 'دریافت از JetBrains Marketplace',
     jetbrainsSub: 'افزونه رسمی محیط توسعه Rider و IntelliJ',
     windowsMain: 'دانلود مستقیم برای ویندوز',
@@ -148,7 +148,7 @@ const LABELS = {
     androidSub: 'Get the Android version',
     androidMain: 'Download from Cafe Bazaar',
     iosSub: 'Run on the web, iPhone, and desktop',
-    iosMain: 'Web version (PWA)',
+    iosMain: 'Web version',
     jetbrainsMain: 'Get it on JetBrains Marketplace',
     jetbrainsSub: 'Official plugin for Rider and IntelliJ',
     windowsMain: 'Download for Windows',
@@ -396,7 +396,7 @@ function renderProductPage(product, language) {
     applicationCategory: product.category,
     operatingSystem:
       product.type === 'app'
-        ? 'Android, iOS, Web (PWA)'
+        ? 'Android, iOS, Web'
         : product.type === 'extension'
           ? 'Browser (Edge, Chrome)'
           : 'Cross-platform',

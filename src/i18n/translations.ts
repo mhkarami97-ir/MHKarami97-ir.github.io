@@ -6,7 +6,7 @@ const fa: Dictionary = {
   // Common
   'common.home': 'خانه',
   'common.back': 'بازگشت',
-  'common.backHome': 'بازگشت به صفحه اصلی',
+  'common.backHome': 'بازگشت',
   'common.contact': 'تماس با ما',
   'common.resume': 'مشاهده رزومه',
   'common.downloadResume': 'دانلود رزومه',
@@ -77,7 +77,7 @@ const fa: Dictionary = {
   'product.getAndroidSub': 'دریافت نسخه اندروید',
   'product.getAndroid': 'دانلود از کافه بازار',
   'product.webSub': 'اجرا در وب، آیفون و دسکتاپ',
-  'product.web': 'نسخه تحت وب (PWA)',
+  'product.web': 'نسخه تحت وب',
   'product.getJetbrains': 'دریافت از JetBrains Marketplace',
   'product.getJetbrainsSub': 'افزونه رسمی محیط توسعه Rider و IntelliJ',
   'product.downloadWindows': 'دانلود مستقیم برای ویندوز',
@@ -275,7 +275,7 @@ const fa: Dictionary = {
     'برنامه‌ها توسط محمد حسین کرمی اداره می‌شوند. راه ارتباطی: {email}.',
   'privacy.section2.title': 'برنامه‌ها چه کاری انجام می‌دهند',
   'privacy.section2.body':
-    'برنامه‌ها به‌صورت وب‌اپلیکیشن پیشرو (PWA) طراحی شده‌اند و آفلاین کار می‌کنند. همه داده‌های شما به‌صورت محلی روی دستگاه خودتان و در حافظه مرورگر (برای مثال IndexedDB یا localStorage) ذخیره می‌شود. ما هیچ سروری برای نگهداری داده‌های برنامه اجرا نمی‌کنیم.',
+    'برنامه‌ها به‌صورت وب‌اپلیکیشن پیشرو طراحی شده‌اند و آفلاین کار می‌کنند. همه داده‌های شما به‌صورت محلی روی دستگاه خودتان و در حافظه مرورگر (برای مثال IndexedDB یا localStorage) ذخیره می‌شود. ما هیچ سروری برای نگهداری داده‌های برنامه اجرا نمی‌کنیم.',
   'privacy.section3.title': 'اطلاعاتی که جمع‌آوری می‌کنیم',
   'privacy.section3.bullet1Strong': 'داده‌هایی که در برنامه می‌سازید:',
   'privacy.section3.bullet1':
@@ -404,7 +404,7 @@ const en: Dictionary = {
   'product.getAndroidSub': 'Get the Android version',
   'product.getAndroid': 'Download from Cafe Bazaar',
   'product.webSub': 'Run on the web, iPhone, and desktop',
-  'product.web': 'Web version (PWA)',
+  'product.web': 'Web version',
   'product.getJetbrains': 'Get it on JetBrains Marketplace',
   'product.getJetbrainsSub': 'Official plugin for Rider and IntelliJ',
   'product.downloadWindows': 'Download for Windows',
