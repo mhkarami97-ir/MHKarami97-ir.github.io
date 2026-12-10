@@ -252,8 +252,6 @@ async function uploadToCloudinary(file: File, t: TFunction): Promise<string> {
 
 const ContactPage: React.FC<ContactPageProps> = ({
   onNavigateHome,
-  ownerEmail = 'mhkarami97@gmail.com',
-  ownerTelegram = 'mhkarami_97',
   apps = [],
 }) => {
   const { language, dir, t, localizePath } = useLanguage();
