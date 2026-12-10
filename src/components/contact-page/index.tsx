@@ -1356,35 +1356,6 @@ const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </main>
 
-          {/* Direct Contact Alternative Bar */}
-          <section className="card bg-base-100/80 border border-base-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
-            <span className="text-base-content/75 font-medium text-center sm:text-start">
-              {t('contact.directWays')}
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {ownerTelegram && (
-                <a
-                  href={`https://t.me/${ownerTelegram.replace(/^@/, '')}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/10 text-sky-700 hover:bg-sky-500 hover:text-white border border-sky-500/20 font-semibold transition-colors min-h-[38px]"
-                >
-                  <FaTelegram className="w-4 h-4" />
-                  <span dir="ltr">@{ownerTelegram.replace(/^@/, '')}</span>
-                </a>
-              )}
-              {ownerEmail && (
-                <a
-                  href={`mailto:${ownerEmail}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white border border-primary/20 font-semibold transition-colors min-h-[38px]"
-                >
-                  <FaEnvelope className="w-3.5 h-3.5" />
-                  <span dir="ltr">{ownerEmail}</span>
-                </a>
-              )}
-            </div>
-          </section>
-
           <footer className="text-center text-xs text-base-content/65 pb-6 space-y-3 flex flex-col items-center">
             <p>
               {language === 'en'
