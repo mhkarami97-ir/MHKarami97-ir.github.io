@@ -150,8 +150,7 @@ const fa: Dictionary = {
   'contact.imageLink': 'لینک تصویر',
   'contact.processing': 'در حال بهینه‌سازی و آماده‌سازی تصویر...',
   'contact.dropHint': 'برای انتخاب عکس ضربه بزنید یا تصویر را اینجا رها کنید',
-  'contact.dropSub':
-    'بهینه‌سازی خودکار تصویر • امکان Paste با Ctrl+V • فرمت PNG, JPG, WebP',
+  'contact.dropSub': 'عکس از آیتم مورد نظر',
   'contact.changeImage': 'تغییر عکس',
   'contact.remove': 'حذف',
   'contact.imagePreviewAlt': 'پیش‌نمایش تصویر پیوست',
@@ -513,8 +512,7 @@ const en: Dictionary = {
   'contact.imageLink': 'Image link',
   'contact.processing': 'Optimizing and preparing your image...',
   'contact.dropHint': 'Click to choose an image or drop it here',
-  'contact.dropSub':
-    'Automatic image optimization • Paste with Ctrl+V • PNG, JPG, WebP',
+  'contact.dropSub': 'Image of item',
   'contact.changeImage': 'Change image',
   'contact.remove': 'Remove',
   'contact.imagePreviewAlt': 'Attached image preview',
