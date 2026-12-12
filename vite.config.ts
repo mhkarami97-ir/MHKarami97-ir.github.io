@@ -86,20 +86,32 @@ function replaceHead(
   },
 ): string {
   const dir = language === 'fa' ? 'rtl' : 'ltr';
+
   const faUrl = url.replace('/en/', '/').replace(/\/en$/, '/');
+
   const enUrl =
     faUrl === `${SITE_URL}/`
       ? `${SITE_URL}/en`
       : faUrl.replace(SITE_URL, `${SITE_URL}/en`);
-  const schema = JSON.stringify({
+
+  const schemaData = {
     '@context': 'https://schema.org',
     '@type': schemaType,
     url,
     name: title,
     description,
     inLanguage: language,
-    mainEntity: { '@id': `${SITE_URL}/#person` },
-  });
+    ...(schemaType === 'ProfilePage'
+      ? {
+          mainEntity: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#person`,
+          },
+        }
+      : {}),
+  };
+
+  const schema = JSON.stringify(schemaData).replace(/</g, '\\u003c');
 
   return html
     .replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*\/?>/g, '')
@@ -124,9 +136,9 @@ function replaceHead(
     .replace(
       /<link rel="canonical"[^>]*\/?>/,
       `<link rel="canonical" href="${url}" data-rh="true" />
-    <link rel="alternate" hreflang="fa" href="${faUrl}" data-rh="true" />
-    <link rel="alternate" hreflang="en" href="${enUrl}" data-rh="true" />
-    <link rel="alternate" hreflang="x-default" href="${faUrl}" data-rh="true" />`,
+      <link rel="alternate" hreflang="fa" href="${faUrl}" data-rh="true" />
+      <link rel="alternate" hreflang="en" href="${enUrl}" data-rh="true" />
+      <link rel="alternate" hreflang="x-default" href="${faUrl}" data-rh="true" />`,
     )
     .replace(
       /<meta property="og:url"[^>]*\/?>/,
