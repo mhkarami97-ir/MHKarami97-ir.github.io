@@ -11,8 +11,10 @@ import {
   FaHandshake,
   FaImage,
   FaInfoCircle,
+  FaInstagram,
   FaLightbulb,
   FaLink,
+  FaMobileAlt,
   FaPaperPlane,
   FaQuestionCircle,
   FaSearch,
@@ -20,6 +22,7 @@ import {
   FaTelegram,
   FaTimes,
   FaTrashAlt,
+  FaWhatsapp,
 } from 'react-icons/fa';
 import { useLanguage, type TFunction } from '../../i18n';
 import LanguageSwitcher from '../language-switcher';
@@ -29,13 +32,12 @@ const MAX_INPUT_IMAGE_SIZE_BYTES = 12 * 1024 * 1024; // 12 MB pre-compression li
 const TARGET_BASE64_MAX_CHARS = 58000; // ~43 KB binary, safe for Formspree JSON & Gmail
 
 const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as
-  | string
-  | undefined;
+  string | undefined;
 const CLOUDINARY_UPLOAD_PRESET = import.meta.env
   .VITE_CLOUDINARY_UPLOAD_PRESET as string | undefined;
 
 type CategoryId = 'bug' | 'feature' | 'collaboration' | 'question' | 'other';
-type ReplyMethod = 'email' | 'telegram' | 'both';
+type ReplyChannel = 'email' | 'telegram' | 'instagram' | 'whatsapp';
 type ImageMode = 'upload' | 'url';
 
 interface CategoryOption {
@@ -102,6 +104,7 @@ interface SubmittedSummary {
   appName: string;
   title: string;
   email: string;
+  mobile: string;
   replyMethodLabel: string;
   imageSummary: string;
 }
@@ -152,6 +155,67 @@ function normalizeTelegramId(raw: string): string {
 function isValidTelegramId(raw: string): boolean {
   const normalized = normalizeTelegramId(raw);
   return /^@[a-zA-Z0-9_]{4,32}$/.test(normalized);
+}
+
+function normalizeInstagramId(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const urlMatch = trimmed.match(
+    /(?:https?:\/\/)?(?:www\.)?instagram\.com\/([^/?#\s]+)/i,
+  );
+  const handle = (urlMatch ? urlMatch[1] : trimmed).replace(/^@/, '');
+  return handle ? `@${handle}` : '';
+}
+
+function isValidInstagramId(raw: string): boolean {
+  return /^@[a-zA-Z0-9._]{1,30}$/.test(normalizeInstagramId(raw));
+}
+
+function normalizeWhatsappId(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const linkMatch = trimmed.match(
+    /(?:wa\.me\/|api\.whatsapp\.com\/send\/?\?phone=)([0-9+\s()-]+)/i,
+  );
+  const source = linkMatch ? linkMatch[1] : trimmed;
+  let digits = toLatinDigits(source).replace(/\D/g, '').replace(/^00/, '');
+  // Convert local Iranian mobile numbers (09xxxxxxxxx) to international form.
+  if (/^09\d{9}$/.test(digits)) {
+    digits = `98${digits.slice(1)}`;
+  }
+  return digits;
+}
+
+function isValidWhatsappId(raw: string): boolean {
+  return /^\d{8,15}$/.test(normalizeWhatsappId(raw));
+}
+
+function normalizeWhatsappUsername(raw: string): string {
+  return raw.trim().replace(/^@+/, '');
+}
+
+function isValidWhatsappUsername(raw: string): boolean {
+  const username = normalizeWhatsappUsername(raw);
+  if (!username || username.length > 35) return false;
+  if (!/^[A-Za-z]/.test(username)) return false;
+  if (!/^[A-Za-z0-9._]+$/.test(username)) return false;
+  if (username.includes('..')) return false;
+  return true;
+}
+
+function isValidWhatsappUsernameKey(raw: string): boolean {
+  return /^[A-Za-z0-9]{4,6}$/.test(toLatinDigits(raw.trim()));
+}
+
+function toLatinDigits(value: string): string {
+  return value
+    .replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+}
+
+function isValidIranianMobile(raw: string): boolean {
+  const digits = toLatinDigits(raw).replace(/[\s()-]/g, '');
+  return /^(?:\+98|0098|98|0)?9\d{9}$/.test(digits);
 }
 
 async function compressImageToBase64(
@@ -273,8 +337,13 @@ const ContactPage: React.FC<ContactPageProps> = ({
   const [title, setTitle] = useState<string>('');
   const [description, setDescription] = useState<string>('');
   const [email, setEmail] = useState<string>('');
-  const [replyMethod, setReplyMethod] = useState<ReplyMethod>('email');
+  const [mobile, setMobile] = useState<string>('');
+  const [replyChannels, setReplyChannels] = useState<ReplyChannel[]>(['email']);
   const [telegramId, setTelegramId] = useState<string>('');
+  const [instagramId, setInstagramId] = useState<string>('');
+  const [whatsappId, setWhatsappId] = useState<string>('');
+  const [whatsappUsername, setWhatsappUsername] = useState<string>('');
+  const [whatsappUsernameKey, setWhatsappUsernameKey] = useState<string>('');
   const [honeypot, setHoneypot] = useState<string>('');
 
   const [imageMode, setImageMode] = useState<ImageMode>('upload');
@@ -427,16 +496,51 @@ const ContactPage: React.FC<ContactPageProps> = ({
     }
   };
 
+  const isChannelSelected = (channel: ReplyChannel) =>
+    replyChannels.includes(channel);
+
+  const toggleReplyChannel = (channel: ReplyChannel) => {
+    setReplyChannels((prev) =>
+      prev.includes(channel)
+        ? prev.filter((item) => item !== channel)
+        : [...prev, channel],
+    );
+  };
+
   const getReplyMethodLabel = (): string => {
-    const normalizedTg = normalizeTelegramId(telegramId);
-    if (replyMethod === 'email')
-      return t('contact.replyEmailValue', { value: email.trim() });
-    if (replyMethod === 'telegram')
-      return t('contact.replyTelegramValue', { value: normalizedTg });
-    return t('contact.replyBothValue', {
-      email: email.trim(),
-      telegram: normalizedTg,
-    });
+    const parts: string[] = [];
+    if (isChannelSelected('email')) {
+      parts.push(t('contact.replyValue.email', { value: email.trim() }));
+    }
+    if (isChannelSelected('telegram')) {
+      parts.push(
+        t('contact.replyValue.telegram', {
+          value: normalizeTelegramId(telegramId),
+        }),
+      );
+    }
+    if (isChannelSelected('instagram')) {
+      parts.push(
+        t('contact.replyValue.instagram', {
+          value: normalizeInstagramId(instagramId),
+        }),
+      );
+    }
+    if (isChannelSelected('whatsapp')) {
+      const normalizedWa = normalizeWhatsappId(whatsappId);
+      const waUsername = normalizeWhatsappUsername(whatsappUsername);
+      const whatsappValue = waUsername
+        ? `@${waUsername}`
+        : normalizedWa
+          ? `+${normalizedWa}`
+          : '';
+      parts.push(
+        t('contact.replyValue.whatsapp', {
+          value: whatsappValue,
+        }),
+      );
+    }
+    return parts.join(t('contact.replyJoin'));
   };
 
   const validateForm = (): string | null => {
@@ -456,11 +560,38 @@ const ContactPage: React.FC<ContactPageProps> = ({
     if (!isValidEmail(email)) {
       return t('contact.validationEmail');
     }
-    if (
-      (replyMethod === 'telegram' || replyMethod === 'both') &&
-      !isValidTelegramId(telegramId)
-    ) {
+    if (mobile.trim() && !isValidIranianMobile(mobile)) {
+      return t('contact.validationMobile');
+    }
+    if (replyChannels.length === 0) {
+      return t('contact.validationReplyChannels');
+    }
+    if (isChannelSelected('telegram') && !isValidTelegramId(telegramId)) {
       return t('contact.validationTelegram');
+    }
+    if (isChannelSelected('instagram') && !isValidInstagramId(instagramId)) {
+      return t('contact.validationInstagram');
+    }
+    if (isChannelSelected('whatsapp')) {
+      if (!whatsappId.trim() && !whatsappUsername.trim()) {
+        return t('contact.validationWhatsappTarget');
+      }
+      if (whatsappId.trim() && !isValidWhatsappId(whatsappId)) {
+        return t('contact.validationWhatsapp');
+      }
+      if (
+        whatsappUsername.trim() &&
+        !isValidWhatsappUsername(whatsappUsername)
+      ) {
+        return t('contact.validationWhatsappUsername');
+      }
+      if (
+        whatsappUsername.trim() &&
+        whatsappUsernameKey.trim() &&
+        !isValidWhatsappUsernameKey(whatsappUsernameKey)
+      ) {
+        return t('contact.validationWhatsappKey');
+      }
     }
     return null;
   };
@@ -475,6 +606,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
         appName: appName.trim(),
         title: title.trim(),
         email: email.trim(),
+        mobile: mobile.trim(),
         replyMethodLabel: getReplyMethodLabel(),
         imageSummary: t('contact.imageNone'),
       });
@@ -507,8 +639,31 @@ const ContactPage: React.FC<ContactPageProps> = ({
         payload.app = appName.trim();
       }
 
-      if (replyMethod === 'telegram' || replyMethod === 'both') {
+      if (mobile.trim()) {
+        payload.mobile = mobile.trim();
+      }
+
+      if (isChannelSelected('telegram')) {
         payload.telegram_id = normalizeTelegramId(telegramId);
+      }
+
+      if (isChannelSelected('instagram')) {
+        payload.instagram_id = normalizeInstagramId(instagramId);
+      }
+
+      if (isChannelSelected('whatsapp')) {
+        if (whatsappId.trim()) {
+          payload.whatsapp_id = normalizeWhatsappId(whatsappId);
+        }
+        if (whatsappUsername.trim()) {
+          payload.whatsapp_username =
+            normalizeWhatsappUsername(whatsappUsername);
+          if (whatsappUsernameKey.trim()) {
+            payload.whatsapp_username_key = toLatinDigits(
+              whatsappUsernameKey.trim(),
+            );
+          }
+        }
       }
 
       let imageSummary = t('contact.imageNone');
@@ -547,6 +702,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
           appName: appName.trim(),
           title: title.trim(),
           email: email.trim(),
+          mobile: mobile.trim(),
           replyMethodLabel: getReplyMethodLabel(),
           imageSummary,
         });
@@ -744,6 +900,19 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         {submittedSummary.replyMethodLabel}
                       </span>
                     </div>
+                    {submittedSummary.mobile && (
+                      <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
+                        <span className="text-base-content/65">
+                          {t('contact.summaryMobile')}
+                        </span>
+                        <span
+                          className="font-semibold text-base-content"
+                          dir="ltr"
+                        >
+                          {submittedSummary.mobile}
+                        </span>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-base-content/65">
                         {t('contact.summaryImage')}
@@ -1179,7 +1348,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                     )}
                   </div>
 
-                  {/* 5. Email & 6. Reply Method */}
+                  {/* 5. Contact details */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
                     {/* Email */}
                     <div className="space-y-2">
@@ -1211,101 +1380,250 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       </p>
                     </div>
 
-                    {/* Preferred Reply Method */}
+                    {/* Mobile number (optional) */}
                     <div className="space-y-2">
-                      <label className="block text-sm sm:text-base font-bold text-base-content">
-                        {t('contact.replyLabel')}{' '}
-                        <span className="text-error">*</span>
-                      </label>
-                      <div
-                        role="radiogroup"
-                        aria-label={t('contact.replyAria')}
-                        className="grid grid-cols-3 gap-2"
+                      <label
+                        htmlFor="contact-mobile"
+                        className="block text-sm sm:text-base font-bold text-base-content"
                       >
-                        {[
-                          {
-                            id: 'email' as ReplyMethod,
-                            label: t('contact.reply.email'),
-                            icon: <FaEnvelope className="w-3.5 h-3.5" />,
-                          },
-                          {
-                            id: 'telegram' as ReplyMethod,
-                            label: t('contact.reply.telegram'),
-                            icon: <FaTelegram className="w-4 h-4" />,
-                          },
-                          {
-                            id: 'both' as ReplyMethod,
-                            label: t('contact.reply.both'),
-                            icon: <FaCheckCircle className="w-3.5 h-3.5" />,
-                          },
-                        ].map((option) => {
-                          const active = replyMethod === option.id;
-                          return (
-                            <button
-                              key={option.id}
-                              type="button"
-                              role="radio"
-                              aria-checked={active}
-                              onClick={() => setReplyMethod(option.id)}
-                              className={`flex items-center justify-center gap-1.5 rounded-2xl border px-2.5 py-2.5 text-xs sm:text-sm font-semibold min-h-[48px] transition-all cursor-pointer ${
-                                active
-                                  ? 'bg-primary text-primary-content border-primary shadow-sm'
-                                  : 'bg-white/65 hover:bg-white text-base-content/85 border-base-content/15'
-                              }`}
-                            >
-                              {option.icon}
-                              <span>{option.label}</span>
-                            </button>
-                          );
-                        })}
+                        {t('contact.mobileLabel')}{' '}
+                        <span className="text-xs font-normal text-base-content/65">
+                          {t('contact.optional')}
+                        </span>
+                      </label>
+                      <div className="relative">
+                        <input
+                          id="contact-mobile"
+                          name="mobile"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          dir="ltr"
+                          value={mobile}
+                          onChange={(e) => setMobile(e.target.value)}
+                          placeholder="09xxxxxxxxx"
+                          className="input input-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
+                        />
+                        <FaMobileAlt className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                       <p className="text-xs text-base-content/65">
-                        {replyMethod === 'email'
-                          ? t('contact.reply.emailHint')
-                          : replyMethod === 'telegram'
-                            ? t('contact.reply.telegramHint')
-                            : t('contact.reply.bothHint')}
+                        {t('contact.mobileHint')}
                       </p>
                     </div>
                   </div>
 
-                  {/* Conditional Telegram ID Input */}
-                  {(replyMethod === 'telegram' || replyMethod === 'both') && (
-                    <div className="rounded-2xl bg-sky-500/10 border border-sky-500/30 p-4 sm:p-5 space-y-2">
-                      <label
-                        htmlFor="contact-telegram"
-                        className="block text-sm sm:text-base font-bold text-base-content"
-                      >
-                        {t('contact.telegramLabel')}{' '}
-                        <span className="text-error">*</span>
-                      </label>
-                      <div className="relative">
-                        <input
-                          id="contact-telegram"
-                          name="telegram_id"
-                          type="text"
-                          required
-                          dir="ltr"
-                          value={telegramId}
-                          onChange={(e) => setTelegramId(e.target.value)}
-                          placeholder="@username"
-                          className="input input-bordered w-full rounded-2xl bg-white border-sky-500/30 focus:border-sky-500 text-base text-left min-h-[48px] pl-4 pr-11"
-                        />
-                        <FaTelegram className="w-5 h-5 text-sky-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
-                      <p className="text-xs text-base-content/70">
-                        {t('contact.telegramHintPrefix')}{' '}
-                        <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
-                          @
-                        </code>{' '}
-                        {t('contact.telegramHintMiddle')}{' '}
-                        <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
-                          t.me/username
-                        </code>{' '}
-                        {t('contact.telegramHintSuffix')}
-                      </p>
+                  {/* 6. Reply channels */}
+                  <div className="space-y-2">
+                    <label className="block text-sm sm:text-base font-bold text-base-content">
+                      {t('contact.replyLabel')}{' '}
+                      <span className="text-error">*</span>
+                    </label>
+                    <div
+                      role="group"
+                      aria-label={t('contact.replyAria')}
+                      className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+                    >
+                      {[
+                        {
+                          id: 'email' as ReplyChannel,
+                          label: t('contact.reply.email'),
+                          icon: <FaEnvelope className="w-3.5 h-3.5" />,
+                        },
+                        {
+                          id: 'telegram' as ReplyChannel,
+                          label: t('contact.reply.telegram'),
+                          icon: <FaTelegram className="w-4 h-4" />,
+                        },
+                        {
+                          id: 'instagram' as ReplyChannel,
+                          label: t('contact.reply.instagram'),
+                          icon: <FaInstagram className="w-4 h-4" />,
+                        },
+                        {
+                          id: 'whatsapp' as ReplyChannel,
+                          label: t('contact.reply.whatsapp'),
+                          icon: <FaWhatsapp className="w-4 h-4" />,
+                        },
+                      ].map((option) => {
+                        const active = isChannelSelected(option.id);
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="checkbox"
+                            aria-checked={active}
+                            onClick={() => toggleReplyChannel(option.id)}
+                            className={`flex items-center justify-center gap-1.5 rounded-2xl border px-2.5 py-2.5 text-xs sm:text-sm font-semibold min-h-[48px] transition-all cursor-pointer ${
+                              active
+                                ? 'bg-primary text-primary-content border-primary shadow-sm'
+                                : 'bg-white/65 hover:bg-white text-base-content/85 border-base-content/15'
+                            }`}
+                          >
+                            {option.icon}
+                            <span>{option.label}</span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  )}
+                    <p className="text-xs text-base-content/65">
+                      {t('contact.replyHint')}
+                    </p>
+                  </div>
+
+                  {/* 7. Channel details */}
+                  <div className="space-y-4">
+                    {isChannelSelected('telegram') && (
+                      <div className="rounded-2xl bg-sky-500/10 border border-sky-500/30 p-4 sm:p-5 space-y-2">
+                        <label
+                          htmlFor="contact-telegram"
+                          className="block text-sm sm:text-base font-bold text-base-content"
+                        >
+                          {t('contact.telegramLabel')}{' '}
+                          <span className="text-error">*</span>
+                        </label>
+                        <div className="relative">
+                          <input
+                            id="contact-telegram"
+                            name="telegram_id"
+                            type="text"
+                            required
+                            dir="ltr"
+                            value={telegramId}
+                            onChange={(e) => setTelegramId(e.target.value)}
+                            placeholder="@username"
+                            className="input input-bordered w-full rounded-2xl bg-white border-sky-500/30 focus:border-sky-500 text-base text-left min-h-[48px] pl-4 pr-11"
+                          />
+                          <FaTelegram className="w-5 h-5 text-sky-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                        <p className="text-xs text-base-content/70">
+                          {t('contact.telegramHintPrefix')}{' '}
+                          <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
+                            @
+                          </code>{' '}
+                          {t('contact.telegramHintMiddle')}{' '}
+                          <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
+                            t.me/username
+                          </code>{' '}
+                          {t('contact.telegramHintSuffix')}
+                        </p>
+                      </div>
+                    )}
+
+                    {isChannelSelected('instagram') && (
+                      <div className="rounded-2xl bg-pink-500/10 border border-pink-500/30 p-4 sm:p-5 space-y-2">
+                        <label
+                          htmlFor="contact-instagram"
+                          className="block text-sm sm:text-base font-bold text-base-content"
+                        >
+                          {t('contact.instagramLabel')}{' '}
+                          <span className="text-error">*</span>
+                        </label>
+                        <div className="relative">
+                          <input
+                            id="contact-instagram"
+                            name="instagram_id"
+                            type="text"
+                            required
+                            dir="ltr"
+                            value={instagramId}
+                            onChange={(e) => setInstagramId(e.target.value)}
+                            placeholder="@username"
+                            className="input input-bordered w-full rounded-2xl bg-white border-pink-500/30 focus:border-pink-500 text-base text-left min-h-[48px] pl-4 pr-11"
+                          />
+                          <FaInstagram className="w-5 h-5 text-pink-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                        <p className="text-xs text-base-content/70">
+                          {t('contact.instagramHint')}
+                        </p>
+                      </div>
+                    )}
+
+                    {isChannelSelected('whatsapp') && (
+                      <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 sm:p-5 space-y-3">
+                        <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-base-content">
+                          <FaWhatsapp className="w-5 h-5 text-emerald-600" />
+                          {t('contact.whatsappBlockTitle')}{' '}
+                          <span className="text-error">*</span>
+                        </span>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div className="space-y-1.5">
+                            <label
+                              htmlFor="contact-whatsapp-phone"
+                              className="block text-xs sm:text-sm font-semibold text-base-content/80"
+                            >
+                              {t('contact.whatsappPhoneLabel')}
+                            </label>
+                            <input
+                              id="contact-whatsapp-phone"
+                              name="whatsapp_id"
+                              type="tel"
+                              inputMode="tel"
+                              dir="ltr"
+                              value={whatsappId}
+                              onChange={(e) => setWhatsappId(e.target.value)}
+                              placeholder="+98 912 123 4567"
+                              className="input input-bordered w-full rounded-2xl bg-white border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
+                            />
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <label
+                              htmlFor="contact-whatsapp-username"
+                              className="block text-xs sm:text-sm font-semibold text-base-content/80"
+                            >
+                              {t('contact.whatsappUsernameLabel')}
+                            </label>
+                            <input
+                              id="contact-whatsapp-username"
+                              name="whatsapp_username"
+                              type="text"
+                              autoComplete="off"
+                              dir="ltr"
+                              value={whatsappUsername}
+                              onChange={(e) =>
+                                setWhatsappUsername(e.target.value)
+                              }
+                              placeholder="username"
+                              className="input input-bordered w-full rounded-2xl bg-white border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
+                            />
+                          </div>
+                        </div>
+
+                        {whatsappUsername.trim() && (
+                          <div className="space-y-1.5">
+                            <label
+                              htmlFor="contact-whatsapp-key"
+                              className="block text-xs sm:text-sm font-semibold text-base-content/80"
+                            >
+                              {t('contact.whatsappUsernameKeyLabel')}
+                            </label>
+                            <input
+                              id="contact-whatsapp-key"
+                              name="whatsapp_username_key"
+                              type="text"
+                              autoComplete="off"
+                              dir="ltr"
+                              maxLength={6}
+                              value={whatsappUsernameKey}
+                              onChange={(e) =>
+                                setWhatsappUsernameKey(e.target.value)
+                              }
+                              placeholder="123456"
+                              className="input input-bordered w-full max-w-[220px] rounded-2xl bg-white border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
+                            />
+                            <p className="text-xs text-base-content/70">
+                              {t('contact.whatsappUsernameKeyHint')}
+                            </p>
+                          </div>
+                        )}
+
+                        <p className="text-xs text-base-content/70">
+                          {t('contact.whatsappHint')}
+                        </p>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Error Alert */}
                   {errorMessage && (

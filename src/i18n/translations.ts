@@ -104,7 +104,7 @@ const fa: Dictionary = {
   'contact.badge': 'ارسال مستقیم به ایمیل',
   'contact.heroTitle': 'تماس با من و ثبت بازخورد',
   'contact.heroDescription':
-    'اگر مشکلی در یکی از پروژه‌ها دیده‌اید، ایده‌ای برای قابلیت جدید دارید، یا قصد همکاری دارید، جزئیات را اینجا بفرستید تا از طریق ایمیل یا تلگرام به شما پاسخ دهم.',
+    'اگر مشکلی در یکی از پروژه‌ها دیده‌اید، ایده‌ای برای قابلیت جدید دارید، یا قصد همکاری دارید، جزئیات را اینجا بفرستید تا از طریق ایمیل، تلگرام، اینستاگرام یا واتساپ به شما پاسخ دهم.',
   'contact.breadcrumb': 'تماس و پشتیبانی',
   'contact.categoryLabel': 'دسته‌بندی موضوع',
   'contact.categoryAria': 'دسته‌بندی موضوع',
@@ -160,21 +160,32 @@ const fa: Dictionary = {
   'contact.emailLabel': 'ایمیل شما',
   'contact.emailHint':
     'ایمیل شما صرفاً برای ثبت درخواست و ارتباط بعدی استفاده می‌شود.',
+  'contact.mobileLabel': 'شماره همراه شما',
+  'contact.mobileHint':
+    'اختیاری؛ اگر شماره همراه معتبر ایران را وارد کنید، در صورت نیاز با آن تماس گرفته می‌شود.',
   'contact.replyLabel': 'روش اعلام نتیجه به شما',
   'contact.replyAria': 'روش اعلام نتیجه',
   'contact.reply.email': 'ایمیل',
   'contact.reply.telegram': 'تلگرام',
-  'contact.reply.both': 'هر دو',
-  'contact.reply.emailHint': 'پاسخ و نتیجه بررسی به ایمیل بالا ارسال می‌شود.',
-  'contact.reply.telegramHint':
-    'نتیجه بررسی به شناسه تلگرام شما پیام داده می‌شود.',
-  'contact.reply.bothHint':
-    'نتیجه بررسی هم به ایمیل و هم به تلگرام شما ارسال می‌شود.',
+  'contact.reply.instagram': 'اینستاگرام',
+  'contact.reply.whatsapp': 'واتساپ',
+  'contact.replyHint': 'می‌توانید یک یا چند روش را انتخاب کنید.',
   'contact.telegramLabel': 'شناسه تلگرام شما (Username)',
   'contact.telegramHintPrefix': 'شناسه تلگرام را با',
   'contact.telegramHintMiddle': 'یا لینک',
   'contact.telegramHintSuffix':
     'وارد کنید و مطمئن شوید پیام از اکانت‌های ناشناس در تنظیمات حریم خصوصی تلگرامتان بسته نباشد.',
+  'contact.instagramLabel': 'شناسه اینستاگرام شما',
+  'contact.instagramHint':
+    'شناسه را با @ وارد کنید یا لینک پروفایل اینستاگرام را بچسبانید.',
+  'contact.whatsappBlockTitle': 'واتساپ',
+  'contact.whatsappPhoneLabel': 'شماره واتساپ',
+  'contact.whatsappUsernameLabel': 'شناسه واتساپ / Username',
+  'contact.whatsappUsernameKeyLabel': 'کلید شناسه / Username Key (اختیاری)',
+  'contact.whatsappUsernameKeyHint':
+    'اگر برای شناسه‌تان کلید فعال کرده‌اند، برای اولین پیام لازم است.',
+  'contact.whatsappHint':
+    'حداقل یکی از شماره یا شناسه را وارد کنید. شناسه را دقیقاً همان‌طور که در واتساپ ثبت شده بنویسید (حداکثر ۳۵ کاراکتر و شروع با حرف).',
   'contact.requiredNote': 'فیلدهای ستاره‌دار',
   'contact.requiredNoteSuffix': 'الزامی هستند.',
   'contact.submit': 'ارسال پیام',
@@ -186,6 +197,7 @@ const fa: Dictionary = {
   'contact.summaryCategory': 'دسته‌بندی:',
   'contact.summaryTitle': 'عنوان:',
   'contact.summaryReply': 'روش اعلام نتیجه:',
+  'contact.summaryMobile': 'شماره همراه:',
   'contact.summaryImage': 'وضعیت تصویر:',
   'contact.summaryApp': 'اپلیکیشن:',
   'contact.sendAnother': 'ارسال پیام دیگر',
@@ -194,9 +206,11 @@ const fa: Dictionary = {
   'contact.imageLinkSent': 'لینک تصویر ارسال شد',
   'contact.imageUploadedFull': 'آپلود با کیفیت کامل (لینک)',
   'contact.imageAttached': 'تصویر پیوست شد ({size})',
-  'contact.replyEmailValue': 'ایمیل ({value})',
-  'contact.replyTelegramValue': 'تلگرام ({value})',
-  'contact.replyBothValue': 'ایمیل ({email}) و تلگرام ({telegram})',
+  'contact.replyValue.email': 'ایمیل ({value})',
+  'contact.replyValue.telegram': 'تلگرام ({value})',
+  'contact.replyValue.instagram': 'اینستاگرام ({value})',
+  'contact.replyValue.whatsapp': 'واتساپ ({value})',
+  'contact.replyJoin': ' و ',
   'contact.errorSendPrefix': 'ارسال ناموفق بود:',
   'contact.errorSendGeneric':
     'متأسفانه در ارسال پیام خطایی رخ داد. لطفاً دوباره تلاش کنید.',
@@ -218,8 +232,21 @@ const fa: Dictionary = {
   'contact.validationImageUrl':
     'لینک تصویر واردشده معتبر نیست (باید با https:// یا http:// شروع شود).',
   'contact.validationEmail': 'لطفاً یک آدرس ایمیل معتبر وارد کنید.',
+  'contact.validationMobile':
+    'شماره همراه واردشده معتبر نیست. نمونه صحیح: 09121234567',
+  'contact.validationReplyChannels':
+    'حداقل یک روش برای اعلام نتیجه انتخاب کنید.',
   'contact.validationTelegram':
     'لطفاً شناسه تلگرام معتبر وارد کنید (مثلاً @username با حداقل ۵ کاراکتر).',
+  'contact.validationInstagram':
+    'شناسه اینستاگرام معتبر نیست (فقط حروف، عدد، نقطه و زیرخط؛ حداکثر ۳۰ کاراکتر).',
+  'contact.validationWhatsapp':
+    'شماره واتساپ معتبر نیست. شماره را با کد کشور وارد کنید (مثلاً +989121234567).',
+  'contact.validationWhatsappTarget': 'شماره یا شناسه واتساپ را وارد کنید.',
+  'contact.validationWhatsappUsername':
+    'شناسه واتساپ معتبر نیست: باید با حرف شروع شود، حداکثر ۳۵ کاراکتر باشد و فقط شامل حروف، عدد، نقطه و زیرخط باشد (بدون دو نقطه پشت‌سرهم).',
+  'contact.validationWhatsappKey':
+    'کلید شناسه واتساپ باید ۴ تا ۶ کاراکتر و شامل حروف یا رقم باشد.',
   'contact.uploadError': 'آپلود تصویر ناموفق بود.',
 
   // Resume
@@ -439,7 +466,7 @@ const en: Dictionary = {
   'contact.badge': 'Sent directly to email',
   'contact.heroTitle': 'Contact me and share feedback',
   'contact.heroDescription':
-    'If you found a problem in one of my projects, have an idea for a new feature, or would like to collaborate, send the details here and I will reply by email or Telegram.',
+    'If you found a problem in one of my projects, have an idea for a new feature, or would like to collaborate, send the details here and I will reply by email, Telegram, Instagram, or WhatsApp.',
   'contact.breadcrumb': 'Contact & support',
   'contact.categoryLabel': 'Topic category',
   'contact.categoryAria': 'Topic category',
@@ -496,22 +523,32 @@ const en: Dictionary = {
   'contact.emailLabel': 'Your email',
   'contact.emailHint':
     'Your email is used only to record the request and follow up with you.',
+  'contact.mobileLabel': 'Your mobile number',
+  'contact.mobileHint':
+    'Optional; if you provide a valid Iranian mobile number, I may contact you on it if needed.',
   'contact.replyLabel': 'How should I reply to you?',
   'contact.replyAria': 'Reply method',
   'contact.reply.email': 'Email',
   'contact.reply.telegram': 'Telegram',
-  'contact.reply.both': 'Both',
-  'contact.reply.emailHint':
-    'The reply and review result will be sent to the email above.',
-  'contact.reply.telegramHint':
-    'The review result will be sent to your Telegram username.',
-  'contact.reply.bothHint':
-    'The review result will be sent to both your email and Telegram.',
+  'contact.reply.instagram': 'Instagram',
+  'contact.reply.whatsapp': 'WhatsApp',
+  'contact.replyHint': 'You can choose one or more methods.',
   'contact.telegramLabel': 'Your Telegram username',
   'contact.telegramHintPrefix': 'Enter your Telegram username with',
   'contact.telegramHintMiddle': 'or as a link',
   'contact.telegramHintSuffix':
     'and make sure messages from unknown accounts are not blocked in your Telegram privacy settings.',
+  'contact.instagramLabel': 'Your Instagram username',
+  'contact.instagramHint':
+    'Enter the username with @ or paste your Instagram profile link.',
+  'contact.whatsappBlockTitle': 'WhatsApp',
+  'contact.whatsappPhoneLabel': 'WhatsApp number',
+  'contact.whatsappUsernameLabel': 'WhatsApp username',
+  'contact.whatsappUsernameKeyLabel': 'Username key (optional)',
+  'contact.whatsappUsernameKeyHint':
+    'Needed for the first message only if a username key is enabled on that account.',
+  'contact.whatsappHint':
+    'Enter at least one of the number or username. Type the username exactly as it is set on WhatsApp (up to 35 characters, starting with a letter).',
   'contact.requiredNote': 'Fields marked with',
   'contact.requiredNoteSuffix': 'are required.',
   'contact.submit': 'Send message',
@@ -523,6 +560,7 @@ const en: Dictionary = {
   'contact.summaryCategory': 'Category:',
   'contact.summaryTitle': 'Subject:',
   'contact.summaryReply': 'Reply method:',
+  'contact.summaryMobile': 'Mobile:',
   'contact.summaryImage': 'Image status:',
   'contact.summaryApp': 'App:',
   'contact.sendAnother': 'Send another message',
@@ -531,9 +569,11 @@ const en: Dictionary = {
   'contact.imageLinkSent': 'Image link sent',
   'contact.imageUploadedFull': 'Uploaded at full quality (link)',
   'contact.imageAttached': 'Image attached ({size})',
-  'contact.replyEmailValue': 'Email ({value})',
-  'contact.replyTelegramValue': 'Telegram ({value})',
-  'contact.replyBothValue': 'Email ({email}) and Telegram ({telegram})',
+  'contact.replyValue.email': 'Email ({value})',
+  'contact.replyValue.telegram': 'Telegram ({value})',
+  'contact.replyValue.instagram': 'Instagram ({value})',
+  'contact.replyValue.whatsapp': 'WhatsApp ({value})',
+  'contact.replyJoin': ' and ',
   'contact.errorSendPrefix': 'Sending failed:',
   'contact.errorSendGeneric':
     'Sorry, something went wrong while sending your message. Please try again.',
@@ -555,8 +595,20 @@ const en: Dictionary = {
   'contact.validationImageUrl':
     'The image link is not valid (it must start with https:// or http://).',
   'contact.validationEmail': 'Please enter a valid email address.',
+  'contact.validationMobile':
+    'The mobile number is not valid. Example: 09121234567',
+  'contact.validationReplyChannels': 'Please choose at least one reply method.',
   'contact.validationTelegram':
     'Please enter a valid Telegram username (for example @username with at least 5 characters).',
+  'contact.validationInstagram':
+    'The Instagram username is not valid (letters, digits, periods and underscores only; up to 30 characters).',
+  'contact.validationWhatsapp':
+    'The WhatsApp number is not valid. Enter the number with its country code (for example +989121234567).',
+  'contact.validationWhatsappTarget': 'Enter a WhatsApp number or username.',
+  'contact.validationWhatsappUsername':
+    'The WhatsApp username is not valid: it must start with a letter, be at most 35 characters, and contain only letters, digits, periods and underscores (no consecutive periods).',
+  'contact.validationWhatsappKey':
+    'The WhatsApp username key must be 4 to 6 characters and contain letters or digits.',
   'contact.uploadError': 'Image upload failed.',
 
   // Resume
