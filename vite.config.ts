@@ -106,6 +106,8 @@ function replaceHead(
           mainEntity: {
             '@type': 'Person',
             '@id': `${SITE_URL}/#person`,
+            name:
+              language === 'fa' ? 'محمد حسین کرمی' : 'Mohammad Hossein Karami',
           },
         }
       : {}),
