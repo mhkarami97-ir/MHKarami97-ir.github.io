@@ -84,6 +84,11 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
           <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
             <a href={localizePath('/resume')}>{t('common.resume')}</a>
           </div>
+          <div className="mt-3 text-bold font-bold text-opacity-80 font-mono text-base-content text-opacity-60 ring hover:ring-opacity-20 ring-primary ring-opacity-100 rounded-full transition-all duration-200">
+            <a href="https://www.coffeete.ir/mhkarami97">
+              {t('common.donate')}
+            </a>
+          </div>
         </div>
         {resumeFileUrl &&
           (loading ? (
