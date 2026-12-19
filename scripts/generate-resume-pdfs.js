@@ -168,26 +168,86 @@ function countPdfPages(pdfPath) {
   return (content.match(/\/Type\s*\/Page[^s]/g) || []).length;
 }
 
-function printPdf(browser, url, outputPath, profileDir) {
+function formatBrowserOutput(stderr) {
+  const trimmed = stderr.trim();
+  return trimmed ? `\nBrowser output:\n${trimmed}` : '';
+}
+
+function waitForFile(filePath, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+
+  return new Promise((resolve) => {
+    const check = () => {
+      try {
+        const stats = fs.statSync(filePath);
+        if (stats.size > 0) {
+          resolve(true);
+          return;
+        }
+      } catch {
+        // The browser may still be writing the PDF to disk.
+      }
+
+      if (Date.now() >= deadline) {
+        resolve(false);
+        return;
+      }
+
+      setTimeout(check, 100);
+    };
+
+    check();
+  });
+}
+
+const PRINT_ATTEMPTS = [
+  { virtualTimeBudget: true, extraArgs: [] },
+  {
+    virtualTimeBudget: false,
+    extraArgs: ['--run-all-compositor-stages-before-draw'],
+  },
+  { virtualTimeBudget: false, extraArgs: [] },
+];
+
+function buildPrintArgs(url, outputPath, profileDir, attempt) {
   const args = [
     '--headless=new',
     '--disable-gpu',
+    '--disable-dev-shm-usage',
+    ...(attempt.virtualTimeBudget ? ['--virtual-time-budget=8000'] : []),
     '--no-pdf-header-footer',
     '--no-first-run',
     '--no-default-browser-check',
     '--disable-extensions',
-    '--virtual-time-budget=8000',
+    ...attempt.extraArgs,
     `--user-data-dir=${profileDir}`,
     `--print-to-pdf=${outputPath}`,
-    url,
   ];
-  if (process.env.CI) args.unshift('--no-sandbox');
+
+  if (process.env.CI || process.getuid?.() === 0) args.unshift('--no-sandbox');
+
+  args.push(url);
+  return args;
+}
+
+function printPdf(browser, url, outputPath, profileDir, attempt) {
+  fs.rmSync(outputPath, { force: true });
+  const args = buildPrintArgs(url, outputPath, profileDir, attempt);
 
   return new Promise((resolve, reject) => {
-    const child = spawn(browser, args, { stdio: 'ignore' });
+    const child = spawn(browser, args, {
+      stdio: ['ignore', 'ignore', 'pipe'],
+    });
+    let stderr = '';
+    let timedOut = false;
+
+    child.stderr?.on('data', (chunk) => {
+      stderr = `${stderr}${chunk}`.slice(-4000);
+    });
+
     const timer = setTimeout(() => {
+      timedOut = true;
       child.kill();
-      reject(new Error(`Browser timed out while printing ${url}`));
     }, 60000);
 
     child.once('error', (error) => {
@@ -195,19 +255,62 @@ function printPdf(browser, url, outputPath, profileDir) {
       reject(error);
     });
 
-    child.once('exit', (code) => {
+    child.once('exit', async (code) => {
       clearTimeout(timer);
+
+      if (timedOut) {
+        reject(new Error(`Browser timed out while printing ${url}`));
+        return;
+      }
+
       if (code !== 0) {
-        reject(new Error(`Browser exited with code ${code} for ${url}`));
+        reject(
+          new Error(
+            `Browser exited with code ${code} for ${url}${formatBrowserOutput(stderr)}`,
+          ),
+        );
         return;
       }
-      if (!fs.existsSync(outputPath)) {
-        reject(new Error(`PDF was not created: ${outputPath}`));
+
+      if (await waitForFile(outputPath, 5000)) {
+        resolve();
         return;
       }
-      resolve();
+
+      reject(
+        new Error(
+          `PDF was not created: ${outputPath} (browser: ${browser})${formatBrowserOutput(stderr)}`,
+        ),
+      );
     });
   });
+}
+
+async function printPdfWithRetries(browser, url, outputPath, tempDir, target) {
+  let lastError;
+
+  for (const [attemptIndex, attempt] of PRINT_ATTEMPTS.entries()) {
+    const profileDir = path.join(
+      tempDir,
+      `profile-${target}-${attemptIndex + 1}`,
+    );
+    fs.mkdirSync(profileDir, { recursive: true });
+
+    try {
+      await printPdf(browser, url, outputPath, profileDir, attempt);
+      return;
+    } catch (error) {
+      lastError = error;
+
+      if (attemptIndex < PRINT_ATTEMPTS.length - 1) {
+        console.warn(
+          `[resume-pdf] Attempt ${attemptIndex + 1} failed for ${url}: ${error.message}. Retrying...`,
+        );
+      }
+    }
+  }
+
+  throw lastError;
 }
 
 async function main() {
@@ -224,15 +327,14 @@ async function main() {
 
   const { server, port } = await startStaticServer();
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'resume-pdf-'));
-  const profileDir = path.join(tempDir, 'profile');
-  fs.mkdirSync(profileDir, { recursive: true });
+  console.log(`[resume-pdf] Using browser: ${browser}`);
 
   try {
     for (const target of TARGETS) {
       const outputPath = path.join(tempDir, target.file);
       const url = `http://127.0.0.1:${port}${target.route}`;
 
-      await printPdf(browser, url, outputPath, profileDir);
+      await printPdfWithRetries(browser, url, outputPath, tempDir, target.file);
 
       const pages = countPdfPages(outputPath);
       if (pages !== 1) {

@@ -49,36 +49,6 @@ const COMPANY_KEYS: Record<string, string> = {
   Freelance: 'resume.company.freelance',
 };
 
-const SKILL_GROUP_DEFS: Array<{ key: string; match: string[] }> = [
-  {
-    key: 'resume.skillGroup.backend',
-    match: [
-      '.NET / C#',
-      'EF Core',
-      'Dapper',
-      'SQL Server',
-      'Redis',
-      'Elasticsearch',
-      'MediatR',
-      'Quartz',
-      'gRPC',
-    ],
-  },
-  {
-    key: 'resume.skillGroup.messaging',
-    match: ['Kafka', 'RabbitMQ'],
-  },
-  {
-    key: 'resume.skillGroup.frontend',
-    match: ['Angular', 'Vue.js', 'Nuxt.js', 'JavaScript'],
-  },
-  {
-    key: 'resume.skillGroup.devops',
-    match: ['xUnit', 'Serilog', 'Docker', 'Git', 'Grafana', 'Kibana', 'Argo'],
-  },
-  { key: 'resume.skillGroup.soft', match: ['Leadership'] },
-];
-
 const SKILL_LABEL_KEYS: Record<string, string> = {
   Leadership: 'resume.skill.leadership',
 };
@@ -122,20 +92,6 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
   const packagesCount = config.nuget?.items?.length || 0;
   const extensionsCount = config.browserExtensions?.items?.length || 0;
   const softwareCount = config.software?.items?.length || 0;
-
-  const groupedSkillNames = new Set(
-    SKILL_GROUP_DEFS.flatMap((group) => group.match),
-  );
-  const skillGroups = [
-    ...SKILL_GROUP_DEFS.map((group) => ({
-      key: group.key,
-      skills: skills.filter((skill) => group.match.includes(skill)),
-    })),
-    {
-      key: 'resume.skillGroup.other',
-      skills: skills.filter((skill) => !groupedSkillNames.has(skill)),
-    },
-  ].filter((group) => group.skills.length > 0);
 
   const resumePdfUrl = language === 'en' ? '/resume-en.pdf' : '/resume.pdf';
 
@@ -527,47 +483,6 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                   ))}
                 </section>
               )}
-
-              <section className="resume-section">
-                <h2 className="resume-section-title">
-                  <FaGraduationCap aria-hidden="true" />
-                  <span>{t('resume.education')}</span>
-                </h2>
-
-                <div className="resume-education-list">
-                  {educations.map((education, index) => (
-                    <div
-                      className="resume-education"
-                      key={`${education.institution}-${education.degree}-${index}`}
-                    >
-                      <div>
-                        <h3 className="resume-education-degree">
-                          {DEGREE_KEYS[education.degree || '']
-                            ? t(DEGREE_KEYS[education.degree || ''])
-                            : education.degree}
-                          {education.institution && (
-                            <>
-                              <span
-                                className="resume-inline-dot"
-                                aria-hidden="true"
-                              >
-                                ·
-                              </span>
-                              {FIELD_KEYS[education.institution]
-                                ? t(FIELD_KEYS[education.institution])
-                                : education.institution}
-                            </>
-                          )}
-                        </h3>
-                      </div>
-                      <span className="resume-education-time">
-                        {formatYear(education.from)} -{' '}
-                        {formatYear(education.to)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </section>
             </main>
 
             <aside className="resume-aside">
@@ -642,6 +557,47 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                   ))}
                 </div>
               </section>
+
+              <section className="resume-section">
+                <h2 className="resume-section-title">
+                  <FaGraduationCap aria-hidden="true" />
+                  <span>{t('resume.education')}</span>
+                </h2>
+
+                <div className="resume-education-list">
+                  {educations.map((education, index) => (
+                    <div
+                      className="resume-education"
+                      key={`${education.institution}-${education.degree}-${index}`}
+                    >
+                      <div>
+                        <h3 className="resume-education-degree">
+                          {DEGREE_KEYS[education.degree || '']
+                            ? t(DEGREE_KEYS[education.degree || ''])
+                            : education.degree}
+                          {education.institution && (
+                            <>
+                              <span
+                                className="resume-inline-dot"
+                                aria-hidden="true"
+                              >
+                                ·
+                              </span>
+                              {FIELD_KEYS[education.institution]
+                                ? t(FIELD_KEYS[education.institution])
+                                : education.institution}
+                            </>
+                          )}
+                        </h3>
+                      </div>
+                      <span className="resume-education-time">
+                        {formatYear(education.from)} -{' '}
+                        {formatYear(education.to)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </aside>
           </div>
 
@@ -651,22 +607,11 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <span>{t('resume.skills')}</span>
             </h2>
 
-            <div className="resume-skill-groups">
-              {skillGroups.map((group) => (
-                <div className="resume-skill-group" key={group.key}>
-                  <span className="resume-skill-group-title">
-                    {t(group.key)}
-                  </span>
-                  <div className="resume-tags">
-                    {group.skills.map((skill) => (
-                      <span className="resume-tag" key={skill}>
-                        {SKILL_LABEL_KEYS[skill]
-                          ? t(SKILL_LABEL_KEYS[skill])
-                          : skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+            <div className="resume-tags">
+              {skills.map((skill) => (
+                <span className="resume-tag" key={skill}>
+                  {SKILL_LABEL_KEYS[skill] ? t(SKILL_LABEL_KEYS[skill]) : skill}
+                </span>
               ))}
             </div>
           </section>

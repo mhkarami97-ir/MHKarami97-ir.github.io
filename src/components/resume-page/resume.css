@@ -479,6 +479,11 @@ body.resume-body-host {
   gap: 14px;
 }
 
+.resume-aside .resume-education {
+  flex-direction: column;
+  gap: 4px;
+}
+
 .resume-education-degree {
   margin: 0;
   color: var(--resume-ink);
@@ -491,23 +496,6 @@ body.resume-body-host {
   margin: 0 5px;
   color: var(--resume-accent);
   font-weight: 800;
-}
-
-.resume-skill-groups {
-  display: grid;
-  gap: 8px;
-}
-
-.resume-skill-group {
-  display: grid;
-  gap: 5px;
-}
-
-.resume-skill-group-title {
-  color: var(--resume-muted);
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1.4;
 }
 
 .resume-tags {
@@ -535,24 +523,6 @@ body.resume-body-host {
   border: 1px solid var(--resume-line);
   border-radius: 14px;
   background: #fbfaff;
-}
-
-.resume-skills .resume-skill-groups {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 10px 24px;
-}
-
-.resume-skills .resume-skill-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 8px;
-}
-
-.resume-skills .resume-skill-group-title {
-  white-space: nowrap;
 }
 
 .resume-skills .resume-tags {
@@ -786,10 +756,6 @@ body.resume-body-host {
     padding: 12px 12px 13px;
   }
 
-  .resume-skills .resume-skill-groups {
-    gap: 10px 16px;
-  }
-
   .resume-footer {
     flex-direction: column;
     align-items: flex-start;
@@ -997,18 +963,6 @@ body.resume-body-host {
     font-size: 10px;
   }
 
-  .resume-skill-groups {
-    gap: 5px;
-  }
-
-  .resume-skill-group {
-    gap: 3px;
-  }
-
-  .resume-skill-group-title {
-    font-size: 8.8px;
-  }
-
   .resume-tags {
     gap: 4px;
   }
@@ -1027,14 +981,6 @@ body.resume-body-host {
   .resume-skills .resume-section-title {
     margin-bottom: 5px;
     padding-bottom: 4px;
-  }
-
-  .resume-skills .resume-skill-groups {
-    gap: 4px 14px;
-  }
-
-  .resume-skills .resume-skill-group {
-    gap: 3px 5px;
   }
 
   .resume-skills .resume-tags {
