@@ -573,32 +573,6 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             <aside className="resume-aside">
               <section className="resume-section">
                 <h2 className="resume-section-title">
-                  <FaCode aria-hidden="true" />
-                  <span>{t('resume.skills')}</span>
-                </h2>
-
-                <div className="resume-skill-groups">
-                  {skillGroups.map((group) => (
-                    <div className="resume-skill-group" key={group.key}>
-                      <span className="resume-skill-group-title">
-                        {t(group.key)}
-                      </span>
-                      <div className="resume-tags">
-                        {group.skills.map((skill) => (
-                          <span className="resume-tag" key={skill}>
-                            {SKILL_LABEL_KEYS[skill]
-                              ? t(SKILL_LABEL_KEYS[skill])
-                              : skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <section className="resume-section">
-                <h2 className="resume-section-title">
                   <FaLanguage aria-hidden="true" />
                   <span>{t('resume.languages')}</span>
                 </h2>
@@ -670,6 +644,32 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               </section>
             </aside>
           </div>
+
+          <section className="resume-section resume-skills">
+            <h2 className="resume-section-title">
+              <FaCode aria-hidden="true" />
+              <span>{t('resume.skills')}</span>
+            </h2>
+
+            <div className="resume-skill-groups">
+              {skillGroups.map((group) => (
+                <div className="resume-skill-group" key={group.key}>
+                  <span className="resume-skill-group-title">
+                    {t(group.key)}
+                  </span>
+                  <div className="resume-tags">
+                    {group.skills.map((skill) => (
+                      <span className="resume-tag" key={skill}>
+                        {SKILL_LABEL_KEYS[skill]
+                          ? t(SKILL_LABEL_KEYS[skill])
+                          : skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
 
           <footer className="resume-footer">
             <span>mhkarami97.ir</span>
