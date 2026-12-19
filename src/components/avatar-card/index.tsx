@@ -90,22 +90,6 @@ const AvatarCard: React.FC<AvatarCardProps> = ({
             </a>
           </div>
         </div>
-        {resumeFileUrl &&
-          (loading ? (
-            <div className="mt-6">
-              {skeleton({ widthCls: 'w-40', heightCls: 'h-8' })}
-            </div>
-          ) : (
-            <a
-              href={resumeFileUrl}
-              target="_blank"
-              className="btn btn-outline btn-sm text-xs mt-6 opacity-50"
-              download
-              rel="noreferrer"
-            >
-              {t('common.downloadResume')}
-            </a>
-          ))}
       </div>
     </div>
   );
