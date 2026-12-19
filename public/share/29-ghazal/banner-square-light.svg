@@ -58,7 +58,7 @@
   <!-- Top Badge -->
   <g transform="translate(540, 85)">
     <rect x="-170" y="-22" width="340" height="44" rx="22" fill="#ffffff" fill-opacity="0.85" stroke="#f472b6" stroke-opacity="0.3" stroke-width="1.5" />
-    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#a21caf" text-anchor="middle" direction="rtl">📱 نسخه اندروید | کافه بازار</text>
+    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#a21caf" text-anchor="middle" direction="rtl">📱 معرفی اپلیکیشن پیشنهادی</text>
   </g>
 
   <!-- App Icon -->
@@ -123,7 +123,7 @@
       <circle cx="0" cy="0" r="18" fill="#ffffff" fill-opacity="0.25" />
       <path d="M-6 -4 L0 2 L6 -4 M0 -6 L0 2 M-8 6 L8 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود اپلیکیشن</text>
   </g>
 
   <!-- Author tag -->

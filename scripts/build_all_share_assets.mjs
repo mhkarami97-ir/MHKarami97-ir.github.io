@@ -100,7 +100,7 @@ function generateSquareSvg(app) {
   <!-- Top Badge -->
   <g transform="translate(540, 85)">
     <rect x="-170" y="-22" width="340" height="44" rx="22" fill="#ffffff" fill-opacity="0.07" stroke="${accentColor}" stroke-opacity="0.3" stroke-width="1.5" />
-    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">📱 نسخه اندروید | کافه بازار</text>
+    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">📱 معرفی اپلیکیشن پیشنهادی</text>
   </g>
 
   <!-- App Icon -->
@@ -165,7 +165,7 @@ function generateSquareSvg(app) {
       <circle cx="0" cy="0" r="18" fill="#ffffff" fill-opacity="0.25" />
       <path d="M-6 -4 L0 2 L6 -4 M0 -6 L0 2 M-8 6 L8 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود اپلیکیشن</text>
   </g>
 
   <!-- Author tag -->
@@ -252,8 +252,8 @@ function generateHorizontalSvg(app) {
     </g>
 
     <g transform="translate(100, 245)">
-      <rect x="-110" y="-18" width="220" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="${accentColor}" stroke-opacity="0.4" stroke-width="1" />
-      <text x="0" y="6" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">📱 کافه بازار | نسخه اندروید</text>
+      <rect x="-128" y="-18" width="256" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="${accentColor}" stroke-opacity="0.4" stroke-width="1" />
+      <text x="0" y="6" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">📱 معرفی اپلیکیشن پیشنهادی</text>
     </g>
 
     <g transform="translate(100, 320)">
@@ -262,7 +262,7 @@ function generateHorizontalSvg(app) {
         <circle cx="0" cy="0" r="14" fill="#ffffff" fill-opacity="0.25" />
         <path d="M-5 -3 L0 2 L5 -3 M0 -5 L0 2 M-6 5 L6 5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </g>
-      <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+      <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود اپلیکیشن</text>
     </g>
 
   </g>
@@ -446,7 +446,7 @@ function generateStorySvg(app) {
       <circle cx="0" cy="0" r="26" fill="#ffffff" fill-opacity="0.25" />
       <path d="M-9 -6 L0 3 L9 -6 M0 -9 L0 3 M-11 9 L11 9" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <text x="-25" y="11" font-family="Tahoma, Segoe UI, sans-serif" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود مستقیم از کافه بازار</text>
+    <text x="-25" y="11" font-family="Tahoma, Segoe UI, sans-serif" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود اپلیکیشن</text>
   </g>
 
   <text x="540" y="1670" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="${accentColor}" text-anchor="middle" direction="rtl">🔗 لینک دانلود در استوری / بیو پیج قرار دارد</text>
@@ -487,7 +487,7 @@ ${description}
 💡 کاملاً بهینه‌سازی شده و بسیار سبک.
 
 📲 نحوه دانلود و نصب:
-📥 لینک مستقیم دانلود از کافه بازار در استوری و بیو پیج قرار گرفته است.
+📥 لینک مستقیم دانلود اپلیکیشن در استوری و بیو پیج قرار گرفته است.
 🔍 یا می‌توانید در کافه بازار عنوان «${name}» را جستجو کنید.
 🔗 لینک کافه بازار:
 ${bazaarLink}
