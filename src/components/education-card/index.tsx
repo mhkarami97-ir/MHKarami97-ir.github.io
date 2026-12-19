@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { SanitizedEducation } from '../../interfaces/sanitized-config';
 import { skeleton } from '../../utils';
+import { useLanguage } from '../../i18n';
 
 const ListItem = ({
   time,
@@ -29,6 +30,8 @@ const EducationCard = ({
   educations: SanitizedEducation[];
   loading: boolean;
 }) => {
+  const { t } = useLanguage();
+
   const renderSkeleton = () => {
     const array = [];
     for (let index = 0; index < 2; index++) {
@@ -56,7 +59,9 @@ const EducationCard = ({
             {loading ? (
               skeleton({ widthCls: 'w-32', heightCls: 'h-8' })
             ) : (
-              <span className="text-base-content opacity-70">Education</span>
+              <span className="text-base-content opacity-70">
+                {t('card.education')}
+              </span>
             )}
           </h5>
         </div>

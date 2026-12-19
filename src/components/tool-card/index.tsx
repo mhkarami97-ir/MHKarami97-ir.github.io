@@ -185,7 +185,7 @@ const ListItem: React.FC<{
 };
 
 const ToolsCard = ({ profile, loading, tool }: Props) => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const renderSkeleton = () => {
     const array = [];
     for (let index = 0; index < 4; index++) {
@@ -267,7 +267,9 @@ const ToolsCard = ({ profile, loading, tool }: Props) => {
       <div className="card-body">
         <div className="mx-3">
           <h5 className="card-title">
-            <span className="text-base-content opacity-70">Tools</span>
+            <span className="text-base-content opacity-70">
+              {t('card.tools')}
+            </span>
           </h5>
         </div>
         <div className="text-base-content text-opacity-60">

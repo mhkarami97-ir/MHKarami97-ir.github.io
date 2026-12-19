@@ -299,12 +299,6 @@ const GitProfile = ({ config }: { config: Config }) => {
                         certifications={sanitizedConfig.certifications}
                       />
                     )}
-                    {sanitizedConfig.skills.length !== 0 && (
-                      <SkillCard
-                        loading={loading}
-                        skills={sanitizedConfig.skills}
-                      />
-                    )}
                     {sanitizedConfig.tool != null && (
                       <ToolsCard
                         profile={profile}
@@ -408,6 +402,14 @@ const GitProfile = ({ config }: { config: Config }) => {
                   </div>
                 </div>
               </div>
+              {sanitizedConfig.skills.length !== 0 && (
+                <div className="mt-6">
+                  <SkillCard
+                    loading={loading}
+                    skills={sanitizedConfig.skills}
+                  />
+                </div>
+              )}
             </div>
             {sanitizedConfig.footer && (
               <footer

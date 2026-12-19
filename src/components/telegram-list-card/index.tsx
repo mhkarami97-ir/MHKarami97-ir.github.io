@@ -70,8 +70,15 @@ const ListItem: React.FC<{
   );
 };
 
+const HEADER_KEYS: Record<string, string> = {
+  'telegram bots': 'card.telegramBots',
+  'telegram channels': 'card.telegramChannels',
+};
+
 const TelegramListCard = ({ header, items, loading }: Props) => {
-  const { language, localizePath } = useLanguage();
+  const { language, localizePath, t } = useLanguage();
+  const headerKey = HEADER_KEYS[header.trim().toLowerCase()];
+  const displayHeader = headerKey ? t(headerKey) : header;
 
   const renderSkeleton = () => {
     return Array.from({ length: 4 }, (_, index) => (
@@ -111,7 +118,9 @@ const TelegramListCard = ({ header, items, loading }: Props) => {
         <div className="card-body">
           <div className="mx-3">
             <h5 className="card-title">
-              <span className="text-base-content opacity-70">{header}</span>
+              <span className="text-base-content opacity-70">
+                {displayHeader}
+              </span>
             </h5>
           </div>
           <div className="text-base-content text-opacity-60">
