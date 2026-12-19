@@ -272,7 +272,7 @@ const fa: Dictionary = {
   'resume.role': 'برنامه‌نویس ارشد نرم‌افزار',
   'resume.summary':
     'برنامه‌نویس ارشد با {years} سال تجربه در طراحی، توسعه و نگهداری سامانه‌های وب و محصولات دیجیتال. متخصص .NET/C#، SQL Server، EF Core و Dapper با تجربه ساخت سرویس‌های پیام‌محور با Kafka و RabbitMQ، ارتباطات gRPC، کش با Redis و جست‌وجو با Elasticsearch؛ مسلط به فرانت‌اند مدرن با Angular و JavaScript و دارای تجربه رهبری تیم فنی. سازنده {apps} وب‌اپلیکیشن، {packages} پکیج متن‌باز، {extensions} افزونه مرورگر و {software} نرم‌افزار.',
-  'resume.location': 'تهران، ایران',
+  'resume.location': 'ایران، تهران',
   'resume.experience': 'تجربه کاری',
   'resume.projects': 'پروژه‌های شاخص',
   'resume.education': 'تحصیلات',
@@ -653,7 +653,7 @@ const en: Dictionary = {
   'resume.role': 'Senior Software Engineer',
   'resume.summary':
     'Senior software engineer with {years} years of experience designing, building, and maintaining web systems and digital products. Specialized in .NET/C#, SQL Server, EF Core, and Dapper, with hands-on experience building message-driven services with Kafka and RabbitMQ, gRPC integrations, Redis caching, and Elasticsearch search. Comfortable building modern front ends with Angular and JavaScript, with a track record of technical leadership and shipping {apps} web apps, {packages} open-source packages, {extensions} browser extensions, and {software} desktop tools.',
-  'resume.location': 'Tehran, Iran',
+  'resume.location': 'Iran, Tehran',
   'resume.experience': 'Work experience',
   'resume.projects': 'Selected projects',
   'resume.education': 'Education',

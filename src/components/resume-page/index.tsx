@@ -164,7 +164,9 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
   );
 
   const products = [
-    ...(ghazalApp ? [{ ...ghazalApp, type: t('resume.type.app') }] : []),
+    ...(ghazalApp
+      ? [{ ...ghazalApp, name: 'Ghazal', type: t('resume.type.app') }]
+      : []),
     ...(aiMeetExtension
       ? [{ ...aiMeetExtension, type: t('resume.type.extension') }]
       : []),
@@ -473,7 +475,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                             </span>
                             {project.tech && project.tech.length > 0 && (
                               <span className="resume-project-tech">
-                                {project.tech.join(' · ')}
+                                {project.tech.slice(0, 5).join(' · ')}
                               </span>
                             )}
                           </li>
