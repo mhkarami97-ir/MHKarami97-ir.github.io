@@ -15,6 +15,7 @@ import {
   type Language,
 } from './i18n';
 import { localizeConfig } from './i18n/localize-config';
+import { applyTheme, getStoredTheme, storeTheme, type Theme } from './theme';
 
 type Route = {
   view: 'home' | 'privacy' | 'contact' | 'product' | 'resume';
@@ -95,6 +96,7 @@ export function App({ config }: { config: Config }) {
   const [language, setLanguageState] = useState<Language>(() =>
     detectLanguage(),
   );
+  const [theme, setTheme] = useState<Theme>(() => getStoredTheme());
 
   const localizedConfig = useMemo(
     () => localizeConfig(config, language),
@@ -151,6 +153,15 @@ export function App({ config }: { config: Config }) {
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-language', language);
   }, [language]);
+
+  useEffect(() => {
+    applyTheme(theme);
+    storeTheme(theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((previous) => (previous === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const navigate = useCallback(
     (path: string) => {
@@ -244,7 +255,11 @@ export function App({ config }: { config: Config }) {
           onNavigateProduct={(id) => navigate(`/p/${id}`)}
         />
       ) : (
-        <GitProfile config={localizedConfig} />
+        <GitProfile
+          config={localizedConfig}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
       )}
     </LanguageProvider>
   );

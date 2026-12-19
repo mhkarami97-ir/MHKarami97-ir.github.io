@@ -685,11 +685,11 @@ const CONFIG = {
     id: '',
   },
   themeConfig: {
-    defaultTheme: 'procyon',
+    defaultTheme: 'light',
     disableSwitch: true,
-    respectPrefersColorScheme: true,
+    respectPrefersColorScheme: false,
     displayAvatarRing: true,
-    themes: ['procyon'],
+    themes: ['light', 'dark'],
     customTheme: {
       primary: '#6F48FF',
       secondary: '#6F48FF',

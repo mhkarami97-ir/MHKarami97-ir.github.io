@@ -10,13 +10,12 @@ import {
 } from '../constants/errors';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import '../assets/index.css';
-import { getInitialTheme, getSanitizedConfig, setupHotjar } from '../utils';
+import { getSanitizedConfig, setupHotjar } from '../utils';
 import { SanitizedConfig } from '../interfaces/sanitized-config';
 import ErrorPage from './error-page';
 import HeadTagEditor from './head-tag-editor';
-import { DEFAULT_THEMES } from '../constants/default-themes';
-import ThemeChanger from './theme-changer';
 import { BG_COLOR } from '../constants';
+import type { Theme } from '../theme';
 import AvatarCard from './avatar-card';
 import { Profile } from '../interfaces/profile';
 import DetailsCard from './details-card';
@@ -47,13 +46,20 @@ import { useLanguage } from '../i18n';
  * @param {Object} config - the configuration object
  * @return {JSX.Element} the rendered GitProfile component
  */
-const GitProfile = ({ config }: { config: Config }) => {
+const GitProfile = ({
+  config,
+  theme,
+  onToggleTheme,
+}: {
+  config: Config;
+  theme: Theme;
+  onToggleTheme: () => void;
+}) => {
   const { language, t } = useLanguage();
   const sanitizedConfig = useMemo(
     () => getSanitizedConfig(config) as SanitizedConfig,
     [config],
   );
-  const [theme, setTheme] = useState<string>(DEFAULT_THEMES[0]);
   const [error, setError] = useState<CustomError | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -151,15 +157,10 @@ const GitProfile = ({ config }: { config: Config }) => {
       setError(INVALID_CONFIG_ERROR);
     } else {
       setError(null);
-      setTheme(getInitialTheme(sanitizedConfig.themeConfig));
       setupHotjar(sanitizedConfig.hotjar);
       loadData();
     }
   }, [sanitizedConfig, loadData]);
-
-  useEffect(() => {
-    theme && document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
 
   const handleError = (error: AxiosError | Error): void => {
     console.error('Error:', error);
@@ -258,14 +259,6 @@ const GitProfile = ({ config }: { config: Config }) => {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 rounded-box">
                 <div className="col-span-1">
                   <div className="grid grid-cols-1 gap-6">
-                    {!sanitizedConfig.themeConfig.disableSwitch && (
-                      <ThemeChanger
-                        theme={theme}
-                        setTheme={setTheme}
-                        loading={loading}
-                        themeConfig={sanitizedConfig.themeConfig}
-                      />
-                    )}
                     <AvatarCard
                       profile={
                         profile && language === 'en'
@@ -413,11 +406,14 @@ const GitProfile = ({ config }: { config: Config }) => {
             </div>
             {sanitizedConfig.footer && (
               <footer
-                className={`p-4 footer ${BG_COLOR} text-base-content footer-center`}
+                className={`border-t border-base-content/10 px-4 py-4 text-base-content lg:px-10 lg:py-5 ${BG_COLOR}`}
               >
-                <div className="card compact bg-base-100 shadow">
-                  <Footer content={sanitizedConfig.footer} loading={loading} />
-                </div>
+                <Footer
+                  content={sanitizedConfig.footer}
+                  loading={loading}
+                  theme={theme}
+                  onToggleTheme={onToggleTheme}
+                />
               </footer>
             )}
           </>
