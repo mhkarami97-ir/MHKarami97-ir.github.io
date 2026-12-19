@@ -1,0 +1,126 @@
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#05080e" />
+    </linearGradient>
+
+    <radialGradient id="sGlowTop" cx="50%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="sGlowBottom" cx="50%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="sPrimaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+
+    <linearGradient id="sCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+
+    <filter id="sIconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="36" flood-color="#ea580c" flood-opacity="0.6" />
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <clipPath id="sIconClip">
+      <rect x="0" y="0" width="240" height="240" rx="56" ry="56" />
+    </clipPath>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#sBgGrad)" />
+  <rect width="1080" height="1920" fill="url(#sGlowTop)" />
+  <rect width="1080" height="1920" fill="url(#sGlowBottom)" />
+
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1.2">
+    <line x1="270" y1="0" x2="270" y2="1920" />
+    <line x1="540" y1="0" x2="540" y2="1920" />
+    <line x1="810" y1="0" x2="810" y2="1920" />
+    <line x1="0" y1="320" x2="1080" y2="320" />
+    <line x1="0" y1="640" x2="1080" y2="640" />
+    <line x1="0" y1="960" x2="1080" y2="960" />
+    <line x1="0" y1="1280" x2="1080" y2="1280" />
+    <line x1="0" y1="1600" x2="1080" y2="1600" />
+  </g>
+
+  <rect x="40" y="60" width="1000" height="1800" rx="40" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- Top Pill -->
+  <g transform="translate(540, 160)">
+    <rect x="-190" y="-24" width="380" height="48" rx="24" fill="#ffffff" fill-opacity="0.08" stroke="#fb923c" stroke-opacity="0.4" stroke-width="1.5" />
+    <text x="0" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="bold" fill="#fb923c" text-anchor="middle" direction="rtl">🚀 معرفی اپلیکیشن پیشنهادی</text>
+  </g>
+
+  <!-- App Icon -->
+  <g transform="translate(420, 260)" filter="url(#sIconGlow)">
+    <rect x="-6" y="-6" width="252" height="252" rx="62" fill="none" stroke="#fb923c" stroke-opacity="0.75" stroke-width="4" />
+    <g clip-path="url(#sIconClip)">
+      <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAhUExURUdwTMkJCckJCckJCckJCckJCckJCckJCckJCckJCf///yRlnxwAAAAJdFJOUwAEIZlrQ/vB3CfbtbYAAAABYktHRApo0PRWAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH6gkOCCoqLAfTQAAAAglJREFUWMPtlT1vGzEMhsXYxq28oW1GA2nzsQU1OnTzVngzCrRAVqM9QFtStIPHdssap7L1byuJpCQnvMwdxMGAX+rhyxN1OmNatGjRokUI6Pv+ZeHJelWAF9afLRbvDVbS28Xiw5FwFHjmvbc/KmEaBP9rzAJm3jk3uKVUBLONgl+OWOCNiwXtQ1Y6Eh5hzMDGvNtnaUuCn+sGr1O9UHFNLUAnwrXWE3C9kL+lPK5Y8BvVQepJPrTI4f6qDyEGkuc9GAOgGLjvUO3BGMAN25zPe6ADMKVUzgOkFt0YgKshGWwlj6c0NKcDwSDV211ZygPcJ8FdOBXghu31DQPmDQmbTgVyPRQAPyZhmOuANLwxDMBUnlYHejaYiwOu+BD1KsBDsxsQgA12RneQoa2RgdRZOqUqIEML7wkDJ9TiDnQHMVgaBh54D34bFZCG44uYAP9IBoc5qgCeu/xaETCQ8AdUB+CGD2gE8NlAA/CSG4YClCP6HCgGeAzQbaQ4dJVBDdBlpAB0yjxfLafymlm67p4DEzL4RhJMGIhDUwE6xl6uT5jJ3XVnVKAeWl3A7VEH8OvTu/DSxcNh70AF4MQOMfZ5fdhlNwx2j8Uh5IvDFXV8W81xcu/9YZlLdjFfgHdfUiAWwrz69HNd/s1i/nOZM/3W62mAZiTiV1X50tbrY36Ub9GiRYsW/3v8A70ip6kIr0+EAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTA5LTE0VDA4OjQyOjMzKzAwOjAwovFLxwAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wOS0xNFQwODo0MjozMyswMDowMNOs83sAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMDktMTRUMDg6NDI6NDIrMDA6MDAoC9AJAAAAAElFTkSuQmCC" width="240" height="240" preserveAspectRatio="xMidYMid slice" />
+    </g>
+  </g>
+
+  <!-- App Name -->
+  <text x="540" y="580" font-family="Tahoma, Segoe UI, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">موتو جی‌پی</text>
+
+  <!-- Category Tag -->
+  <g transform="translate(540, 635)">
+    <rect x="-160" y="-20" width="320" height="40" rx="20" fill="#ea580c" fill-opacity="0.25" stroke="#ea580c" stroke-opacity="0.5" stroke-width="1.2" />
+    <text x="0" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="bold" fill="#fb923c" text-anchor="middle" direction="rtl">ورزش و اخبار موتورسواری</text>
+  </g>
+
+  <!-- Slogan -->
+  <text x="540" y="720" font-family="Tahoma, Segoe UI, sans-serif" font-size="26" font-weight="normal" fill="#cbd5e1" text-anchor="middle" direction="rtl">تقویم مسابقات، جدول امتیازات و نتایج گرندپری موتورسواری MotoGP به فارسی</text>
+
+  <!-- Feature Cards -->
+  <g transform="translate(100, 780)">
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#ea580c" fill-opacity="0.3" stroke="#fb923c" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">شمارش معکوس تا مسابقه بعدی</text>
+    </g>
+
+    <g transform="translate(0, 145)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#ea580c" fill-opacity="0.3" stroke="#fb923c" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">تقویم کامل فصل و وضعیت مسابقات</text>
+    </g>
+
+    <g transform="translate(0, 290)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#ea580c" fill-opacity="0.3" stroke="#fb923c" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">جدول امتیازات رانندگان و تیم‌ها</text>
+    </g>
+
+    <g transform="translate(0, 435)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#ea580c" fill-opacity="0.3" stroke="#fb923c" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">نتایج کامل هر مسابقه و گرید شروع</text>
+    </g>
+  </g>
+
+  <!-- CTA Download Button -->
+  <g transform="translate(540, 1530)">
+    <rect x="-320" y="-55" width="640" height="110" rx="55" fill="url(#sPrimaryGrad)" />
+    <g transform="translate(220, 0)">
+      <circle cx="0" cy="0" r="26" fill="#ffffff" fill-opacity="0.25" />
+      <path d="M-9 -6 L0 3 L9 -6 M0 -9 L0 3 M-11 9 L11 9" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="-25" y="11" font-family="Tahoma, Segoe UI, sans-serif" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود مستقیم از کافه بازار</text>
+  </g>
+
+  <text x="540" y="1670" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#fb923c" text-anchor="middle" direction="rtl">🔗 لینک دانلود در استوری / بیو پیج قرار دارد</text>
+
+  <text x="540" y="1780" font-family="Tahoma, Segoe UI, sans-serif" font-size="22" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | @mhkarami97</text>
+</svg>

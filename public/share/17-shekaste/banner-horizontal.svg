@@ -1,0 +1,125 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#080c14" />
+    </linearGradient>
+
+    <radialGradient id="hGlowLeft" cx="25%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="hGlowRight" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#d8b4fe" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="hPrimaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d8b4fe" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+
+    <linearGradient id="hCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+
+    <filter id="hIconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="28" flood-color="#a855f7" flood-opacity="0.55" />
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+
+    <clipPath id="hIconClip">
+      <rect x="0" y="0" width="200" height="200" rx="46" ry="46" />
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#hBgGrad)" />
+  <rect width="1200" height="630" fill="url(#hGlowLeft)" />
+  <rect width="1200" height="630" fill="url(#hGlowRight)" />
+
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1.2">
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+    <line x1="0" y1="150" x2="1200" y2="150" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="450" x2="1200" y2="450" />
+  </g>
+
+  <rect x="25" y="25" width="1150" height="580" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- LEFT COLUMN -->
+  <g transform="translate(180, 100)">
+    <g transform="translate(0, 0)" filter="url(#hIconGlow)">
+      <rect x="-4" y="-4" width="208" height="208" rx="50" fill="none" stroke="#d8b4fe" stroke-opacity="0.75" stroke-width="3" />
+      <g clip-path="url(#hIconClip)">
+        <image href="data:image/png;base64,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" width="200" height="200" preserveAspectRatio="xMidYMid slice" />
+      </g>
+    </g>
+
+    <g transform="translate(100, 245)">
+      <rect x="-110" y="-18" width="220" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#d8b4fe" stroke-opacity="0.4" stroke-width="1" />
+      <text x="0" y="6" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#d8b4fe" text-anchor="middle" direction="rtl">📱 کافه بازار | نسخه اندروید</text>
+    </g>
+
+    <g transform="translate(100, 320)">
+      <rect x="-140" y="-28" width="280" height="56" rx="28" fill="url(#hPrimaryGrad)" />
+      <g transform="translate(95, 0)">
+        <circle cx="0" cy="0" r="14" fill="#ffffff" fill-opacity="0.25" />
+        <path d="M-5 -3 L0 2 L5 -3 M0 -5 L0 2 M-6 5 L6 5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+    </g>
+
+    <text x="100" y="385" font-family="Tahoma, Segoe UI, sans-serif" font-size="14" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">۱۰۰٪ رایگان و بدون تبلیغات مزاحم</text>
+  </g>
+
+  <!-- RIGHT COLUMN -->
+  <g transform="translate(560, 75)">
+    <g transform="translate(590, 0)">
+      <rect x="-180" y="0" width="180" height="32" rx="16" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-opacity="0.4" stroke-width="1" />
+      <text x="-90" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#d8b4fe" text-anchor="middle" direction="rtl">تصویر و ویدیوی شعر</text>
+    </g>
+
+    <text x="590" y="85" font-family="Tahoma, Segoe UI, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="end" direction="rtl">شکسته</text>
+    <text x="590" y="130" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="normal" fill="#cbd5e1" text-anchor="end" direction="rtl">ساخت رایگان تصویر و ویدیوی شعر فارسی برای استوری، پست و شبکه‌های اجتماعی</text>
+
+    <!-- 4 Features -->
+    <g transform="translate(590, 160)">
+      <g transform="translate(0, 25)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#a855f7" fill-opacity="0.3" stroke="#d8b4fe" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">فونت‌های فارسی متنوع و تم‌های سنتی ایرانی</text>
+      </g>
+
+      <g transform="translate(0, 85)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#a855f7" fill-opacity="0.3" stroke="#d8b4fe" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">قالب برای استوری، پست و والپیپر</text>
+      </g>
+
+      <g transform="translate(0, 145)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#a855f7" fill-opacity="0.3" stroke="#d8b4fe" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">درج شعر از آرشیو گنجور</text>
+      </g>
+
+      <g transform="translate(0, 205)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#a855f7" fill-opacity="0.3" stroke="#d8b4fe" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">خروجی تصویر با کیفیت بالا و ویدیوی همراه با موزیک</text>
+      </g>
+    </g>
+
+    <text x="590" y="495" font-family="Tahoma, Segoe UI, sans-serif" font-size="16" font-weight="normal" fill="#94a3b8" text-anchor="end" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | mhkarami97.ir</text>
+  </g>
+</svg>

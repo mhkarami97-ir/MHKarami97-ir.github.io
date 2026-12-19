@@ -1,0 +1,126 @@
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#05080e" />
+    </linearGradient>
+
+    <radialGradient id="sGlowTop" cx="50%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="sGlowBottom" cx="50%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="sPrimaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+
+    <linearGradient id="sCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    </linearGradient>
+
+    <filter id="sIconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="36" flood-color="#14b8a6" flood-opacity="0.6" />
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <clipPath id="sIconClip">
+      <rect x="0" y="0" width="240" height="240" rx="56" ry="56" />
+    </clipPath>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#sBgGrad)" />
+  <rect width="1080" height="1920" fill="url(#sGlowTop)" />
+  <rect width="1080" height="1920" fill="url(#sGlowBottom)" />
+
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1.2">
+    <line x1="270" y1="0" x2="270" y2="1920" />
+    <line x1="540" y1="0" x2="540" y2="1920" />
+    <line x1="810" y1="0" x2="810" y2="1920" />
+    <line x1="0" y1="320" x2="1080" y2="320" />
+    <line x1="0" y1="640" x2="1080" y2="640" />
+    <line x1="0" y1="960" x2="1080" y2="960" />
+    <line x1="0" y1="1280" x2="1080" y2="1280" />
+    <line x1="0" y1="1600" x2="1080" y2="1600" />
+  </g>
+
+  <rect x="40" y="60" width="1000" height="1800" rx="40" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- Top Pill -->
+  <g transform="translate(540, 160)">
+    <rect x="-190" y="-24" width="380" height="48" rx="24" fill="#ffffff" fill-opacity="0.08" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5" />
+    <text x="0" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="bold" fill="#2dd4bf" text-anchor="middle" direction="rtl">🚀 معرفی اپلیکیشن پیشنهادی</text>
+  </g>
+
+  <!-- App Icon -->
+  <g transform="translate(420, 260)" filter="url(#sIconGlow)">
+    <rect x="-6" y="-6" width="252" height="252" rx="62" fill="none" stroke="#2dd4bf" stroke-opacity="0.75" stroke-width="4" />
+    <g clip-path="url(#sIconClip)">
+      <image href="data:image/png;base64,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" width="240" height="240" preserveAspectRatio="xMidYMid slice" />
+    </g>
+  </g>
+
+  <!-- App Name -->
+  <text x="540" y="580" font-family="Tahoma, Segoe UI, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">خرید‌یار</text>
+
+  <!-- Category Tag -->
+  <g transform="translate(540, 635)">
+    <rect x="-160" y="-20" width="320" height="40" rx="20" fill="#14b8a6" fill-opacity="0.25" stroke="#14b8a6" stroke-opacity="0.5" stroke-width="1.2" />
+    <text x="0" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="bold" fill="#2dd4bf" text-anchor="middle" direction="rtl">مدیریت موجودی خانه</text>
+  </g>
+
+  <!-- Slogan -->
+  <text x="540" y="720" font-family="Tahoma, Segoe UI, sans-serif" font-size="26" font-weight="normal" fill="#cbd5e1" text-anchor="middle" direction="rtl">مدیریت موجودی کالاهای خانه با لیست خرید خودکار؛ هیچ نیاز ضروری را فراموش نکنید</text>
+
+  <!-- Feature Cards -->
+  <g transform="translate(100, 780)">
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#14b8a6" fill-opacity="0.3" stroke="#2dd4bf" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">ثبت موجودی کالاهای خانه</text>
+    </g>
+
+    <g transform="translate(0, 145)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#14b8a6" fill-opacity="0.3" stroke="#2dd4bf" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">انتقال خودکار کالای تمام‌شده به لیست خرید</text>
+    </g>
+
+    <g transform="translate(0, 290)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#14b8a6" fill-opacity="0.3" stroke="#2dd4bf" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">رهگیری اقلام مصرفی و مواد غذایی</text>
+    </g>
+
+    <g transform="translate(0, 435)">
+      <rect x="0" y="0" width="880" height="120" rx="24" fill="url(#sCardGrad)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+      <circle cx="810" cy="60" r="22" fill="#14b8a6" fill-opacity="0.3" stroke="#2dd4bf" stroke-width="2.5" />
+      <path d="M802 59 L808 65 L818 55" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="760" y="68" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="end" direction="rtl">رهگیری لوازم بهداشتی و شناسایی کالای رو به اتمام</text>
+    </g>
+  </g>
+
+  <!-- CTA Download Button -->
+  <g transform="translate(540, 1530)">
+    <rect x="-320" y="-55" width="640" height="110" rx="55" fill="url(#sPrimaryGrad)" />
+    <g transform="translate(220, 0)">
+      <circle cx="0" cy="0" r="26" fill="#ffffff" fill-opacity="0.25" />
+      <path d="M-9 -6 L0 3 L9 -6 M0 -9 L0 3 M-11 9 L11 9" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="-25" y="11" font-family="Tahoma, Segoe UI, sans-serif" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود مستقیم از کافه بازار</text>
+  </g>
+
+  <text x="540" y="1670" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#2dd4bf" text-anchor="middle" direction="rtl">🔗 لینک دانلود در استوری / بیو پیج قرار دارد</text>
+
+  <text x="540" y="1780" font-family="Tahoma, Segoe UI, sans-serif" font-size="22" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | @mhkarami97</text>
+</svg>
