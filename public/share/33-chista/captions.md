@@ -54,7 +54,7 @@ https://cafebazaar.ir/app/mhk.chista
 
 💎 *بسیار سبک و کم‌حجم*
 
-📥 **دریافت مستقیم از کافه بازار:**
+📥 **دانلود اپلیکیشن:**
 👇 روی لینک زیر کلیک کنید:
 🔗 https://cafebazaar.ir/app/mhk.chista
 
