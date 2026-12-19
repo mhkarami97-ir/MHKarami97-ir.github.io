@@ -8,10 +8,29 @@ function getBase64Image(filePath) {
   return `data:image/png;base64,${bitmap.toString('base64')}`;
 }
 
+function estimateTextWidth(text, fontSize) {
+  let units = 0;
+  for (const ch of String(text)) {
+    if (/[\u200c\u200e\u200f]/.test(ch)) continue;
+    if (/\s/.test(ch)) units += 0.3;
+    else if (/[\u0600-\u06FF]/.test(ch)) units += 0.64;
+    else if (ch.codePointAt(0) > 0x2000) units += 1.1;
+    else units += 0.6;
+  }
+  return units * fontSize;
+}
+
+function getBadgeWidth(text, fontSize, minWidth, padding) {
+  return Math.ceil(
+    Math.max(minWidth, estimateTextWidth(text, fontSize) + padding),
+  );
+}
+
 // 1. SQUARE BANNER (1080x1080)
 function generateSquareSvg(app) {
   const iconBase64 = getBase64Image(app.iconPath);
   const { name, slogan, category, features, primaryColor, secondaryColor, accentColor } = app;
+  const categoryBadgeWidth = getBadgeWidth(category, 18, 280, 56);
 
   return `<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -89,7 +108,7 @@ function generateSquareSvg(app) {
   
   <!-- Category Badge -->
   <g transform="translate(540, 420)">
-    <rect x="-140" y="-18" width="280" height="36" rx="18" fill="${primaryColor}" fill-opacity="0.2" stroke="${primaryColor}" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="${-categoryBadgeWidth / 2}" y="-18" width="${categoryBadgeWidth}" height="36" rx="18" fill="${primaryColor}" fill-opacity="0.2" stroke="${primaryColor}" stroke-opacity="0.4" stroke-width="1" />
     <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">${category}</text>
   </g>
 
@@ -138,7 +157,7 @@ function generateSquareSvg(app) {
       <circle cx="0" cy="0" r="18" fill="#ffffff" fill-opacity="0.25" />
       <path d="M-6 -4 L0 2 L6 -4 M0 -6 L0 2 M-8 6 L8 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود رایگان از کافه بازار</text>
+    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
   </g>
 
   <!-- Author tag -->
@@ -150,6 +169,7 @@ function generateSquareSvg(app) {
 function generateHorizontalSvg(app) {
   const iconBase64 = getBase64Image(app.iconPath);
   const { name, slogan, category, features, primaryColor, secondaryColor, accentColor } = app;
+  const categoryBadgeWidth = getBadgeWidth(category, 15, 180, 44);
 
   return `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -229,14 +249,13 @@ function generateHorizontalSvg(app) {
       <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
     </g>
 
-    <text x="100" y="385" font-family="Tahoma, Segoe UI, sans-serif" font-size="14" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">۱۰۰٪ رایگان و بدون تبلیغات مزاحم</text>
   </g>
 
   <!-- RIGHT COLUMN -->
   <g transform="translate(560, 75)">
     <g transform="translate(590, 0)">
-      <rect x="-180" y="0" width="180" height="32" rx="16" fill="${primaryColor}" fill-opacity="0.2" stroke="${primaryColor}" stroke-opacity="0.4" stroke-width="1" />
-      <text x="-90" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">${category}</text>
+      <rect x="${-categoryBadgeWidth}" y="0" width="${categoryBadgeWidth}" height="32" rx="16" fill="${primaryColor}" fill-opacity="0.2" stroke="${primaryColor}" stroke-opacity="0.4" stroke-width="1" />
+      <text x="${-categoryBadgeWidth / 2}" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">${category}</text>
     </g>
 
     <text x="590" y="85" font-family="Tahoma, Segoe UI, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="end" direction="rtl">${name}</text>
@@ -282,6 +301,7 @@ function generateHorizontalSvg(app) {
 function generateStorySvg(app) {
   const iconBase64 = getBase64Image(app.iconPath);
   const { name, slogan, category, features, primaryColor, secondaryColor, accentColor } = app;
+  const categoryBadgeWidth = getBadgeWidth(category, 20, 320, 64);
 
   return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -357,7 +377,7 @@ function generateStorySvg(app) {
 
   <!-- Category Tag -->
   <g transform="translate(540, 635)">
-    <rect x="-160" y="-20" width="320" height="40" rx="20" fill="${primaryColor}" fill-opacity="0.25" stroke="${primaryColor}" stroke-opacity="0.5" stroke-width="1.2" />
+    <rect x="${-categoryBadgeWidth / 2}" y="-20" width="${categoryBadgeWidth}" height="40" rx="20" fill="${primaryColor}" fill-opacity="0.25" stroke="${primaryColor}" stroke-opacity="0.5" stroke-width="1.2" />
     <text x="0" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="bold" fill="${accentColor}" text-anchor="middle" direction="rtl">${category}</text>
   </g>
 
@@ -431,7 +451,7 @@ ${description}
 🔹 ${features[2]}
 🔹 ${features[3]}
 
-💡 کاملاً بهینه‌سازی شده، بسیار سبک و بدون تبلیغات آزاردهنده.
+💡 کاملاً بهینه‌سازی شده و بسیار سبک.
 
 📲 نحوه دانلود و نصب:
 📥 لینک مستقیم دانلود از کافه بازار در استوری و بیو پیج قرار گرفته است.
@@ -455,7 +475,7 @@ ${description}
 ▫️ ${features[2]}
 ▫️ ${features[3]}
 
-💎 *کاملاً رایگان، بدون تبلیغات مزاحم و بسیار کم‌حجم*
+💎 *بسیار سبک و کم‌حجم*
 
 📥 **دریافت مستقیم از کافه بازار:**
 👇 روی لینک زیر کلیک کنید:

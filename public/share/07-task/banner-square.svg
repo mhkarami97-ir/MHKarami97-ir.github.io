@@ -74,7 +74,7 @@
   
   <!-- Category Badge -->
   <g transform="translate(540, 420)">
-    <rect x="-140" y="-18" width="280" height="36" rx="18" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.4" stroke-width="1" />
+    <rect x="-146" y="-18" width="292" height="36" rx="18" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.4" stroke-width="1" />
     <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#60a5fa" text-anchor="middle" direction="rtl">بهره‌وری و مدیریت تسک‌ها</text>
   </g>
 
@@ -123,7 +123,7 @@
       <circle cx="0" cy="0" r="18" fill="#ffffff" fill-opacity="0.25" />
       <path d="M-6 -4 L0 2 L6 -4 M0 -6 L0 2 M-8 6 L8 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود رایگان از کافه بازار</text>
+    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
   </g>
 
   <!-- Author tag -->

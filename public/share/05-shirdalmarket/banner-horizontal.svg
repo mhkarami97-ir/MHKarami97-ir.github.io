@@ -76,14 +76,13 @@
       <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
     </g>
 
-    <text x="100" y="385" font-family="Tahoma, Segoe UI, sans-serif" font-size="14" font-weight="normal" fill="#94a3b8" text-anchor="middle" direction="rtl">۱۰۰٪ رایگان و بدون تبلیغات مزاحم</text>
   </g>
 
   <!-- RIGHT COLUMN -->
   <g transform="translate(560, 75)">
     <g transform="translate(590, 0)">
-      <rect x="-180" y="0" width="180" height="32" rx="16" fill="#d97706" fill-opacity="0.2" stroke="#d97706" stroke-opacity="0.4" stroke-width="1" />
-      <text x="-90" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#fbbf24" text-anchor="middle" direction="rtl">صنایع دستی ایرانی</text>
+      <rect x="-197" y="0" width="197" height="32" rx="16" fill="#d97706" fill-opacity="0.2" stroke="#d97706" stroke-opacity="0.4" stroke-width="1" />
+      <text x="-98.5" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#fbbf24" text-anchor="middle" direction="rtl">صنایع دستی ایرانی</text>
     </g>
 
     <text x="590" y="85" font-family="Tahoma, Segoe UI, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="end" direction="rtl">شیردال مارکت</text>
