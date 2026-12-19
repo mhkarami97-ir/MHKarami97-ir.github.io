@@ -8,7 +8,6 @@ interface AvatarCardProps {
   profile: Profile | null;
   loading: boolean;
   avatarRing: boolean;
-  resumeFileUrl?: string;
 }
 
 /**
@@ -16,14 +15,12 @@ interface AvatarCardProps {
  * @param profile - The profile object.
  * @param loading - A boolean indicating if the profile is loading.
  * @param avatarRing - A boolean indicating if the avatar should have a ring.
- * @param resumeFileUrl - The URL of the resume file.
  * @returns JSX element representing the AvatarCard.
  */
 const AvatarCard: React.FC<AvatarCardProps> = ({
   profile,
   loading,
   avatarRing,
-  resumeFileUrl,
 }): JSX.Element => {
   const { t, localizePath } = useLanguage();
 
