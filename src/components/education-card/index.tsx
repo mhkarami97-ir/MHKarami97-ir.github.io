@@ -12,10 +12,10 @@ const ListItem = ({
   degree?: ReactNode;
   institution?: ReactNode;
 }) => (
-  <li className="mb-5 mr-4">
+  <li className="mb-5 ms-4">
     <div
       className="absolute w-2 h-2 bg-primary rounded-full border border-primary mt-1.5"
-      style={{ right: '-4.5px' }}
+      style={{ insetInlineStart: '-4.5px' }}
     ></div>
     <div className="my-0.5 text-xs">{time}</div>
     <h3 className="font-semibold">{degree}</h3>
@@ -66,7 +66,7 @@ const EducationCard = ({
           </h5>
         </div>
         <div className="text-base-content text-opacity-60">
-          <ol className="relative border-r border-base-300 border-opacity-30 my-2 mx-4">
+          <ol className="relative border-s border-base-300 border-opacity-30 my-2 mx-4">
             {loading
               ? renderSkeleton()
               : educations.map((item, index) => (
