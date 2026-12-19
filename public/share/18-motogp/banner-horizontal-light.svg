@@ -1,0 +1,124 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#eef2ff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+
+    <radialGradient id="hGlowLeft" cx="25%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="hGlowRight" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="hPrimaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+
+    <linearGradient id="hCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6" />
+    </linearGradient>
+
+    <filter id="hIconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="28" flood-color="#ea580c" flood-opacity="0.55" />
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.18" />
+    </filter>
+
+    <clipPath id="hIconClip">
+      <rect x="0" y="0" width="200" height="200" rx="46" ry="46" />
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#hBgGrad)" />
+  <rect width="1200" height="630" fill="url(#hGlowLeft)" />
+  <rect width="1200" height="630" fill="url(#hGlowRight)" />
+
+  <g opacity="0.05" stroke="#0f172a" stroke-width="1.2">
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+    <line x1="0" y1="150" x2="1200" y2="150" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="450" x2="1200" y2="450" />
+  </g>
+
+  <rect x="25" y="25" width="1150" height="580" rx="28" fill="none" stroke="#0f172a" stroke-opacity="0.1" stroke-width="2" />
+
+  <!-- LEFT COLUMN -->
+  <g transform="translate(180, 100)">
+    <g transform="translate(0, 0)" filter="url(#hIconGlow)">
+      <rect x="-4" y="-4" width="208" height="208" rx="50" fill="none" stroke="#fb923c" stroke-opacity="0.75" stroke-width="3" />
+      <g clip-path="url(#hIconClip)">
+        <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAhUExURUdwTMkJCckJCckJCckJCckJCckJCckJCckJCckJCf///yRlnxwAAAAJdFJOUwAEIZlrQ/vB3CfbtbYAAAABYktHRApo0PRWAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH6gkOCCoqLAfTQAAAAglJREFUWMPtlT1vGzEMhsXYxq28oW1GA2nzsQU1OnTzVngzCrRAVqM9QFtStIPHdssap7L1byuJpCQnvMwdxMGAX+rhyxN1OmNatGjRokUI6Pv+ZeHJelWAF9afLRbvDVbS28Xiw5FwFHjmvbc/KmEaBP9rzAJm3jk3uKVUBLONgl+OWOCNiwXtQ1Y6Eh5hzMDGvNtnaUuCn+sGr1O9UHFNLUAnwrXWE3C9kL+lPK5Y8BvVQepJPrTI4f6qDyEGkuc9GAOgGLjvUO3BGMAN25zPe6ADMKVUzgOkFt0YgKshGWwlj6c0NKcDwSDV211ZygPcJ8FdOBXghu31DQPmDQmbTgVyPRQAPyZhmOuANLwxDMBUnlYHejaYiwOu+BD1KsBDsxsQgA12RneQoa2RgdRZOqUqIEML7wkDJ9TiDnQHMVgaBh54D34bFZCG44uYAP9IBoc5qgCeu/xaETCQ8AdUB+CGD2gE8NlAA/CSG4YClCP6HCgGeAzQbaQ4dJVBDdBlpAB0yjxfLafymlm67p4DEzL4RhJMGIhDUwE6xl6uT5jJ3XVnVKAeWl3A7VEH8OvTu/DSxcNh70AF4MQOMfZ5fdhlNwx2j8Uh5IvDFXV8W81xcu/9YZlLdjFfgHdfUiAWwrz69HNd/s1i/nOZM/3W62mAZiTiV1X50tbrY36Ub9GiRYsW/3v8A70ip6kIr0+EAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTA5LTE0VDA4OjQyOjMzKzAwOjAwovFLxwAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wOS0xNFQwODo0MjozMyswMDowMNOs83sAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMDktMTRUMDg6NDI6NDIrMDA6MDAoC9AJAAAAAElFTkSuQmCC" width="200" height="200" preserveAspectRatio="xMidYMid slice" />
+      </g>
+    </g>
+
+    <g transform="translate(100, 245)">
+      <rect x="-110" y="-18" width="220" height="36" rx="18" fill="#ffffff" fill-opacity="0.85" stroke="#fb923c" stroke-opacity="0.4" stroke-width="1" />
+      <text x="0" y="6" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#9a3412" text-anchor="middle" direction="rtl">📱 کافه بازار | نسخه اندروید</text>
+    </g>
+
+    <g transform="translate(100, 320)">
+      <rect x="-140" y="-28" width="280" height="56" rx="28" fill="url(#hPrimaryGrad)" />
+      <g transform="translate(95, 0)">
+        <circle cx="0" cy="0" r="14" fill="#ffffff" fill-opacity="0.25" />
+        <path d="M-5 -3 L0 2 L5 -3 M0 -5 L0 2 M-6 5 L6 5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="-12" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+    </g>
+
+  </g>
+
+  <!-- RIGHT COLUMN -->
+  <g transform="translate(560, 75)">
+    <g transform="translate(590, 0)">
+      <rect x="-250" y="0" width="250" height="32" rx="16" fill="#ea580c" fill-opacity="0.2" stroke="#ea580c" stroke-opacity="0.4" stroke-width="1" />
+      <text x="-125" y="21" font-family="Tahoma, Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#9a3412" text-anchor="middle" direction="rtl">ورزش و اخبار موتورسواری</text>
+    </g>
+
+    <text x="590" y="85" font-family="Tahoma, Segoe UI, sans-serif" font-size="52" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">موتو جی‌پی</text>
+    <text x="590" y="130" font-family="Tahoma, Segoe UI, sans-serif" font-size="20" font-weight="normal" fill="#334155" text-anchor="end" direction="rtl">تقویم مسابقات، جدول امتیازات و نتایج گرندپری موتورسواری MotoGP به فارسی</text>
+
+    <!-- 4 Features -->
+    <g transform="translate(590, 160)">
+      <g transform="translate(0, 25)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#ea580c" fill-opacity="1" stroke="#fb923c" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">شمارش معکوس تا مسابقه بعدی</text>
+      </g>
+
+      <g transform="translate(0, 85)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#ea580c" fill-opacity="1" stroke="#fb923c" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">تقویم کامل فصل و وضعیت مسابقات</text>
+      </g>
+
+      <g transform="translate(0, 145)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#ea580c" fill-opacity="1" stroke="#fb923c" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">جدول امتیازات رانندگان و تیم‌ها</text>
+      </g>
+
+      <g transform="translate(0, 205)">
+        <rect x="-590" y="-18" width="590" height="48" rx="14" fill="url(#hCardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1" />
+        <circle cx="-25" cy="6" r="13" fill="#ea580c" fill-opacity="1" stroke="#fb923c" stroke-width="1.8" />
+        <path d="M-30 5 L-27 8 L-21 2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="-50" y="12" font-family="Tahoma, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">نتایج کامل هر مسابقه و گرید شروع</text>
+      </g>
+    </g>
+
+    <text x="590" y="495" font-family="Tahoma, Segoe UI, sans-serif" font-size="16" font-weight="normal" fill="#64748b" text-anchor="end" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | mhkarami97.ir</text>
+  </g>
+</svg>

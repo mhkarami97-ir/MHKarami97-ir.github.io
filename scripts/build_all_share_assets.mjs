@@ -29,7 +29,15 @@ function getBadgeWidth(text, fontSize, minWidth, padding) {
 // 1. SQUARE BANNER (1080x1080)
 function generateSquareSvg(app) {
   const iconBase64 = getBase64Image(app.iconPath);
-  const { name, slogan, category, features, primaryColor, secondaryColor, accentColor } = app;
+  const {
+    name,
+    slogan,
+    category,
+    features,
+    primaryColor,
+    secondaryColor,
+    accentColor,
+  } = app;
   const categoryBadgeWidth = getBadgeWidth(category, 18, 280, 56);
 
   return `<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
@@ -168,7 +176,15 @@ function generateSquareSvg(app) {
 // 2. HORIZONTAL BANNER (1200x630)
 function generateHorizontalSvg(app) {
   const iconBase64 = getBase64Image(app.iconPath);
-  const { name, slogan, category, features, primaryColor, secondaryColor, accentColor } = app;
+  const {
+    name,
+    slogan,
+    category,
+    features,
+    primaryColor,
+    secondaryColor,
+    accentColor,
+  } = app;
   const categoryBadgeWidth = getBadgeWidth(category, 15, 180, 44);
 
   return `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
@@ -300,7 +316,15 @@ function generateHorizontalSvg(app) {
 // 3. STORY BANNER (1080x1920)
 function generateStorySvg(app) {
   const iconBase64 = getBase64Image(app.iconPath);
-  const { name, slogan, category, features, primaryColor, secondaryColor, accentColor } = app;
+  const {
+    name,
+    slogan,
+    category,
+    features,
+    primaryColor,
+    secondaryColor,
+    accentColor,
+  } = app;
   const categoryBadgeWidth = getBadgeWidth(category, 20, 320, 64);
 
   return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
@@ -433,8 +457,17 @@ function generateStorySvg(app) {
 
 // 4. CAPTIONS GENERATOR
 function generateCaptions(app) {
-  const { name, slogan, category, description, features, bazaarLink, webLink, hashtags } = app;
-  
+  const {
+    name,
+    slogan,
+    category,
+    description,
+    features,
+    bazaarLink,
+    webLink,
+    hashtags,
+  } = app;
+
   const tagsStr = hashtags.join(' ');
   const webLinkSection = webLink ? `🌐 **نسخه وب:**\n${webLink}\n\n` : '';
   const webLinkInsta = webLink ? `🌐 نسخه وب: ${webLink}\n` : '';
@@ -509,8 +542,82 @@ ${telegramText}
 \`\`\`
 `,
     instaText,
-    telegramText
+    telegramText,
   };
+}
+
+// LIGHT THEME VARIANT
+function toLightSvg(svg, app) {
+  const { primaryColor, secondaryColor, accentColor } = app;
+  const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const textAccentFill = new RegExp(
+    `(<text[^>]*fill=")${escapeRegex(accentColor)}(")`,
+    'g',
+  );
+  const titleFill = new RegExp(
+    `(<text[^>]*fill=")#ffffff("[^>]*>${escapeRegex(app.name)}</text>)`,
+    'g',
+  );
+
+  return svg
+    .replace(/stop-color="#080c14"/g, 'stop-color="#f8fafc"')
+    .replace(/stop-color="#0f172a"/g, 'stop-color="#eef2ff"')
+    .replace(/stop-color="#05080e"/g, 'stop-color="#f1f5f9"')
+    .replace(/flood-opacity="0\.7"/g, 'flood-opacity="0.18"')
+    .replace(/flood-opacity="0\.8"/g, 'flood-opacity="0.2"')
+    .replace(/stop-opacity="0\.38"/g, 'stop-opacity="0.16"')
+    .replace(/stop-opacity="0\.45"/g, 'stop-opacity="0.18"')
+    .replace(/stop-opacity="0\.22"/g, 'stop-opacity="0.12"')
+    .replace(/stop-opacity="0\.3"/g, 'stop-opacity="0.14"')
+    .replace(/stop-opacity="0\.25"/g, 'stop-opacity="0.12"')
+    .replace(
+      /<g opacity="0\.04" stroke="#ffffff"/g,
+      '<g opacity="0.05" stroke="#0f172a"',
+    )
+    .replace(
+      /stroke="#ffffff" stroke-opacity="0\.09"/g,
+      'stroke="#0f172a" stroke-opacity="0.1"',
+    )
+    .replace(
+      /stop-color="#ffffff" stop-opacity="0\.07"/g,
+      'stop-color="#ffffff" stop-opacity="0.9"',
+    )
+    .replace(
+      /stop-color="#ffffff" stop-opacity="0\.08"/g,
+      'stop-color="#ffffff" stop-opacity="0.9"',
+    )
+    .replace(
+      /stop-color="#ffffff" stop-opacity="0\.02"/g,
+      'stop-color="#ffffff" stop-opacity="0.6"',
+    )
+    .replace(
+      /fill="#ffffff" fill-opacity="0\.07"/g,
+      'fill="#ffffff" fill-opacity="0.85"',
+    )
+    .replace(
+      /fill="#ffffff" fill-opacity="0\.08"/g,
+      'fill="#ffffff" fill-opacity="0.85"',
+    )
+    .replace(
+      /stroke="#ffffff" stroke-opacity="0\.1"/g,
+      'stroke="#0f172a" stroke-opacity="0.1"',
+    )
+    .replace(
+      /stroke="#ffffff" stroke-opacity="0\.08"/g,
+      'stroke="#0f172a" stroke-opacity="0.1"',
+    )
+    .replace(
+      new RegExp(
+        `fill="${escapeRegex(primaryColor)}" fill-opacity="0\\.3"`,
+        'g',
+      ),
+      `fill="${primaryColor}" fill-opacity="1"`,
+    )
+    .replace(/fill="#f8fafc"/g, 'fill="#0f172a"')
+    .replace(/fill="#cbd5e1"/g, 'fill="#334155"')
+    .replace(/fill="#94a3b8"/g, 'fill="#64748b"')
+    .replace(textAccentFill, `$1${secondaryColor}$2`)
+    .replace(titleFill, '$1#0f172a$2');
 }
 
 // MAIN BUILDER
@@ -524,8 +631,8 @@ console.log(`Starting generation for ${appsData.length} applications...`);
 const resvgOpts = {
   font: {
     loadSystemFonts: true,
-    defaultFontFamily: 'Tahoma'
-  }
+    defaultFontFamily: 'Tahoma',
+  },
 };
 
 const catalog = [];
@@ -536,30 +643,36 @@ for (const app of appsData) {
     fs.mkdirSync(appDir, { recursive: true });
   }
 
-  console.log(`[${app.id}/${appsData.length}] Generating assets for ${app.name} (${app.slug})...`);
+  console.log(
+    `[${app.id}/${appsData.length}] Generating assets for ${app.name} (${app.slug})...`,
+  );
 
-  // 1. Square
-  const squareSvg = generateSquareSvg(app);
-  fs.writeFileSync(path.join(appDir, 'banner-square.svg'), squareSvg, 'utf8');
-  const squarePng = new Resvg(squareSvg, resvgOpts).render().asPng();
-  fs.writeFileSync(path.join(appDir, 'banner-square.png'), squarePng);
+  const bannerKinds = [
+    ['square', generateSquareSvg],
+    ['horizontal', generateHorizontalSvg],
+    ['story', generateStorySvg],
+  ];
 
-  // 2. Horizontal
-  const horizontalSvg = generateHorizontalSvg(app);
-  fs.writeFileSync(path.join(appDir, 'banner-horizontal.svg'), horizontalSvg, 'utf8');
-  const horizontalPng = new Resvg(horizontalSvg, resvgOpts).render().asPng();
-  fs.writeFileSync(path.join(appDir, 'banner-horizontal.png'), horizontalPng);
-
-  // 3. Story
-  const storySvg = generateStorySvg(app);
-  fs.writeFileSync(path.join(appDir, 'banner-story.svg'), storySvg, 'utf8');
-  const storyPng = new Resvg(storySvg, resvgOpts).render().asPng();
-  fs.writeFileSync(path.join(appDir, 'banner-story.png'), storyPng);
+  for (const [kind, generator] of bannerKinds) {
+    for (const theme of ['dark', 'light']) {
+      const svg = generator(app);
+      const themedSvg = theme === 'light' ? toLightSvg(svg, app) : svg;
+      const suffix = theme === 'light' ? '-light' : '';
+      const baseName = `banner-${kind}${suffix}`;
+      fs.writeFileSync(path.join(appDir, `${baseName}.svg`), themedSvg, 'utf8');
+      const png = new Resvg(themedSvg, resvgOpts).render().asPng();
+      fs.writeFileSync(path.join(appDir, `${baseName}.png`), png);
+    }
+  }
 
   // 4. Captions
   const { markdown, instaText, telegramText } = generateCaptions(app);
   fs.writeFileSync(path.join(appDir, 'captions.md'), markdown, 'utf8');
-  fs.writeFileSync(path.join(appDir, 'captions.txt'), `=== متن اینستاگرام ===\n\n${instaText}\n\n====================\n\n=== متن تلگرام ===\n\n${telegramText}\n`, 'utf8');
+  fs.writeFileSync(
+    path.join(appDir, 'captions.txt'),
+    `=== متن اینستاگرام ===\n\n${instaText}\n\n====================\n\n=== متن تلگرام ===\n\n${telegramText}\n`,
+    'utf8',
+  );
 
   catalog.push({
     id: app.id,
@@ -573,26 +686,26 @@ for (const app of appsData) {
     primaryColor: app.primaryColor,
     accentColor: app.accentColor,
     instaText,
-    telegramText
+    telegramText,
   });
 }
 
 // 5. Generate README.md
 let readmeContent = `# گنجینه بنرها و متون تبلیغاتی اپلیکیشن‌های موبایل (محمد حسین کرمی)
 
-این پوشه شامل بنرهای باکیفیت و حرفه‌ای (در ۳ فرمت **مربعی**، **افقی** و **عمودی/استوری**) به همراه متن‌های استاندارد و آماده برای انتشار در **اینستاگرام** و **تلگرام** برای تمامی ۳۳ اپلیکیشن موبایل موجود در وب‌سایت است.
+این پوشه شامل بنرهای باکیفیت و حرفه‌ای (در ۳ فرمت **مربعی**، **افقی** و **عمودی/استوری**، هر کدام در دو نسخه‌ی **تیره** و **روشن**) به همراه متن‌های استاندارد و آماده برای انتشار در **اینستاگرام** و **تلگرام** برای تمامی ${appsData.length} اپلیکیشن موبایل موجود در وب‌سایت است.
 
 ---
 
 ## 🎨 فرمت‌های بنر تولید شده برای هر اپلیکیشن:
-1. **بنر مربعی (\`banner-square.png\` & \`.svg\`):** ابعاد 1080×1080 پیکسل — مناسب پست‌های اسلایدی و تکی اینستاگرام و بنرهای مربعی تلگرام.
-2. **بنر افقی (\`banner-horizontal.png\` & \`.svg\`):** ابعاد 1200×630 پیکسل — مناسب پست‌های کانال تلگرام، پیش‌نمایش لینک‌ها و بنرهای افقی وب.
-3. **بنر استوری (\`banner-story.png\` & \`.svg\`):** ابعاد 1080×1920 پیکسل (9:16) — مناسب استوری اینستاگرام و استوری تلگرام با استیکر لینک کافه بازار.
+1. **بنر مربعی (\`banner-square.png\` & \`.svg\`):** ابعاد 1080×1080 پیکسل — مناسب پست‌های اسلایدی و تکی اینستاگرام و بنرهای مربعی تلگرام (نسخه روشن: \`banner-square-light.png\` & \`.svg\`).
+2. **بنر افقی (\`banner-horizontal.png\` & \`.svg\`):** ابعاد 1200×630 پیکسل — مناسب پست‌های کانال تلگرام، پیش‌نمایش لینک‌ها و بنرهای افقی وب (نسخه روشن: \`banner-horizontal-light.png\` & \`.svg\`).
+3. **بنر استوری (\`banner-story.png\` & \`.svg\`):** ابعاد 1080×1920 پیکسل (9:16) — مناسب استوری اینستاگرام و استوری تلگرام با استیکر لینک کافه بازار (نسخه روشن: \`banner-story-light.png\` & \`.svg\`).
 4. **متن‌های تبلیغاتی (\`captions.md\` & \`captions.txt\`):** شامل متن اختصاصی اینستاگرام (با هوک، هشتگ‌ها، ایموجی‌ها) و تلگرام (فرمت مارک‌داون تمیز).
 
 ---
 
-## 📱 فهرست تمامی اپلیکیشن‌ها (۳۳ اپلیکیشن):
+## 📱 فهرست تمامی اپلیکیشن‌ها (${appsData.length} اپلیکیشن):
 
 | # | نام اپلیکیشن | دسته‌بندی | شعار | پوشه اختصاصی | لینک کافه بازار |
 |---|---|---|---|---|---|
@@ -680,7 +793,7 @@ const indexHtml = `<!DOCTYPE html>
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
         </div>
-        <span id="appCount" class="text-xs bg-violet-500/20 text-violet-300 border border-violet-500/30 px-3 py-2 rounded-xl whitespace-nowrap font-medium">۳۳ اپلیکیشن</span>
+        <span id="appCount" class="text-xs bg-violet-500/20 text-violet-300 border border-violet-500/30 px-3 py-2 rounded-xl whitespace-nowrap font-medium">${appsData.length} اپلیکیشن</span>
       </div>
     </div>
   </header>
@@ -688,7 +801,7 @@ const indexHtml = `<!DOCTYPE html>
   <!-- Main Hero -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
     <div class="glass-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-violet-900/30 via-slate-900/50 to-sky-900/20">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">🚀 دارایی‌های سوشال مدیا برای ۳۳ اپلیکیشن</h2>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">🚀 دارایی‌های سوشال مدیا برای ${appsData.length} اپلیکیشن</h2>
       <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
         برای هر اپلیکیشن ۳ سایز بنر باکیفیت بالا (<strong>مربعی ۱۰۸۰×۱۰۸۰</strong>، <strong>افقی ۱۲۰۰×۶۳۰</strong>، و <strong>استوری ۱۰۸۰×۱۹۲۰</strong>) 
         همراه با متون آماده معرفی برای اینستاگرام و تلگرام ایجاد شده است. با یک کلیک می‌توانید متن‌ها را کپی و بنرها را دانلود کنید.
@@ -798,6 +911,33 @@ const indexHtml = `<!DOCTYPE html>
                 <span class="text-[11px] text-slate-400 mt-1 block">استوری (9:16)</span>
               </div>
             </div>
+
+            <!-- Light Banner Previews Row -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <div class="text-center group cursor-pointer" onclick="openModal('/share/\${app.slug}/banner-square-light.png', '\${app.name} - بنر مربعی روشن')">
+                <div class="aspect-square rounded-xl bg-slate-200 border border-white/10 overflow-hidden relative group-hover:border-violet-500 transition">
+                  <img src="/share/\${app.slug}/banner-square-light.png" alt="Square light" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition text-xs text-white">مشاهده</div>
+                </div>
+                <span class="text-[11px] text-slate-400 mt-1 block">مربعی روشن</span>
+              </div>
+
+              <div class="text-center group cursor-pointer" onclick="openModal('/share/\${app.slug}/banner-horizontal-light.png', '\${app.name} - بنر افقی روشن')">
+                <div class="aspect-square rounded-xl bg-slate-200 border border-white/10 overflow-hidden relative group-hover:border-violet-500 transition">
+                  <img src="/share/\${app.slug}/banner-horizontal-light.png" alt="Horizontal light" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition text-xs text-white">مشاهده</div>
+                </div>
+                <span class="text-[11px] text-slate-400 mt-1 block">افقی روشن</span>
+              </div>
+
+              <div class="text-center group cursor-pointer" onclick="openModal('/share/\${app.slug}/banner-story-light.png', '\${app.name} - بنر استوری روشن')">
+                <div class="aspect-square rounded-xl bg-slate-200 border border-white/10 overflow-hidden relative group-hover:border-violet-500 transition">
+                  <img src="/share/\${app.slug}/banner-story-light.png" alt="Story light" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition text-xs text-white">مشاهده</div>
+                </div>
+                <span class="text-[11px] text-slate-400 mt-1 block">استوری روشن</span>
+              </div>
+            </div>
           </div>
 
           <!-- Bottom Action Buttons -->
@@ -824,6 +964,12 @@ const indexHtml = `<!DOCTYPE html>
                 <a href="/share/\${app.slug}/banner-horizontal.png" download="\${app.name}-horizontal.png" class="hover:text-violet-400 hover:underline">افقی</a>
                 <span>•</span>
                 <a href="/share/\${app.slug}/banner-story.png" download="\${app.name}-story.png" class="hover:text-violet-400 hover:underline">استوری</a>
+                <span>•</span>
+                <a href="/share/\${app.slug}/banner-square-light.png" download="\${app.name}-square-light.png" class="hover:text-violet-400 hover:underline">مربعی روشن</a>
+                <span>•</span>
+                <a href="/share/\${app.slug}/banner-horizontal-light.png" download="\${app.name}-horizontal-light.png" class="hover:text-violet-400 hover:underline">افقی روشن</a>
+                <span>•</span>
+                <a href="/share/\${app.slug}/banner-story-light.png" download="\${app.name}-story-light.png" class="hover:text-violet-400 hover:underline">استوری روشن</a>
               </div>
             </div>
           </div>
@@ -906,4 +1052,6 @@ const indexHtml = `<!DOCTYPE html>
 fs.writeFileSync(path.join(shareDir, 'index.html'), indexHtml, 'utf8');
 
 console.log('✅ ALL ASSETS GENERATED SUCCESSFULLY!');
-console.log(`Generated banners and captions for ${catalog.length} apps in public/share/`);
+console.log(
+  `Generated banners and captions for ${catalog.length} apps in public/share/`,
+);

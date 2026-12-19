@@ -1,12 +1,15 @@
 export type ShareBannerId = 'horizontal' | 'square' | 'story';
+export type ShareBannerTheme = 'dark' | 'light';
 
 export interface ShareBanner {
   id: ShareBannerId;
+  theme: ShareBannerTheme;
   src: string;
   fileName: string;
   width: number;
   height: number;
   labelKey: string;
+  themeLabelKey: string;
 }
 
 const SHARE_BANNER_SLUGS: Record<string, string> = {
@@ -62,6 +65,15 @@ const SHARE_BANNER_SPECS: Array<{
   { id: 'story', width: 1080, height: 1920, labelKey: 'product.bannerStory' },
 ];
 
+const SHARE_BANNER_THEMES: Array<{
+  theme: ShareBannerTheme;
+  suffix: string;
+  labelKey: string;
+}> = [
+  { theme: 'dark', suffix: '', labelKey: 'product.bannerDark' },
+  { theme: 'light', suffix: '-light', labelKey: 'product.bannerLight' },
+];
+
 export function getShareBannerSlug(productId: string): string | undefined {
   return SHARE_BANNER_SLUGS[productId];
 }
@@ -70,9 +82,13 @@ export function getShareBanners(productId: string): ShareBanner[] {
   const slug = SHARE_BANNER_SLUGS[productId];
   if (!slug) return [];
 
-  return SHARE_BANNER_SPECS.map((spec) => ({
-    ...spec,
-    src: `/share/${slug}/banner-${spec.id}.png`,
-    fileName: `${slug}-banner-${spec.id}.png`,
-  }));
+  return SHARE_BANNER_THEMES.flatMap(({ theme, suffix, labelKey }) =>
+    SHARE_BANNER_SPECS.map((spec) => ({
+      ...spec,
+      theme,
+      src: `/share/${slug}/banner-${spec.id}${suffix}.png`,
+      fileName: `${slug}-banner-${spec.id}${suffix}.png`,
+      themeLabelKey: labelKey,
+    })),
+  );
 }

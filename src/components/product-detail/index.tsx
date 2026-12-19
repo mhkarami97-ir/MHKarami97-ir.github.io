@@ -755,26 +755,42 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {shareBanners.map((banner, idx) => (
                   <button
-                    key={banner.id}
+                    key={`${banner.id}-${banner.theme}`}
                     type="button"
                     onClick={() => setActiveBannerIndex(idx)}
                     className="group text-start rounded-2xl border border-base-300/60 bg-base-200/40 hover:border-primary/40 hover:bg-base-200/80 p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     title={t('product.bannerOpen')}
                   >
-                    <div className="h-44 sm:h-52 rounded-xl overflow-hidden bg-base-200 border border-base-300/60 flex items-center justify-center p-2">
+                    <div
+                      className={`h-44 sm:h-52 rounded-xl overflow-hidden border border-base-300/60 flex items-center justify-center p-2 ${
+                        banner.theme === 'light'
+                          ? 'bg-slate-200'
+                          : 'bg-base-200'
+                      }`}
+                    >
                       <img
                         src={banner.src}
                         alt={t('product.bannerAlt', {
                           name: product.name,
                           size: t(banner.labelKey),
+                          theme: t(banner.themeLabelKey),
                         })}
                         className="max-w-full max-h-full object-contain rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                     </div>
                     <div className="mt-3 flex items-center justify-between gap-2 px-1">
-                      <span className="text-sm font-semibold text-base-content">
+                      <span className="text-sm font-semibold text-base-content flex items-center gap-1.5">
                         {t(banner.labelKey)}
+                        <span
+                          className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md ${
+                            banner.theme === 'light'
+                              ? 'bg-amber-100 text-amber-800'
+                              : 'bg-slate-800 text-slate-200'
+                          }`}
+                        >
+                          {t(banner.themeLabelKey)}
+                        </span>
                       </span>
                       <span
                         className="text-[11px] font-mono text-base-content/50"
@@ -1088,7 +1104,8 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   {activeBannerIndex + 1} / {shareBanners.length}
                 </span>
                 <span className="text-xs sm:text-sm font-semibold opacity-90 truncate">
-                  {product.name} — {t(shareBanners[activeBannerIndex].labelKey)}
+                  {product.name} — {t(shareBanners[activeBannerIndex].labelKey)}{' '}
+                  ({t(shareBanners[activeBannerIndex].themeLabelKey)})
                 </span>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
@@ -1123,6 +1140,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 alt={t('product.bannerAlt', {
                   name: product.name,
                   size: t(shareBanners[activeBannerIndex].labelKey),
+                  theme: t(shareBanners[activeBannerIndex].themeLabelKey),
                 })}
                 className="max-h-[78vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl select-none"
               />

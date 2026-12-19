@@ -1,0 +1,131 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="50%" stop-color="#eef2ff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+
+    <radialGradient id="glowTop" cx="50%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glowBottom" cx="50%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#fcd34d" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6" />
+    </linearGradient>
+
+    <filter id="iconGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="28" flood-color="#f59e0b" flood-opacity="0.5" />
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.18" />
+    </filter>
+
+    <clipPath id="iconClip">
+      <rect x="0" y="0" width="180" height="180" rx="42" ry="42" />
+    </clipPath>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bgGrad)" />
+  <rect width="1080" height="1080" fill="url(#glowTop)" />
+  <rect width="1080" height="1080" fill="url(#glowBottom)" />
+
+  <g opacity="0.05" stroke="#0f172a" stroke-width="1.2">
+    <line x1="180" y1="0" x2="180" y2="1080" />
+    <line x1="360" y1="0" x2="360" y2="1080" />
+    <line x1="540" y1="0" x2="540" y2="1080" />
+    <line x1="720" y1="0" x2="720" y2="1080" />
+    <line x1="900" y1="0" x2="900" y2="1080" />
+    <line x1="0" y1="180" x2="1080" y2="180" />
+    <line x1="0" y1="360" x2="1080" y2="360" />
+    <line x1="0" y1="540" x2="1080" y2="540" />
+    <line x1="0" y1="720" x2="1080" y2="720" />
+    <line x1="0" y1="900" x2="1080" y2="900" />
+  </g>
+
+  <rect x="36" y="36" width="1008" height="1008" rx="36" fill="none" stroke="#0f172a" stroke-opacity="0.1" stroke-width="2" />
+
+  <!-- Top Badge -->
+  <g transform="translate(540, 85)">
+    <rect x="-170" y="-22" width="340" height="44" rx="22" fill="#ffffff" fill-opacity="0.85" stroke="#fcd34d" stroke-opacity="0.3" stroke-width="1.5" />
+    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#b45309" text-anchor="middle" direction="rtl">📱 نسخه اندروید | کافه بازار</text>
+  </g>
+
+  <!-- App Icon -->
+  <g transform="translate(450, 135)" filter="url(#iconGlow)">
+    <rect x="-4" y="-4" width="188" height="188" rx="46" fill="none" stroke="#fcd34d" stroke-opacity="0.7" stroke-width="3" />
+    <g clip-path="url(#iconClip)">
+      <image href="data:image/png;base64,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" width="180" height="180" preserveAspectRatio="xMidYMid slice" />
+    </g>
+  </g>
+
+  <!-- App Title -->
+  <text x="540" y="375" font-family="Tahoma, Segoe UI, sans-serif" font-size="54" font-weight="bold" fill="#0f172a" text-anchor="middle" direction="rtl">تقویم شمسی</text>
+  
+  <!-- Category Badge -->
+  <g transform="translate(540, 420)">
+    <rect x="-146" y="-18" width="292" height="36" rx="18" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1" />
+    <text x="0" y="7" font-family="Tahoma, Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#b45309" text-anchor="middle" direction="rtl">تقویم، زمان و مناسبت‌ها</text>
+  </g>
+
+  <!-- Slogan -->
+  <text x="540" y="485" font-family="Tahoma, Segoe UI, sans-serif" font-size="22" font-weight="normal" fill="#334155" text-anchor="middle" direction="rtl">تقویم شمسی هوشمند با مناسبت‌ها، اوقات شرعی، تبدیل تاریخ و محاسبه‌ی سن</text>
+
+  <!-- 4 Feature Cards (Stacked Vertically, 800px width - zero overflow, perfect fit) -->
+  <g transform="translate(140, 520)">
+    <!-- Feature 1 -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#f59e0b" fill-opacity="1" stroke="#fcd34d" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">نمایش هم‌زمان تاریخ شمسی، میلادی و قمری</text>
+    </g>
+
+    <!-- Feature 2 -->
+    <g transform="translate(0, 78)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#f59e0b" fill-opacity="1" stroke="#fcd34d" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">مناسبت‌ها و تعطیلات رسمی، مذهبی و جهانی</text>
+    </g>
+
+    <!-- Feature 3 -->
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#f59e0b" fill-opacity="1" stroke="#fcd34d" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">تبدیل تاریخ بین سه تقویم</text>
+    </g>
+
+    <!-- Feature 4 -->
+    <g transform="translate(0, 234)">
+      <rect x="0" y="0" width="800" height="66" rx="18" fill="url(#cardGrad)" stroke="#0f172a" stroke-opacity="0.1" stroke-width="1.2" />
+      <circle cx="760" cy="33" r="15" fill="#f59e0b" fill-opacity="1" stroke="#fcd34d" stroke-width="2" />
+      <path d="M755 32 L759 36 L766 29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="730" y="40" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="end" direction="rtl">محاسبه اوقات شرعی و سن و شمارش معکوس تولد</text>
+    </g>
+  </g>
+
+  <!-- CTA Download Button -->
+  <g transform="translate(540, 895)">
+    <rect x="-240" y="-36" width="480" height="72" rx="36" fill="url(#primaryGrad)" />
+    <g transform="translate(160, 0)">
+      <circle cx="0" cy="0" r="18" fill="#ffffff" fill-opacity="0.25" />
+      <path d="M-6 -4 L0 2 L6 -4 M0 -6 L0 2 M-8 6 L8 6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="-15" y="8" font-family="Tahoma, Segoe UI, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle" direction="rtl">دانلود از کافه بازار</text>
+  </g>
+
+  <!-- Author tag -->
+  <text x="540" y="995" font-family="Tahoma, Segoe UI, sans-serif" font-size="19" font-weight="normal" fill="#64748b" text-anchor="middle" direction="rtl">توسعه داده شده توسط محمد حسین کرمی | @mhkarami97</text>
+</svg>
