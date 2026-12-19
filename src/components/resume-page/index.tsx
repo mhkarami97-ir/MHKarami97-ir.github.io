@@ -4,6 +4,7 @@ import {
   FaArrowRight,
   FaBriefcase,
   FaCode,
+  FaDownload,
   FaEnvelope,
   FaGithub,
   FaGlobe,
@@ -33,7 +34,32 @@ const EXPERIENCE_HIGHLIGHT_KEYS: Record<string, string> = {
   'Senior Software Engineer': 'resume.highlight.senior',
   'Team Lead': 'resume.highlight.lead',
   'Backend Developer': 'resume.highlight.backend',
-  FullStack: 'resume.highlight.fullstack',
+  'Full-Stack Developer': 'resume.highlight.fullstack',
+};
+
+const POSITION_KEYS: Record<string, string> = {
+  'Senior Software Engineer': 'resume.position.senior',
+  'Team Lead': 'resume.position.lead',
+  'Backend Developer': 'resume.position.backend',
+  'Full-Stack Developer': 'resume.position.fullstack',
+};
+
+const COMPANY_KEYS: Record<string, string> = {
+  Freelance: 'resume.company.freelance',
+};
+
+const SKILL_GROUP_DEFS: Array<{ key: string; match: string[] }> = [
+  { key: 'resume.skillGroup.backend', match: ['.NET / C#', 'SQL'] },
+  {
+    key: 'resume.skillGroup.frontend',
+    match: ['Angular', 'Vue.js', 'JavaScript'],
+  },
+  { key: 'resume.skillGroup.devops', match: ['Docker', 'Git'] },
+  { key: 'resume.skillGroup.soft', match: ['Leadership'] },
+];
+
+const SKILL_LABEL_KEYS: Record<string, string> = {
+  Leadership: 'resume.skill.leadership',
 };
 
 const DEGREE_KEYS: Record<string, string> = {
@@ -63,6 +89,34 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
 
   const formatNumber = (value: number): string =>
     new Intl.NumberFormat(language === 'en' ? 'en-US' : 'fa-IR').format(value);
+
+  const startYears = experiences
+    .map((experience) => Number(experience.from))
+    .filter((year) => Number.isFinite(year) && year > 0);
+  const yearsOfExperience =
+    startYears.length > 0
+      ? Math.max(1, new Date().getFullYear() - Math.min(...startYears))
+      : 8;
+  const appsCount = config.apps?.items?.length || 0;
+  const packagesCount = config.nuget?.items?.length || 0;
+  const extensionsCount = config.browserExtensions?.items?.length || 0;
+  const softwareCount = config.software?.items?.length || 0;
+
+  const groupedSkillNames = new Set(
+    SKILL_GROUP_DEFS.flatMap((group) => group.match),
+  );
+  const skillGroups = [
+    ...SKILL_GROUP_DEFS.map((group) => ({
+      key: group.key,
+      skills: skills.filter((skill) => group.match.includes(skill)),
+    })),
+    {
+      key: 'resume.skillGroup.other',
+      skills: skills.filter((skill) => !groupedSkillNames.has(skill)),
+    },
+  ].filter((group) => group.skills.length > 0);
+
+  const resumePdfUrl = language === 'en' ? '/resume-en.pdf' : '/resume.pdf';
 
   const formatYear = (value: string): string => {
     if (value === 'Present') return t('resume.present');
@@ -190,6 +244,14 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             property="og:locale:alternate"
             content={language === 'en' ? 'fa_IR' : 'en_US'}
           />
+          <meta property="og:image" content="https://mhkarami97.ir/my.jpg" />
+          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:title" content={t('resume.title')} />
+          <meta
+            name="twitter:description"
+            content={t('resume.ogDescription')}
+          />
+          <meta name="twitter:image" content="https://mhkarami97.ir/my.jpg" />
         </Helmet>
 
         <div className="resume-toolbar no-print">
@@ -205,6 +267,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               }}
             >
               <FaArrowRight
+                aria-hidden="true"
                 className={language === 'en' ? 'rotate-180' : undefined}
               />
               <span>{t('common.back')}</span>
@@ -213,12 +276,20 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             <span className="resume-toolbar-hint">{t('resume.kicker')}</span>
 
             <div className="flex items-center gap-2">
+              <a
+                href={resumePdfUrl}
+                download
+                className="resume-btn resume-btn--ghost"
+              >
+                <FaDownload aria-hidden="true" />
+                <span>{t('resume.download')}</span>
+              </a>
               <button
                 type="button"
                 className="resume-btn resume-btn--primary"
                 onClick={() => window.print()}
               >
-                <FaPrint />
+                <FaPrint aria-hidden="true" />
                 <span>{t('resume.print')}</span>
               </button>
             </div>
@@ -232,10 +303,20 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               <h1 className="resume-name">{name}</h1>
               <p className="resume-role">
                 {t('resume.role')}
-                <span className="resume-role-dot">·</span>
+                <span className="resume-role-dot" aria-hidden="true">
+                  ·
+                </span>
                 <span dir="ltr">Full-Stack .NET Developer</span>
               </p>
-              <p className="resume-summary">{t('resume.summary')}</p>
+              <p className="resume-summary">
+                {t('resume.summary', {
+                  years: formatNumber(yearsOfExperience),
+                  apps: formatNumber(appsCount),
+                  packages: formatNumber(packagesCount),
+                  extensions: formatNumber(extensionsCount),
+                  software: formatNumber(softwareCount),
+                })}
+              </p>
 
               <ul className="resume-contacts">
                 {contacts.map((contact, index) => (
@@ -250,14 +331,20 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                         }
                         rel="noreferrer"
                       >
-                        <span className="resume-contact-icon">
+                        <span
+                          className="resume-contact-icon"
+                          aria-hidden="true"
+                        >
                           {contact.icon}
                         </span>
                         <span>{contact.label}</span>
                       </a>
                     ) : (
                       <span className="resume-contact-static">
-                        <span className="resume-contact-icon">
+                        <span
+                          className="resume-contact-icon"
+                          aria-hidden="true"
+                        >
                           {contact.icon}
                         </span>
                         <span>{contact.label}</span>
@@ -279,7 +366,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             <main className="resume-main">
               <section className="resume-section">
                 <h2 className="resume-section-title">
-                  <FaBriefcase />
+                  <FaBriefcase aria-hidden="true" />
                   <span>{t('resume.experience')}</span>
                 </h2>
 
@@ -288,6 +375,24 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                     const highlightKey = experience.position
                       ? EXPERIENCE_HIGHLIGHT_KEYS[experience.position]
                       : undefined;
+                    const roleKey = experience.position
+                      ? POSITION_KEYS[experience.position]
+                      : undefined;
+                    const companyKey = experience.company
+                      ? COMPANY_KEYS[experience.company]
+                      : undefined;
+                    const roleLabel = roleKey
+                      ? t(roleKey)
+                      : experience.position;
+                    const companyLabel = companyKey
+                      ? t(companyKey)
+                      : experience.company;
+                    const highlightItems = highlightKey
+                      ? t(highlightKey)
+                          .split('\n')
+                          .map((item) => item.trim())
+                          .filter(Boolean)
+                      : [];
 
                     return (
                       <div
@@ -297,7 +402,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                         <div className="resume-experience-head">
                           <div>
                             <h3 className="resume-experience-role">
-                              {experience.position}
+                              {roleLabel}
                             </h3>
                             <p className="resume-experience-company">
                               {experience.companyLink ? (
@@ -306,10 +411,10 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                                   target="_blank"
                                   rel="noreferrer"
                                 >
-                                  {experience.company}
+                                  {companyLabel}
                                 </a>
                               ) : (
-                                experience.company
+                                companyLabel
                               )}
                             </p>
                           </div>
@@ -319,10 +424,12 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                           </span>
                         </div>
 
-                        {highlightKey && (
-                          <p className="resume-experience-desc">
-                            {t(highlightKey)}
-                          </p>
+                        {highlightItems.length > 0 && (
+                          <ul className="resume-experience-list">
+                            {highlightItems.map((item, itemIndex) => (
+                              <li key={itemIndex}>{item}</li>
+                            ))}
+                          </ul>
                         )}
                       </div>
                     );
@@ -332,7 +439,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
 
               <section className="resume-section">
                 <h2 className="resume-section-title">
-                  <FaGraduationCap />
+                  <FaGraduationCap aria-hidden="true" />
                   <span>{t('resume.education')}</span>
                 </h2>
 
@@ -349,7 +456,12 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                             : education.degree}
                           {education.institution && (
                             <>
-                              <span className="resume-inline-dot">·</span>
+                              <span
+                                className="resume-inline-dot"
+                                aria-hidden="true"
+                              >
+                                ·
+                              </span>
                               {FIELD_KEYS[education.institution]
                                 ? t(FIELD_KEYS[education.institution])
                                 : education.institution}
@@ -370,22 +482,33 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             <aside className="resume-aside">
               <section className="resume-section">
                 <h2 className="resume-section-title">
-                  <FaCode />
+                  <FaCode aria-hidden="true" />
                   <span>{t('resume.skills')}</span>
                 </h2>
 
-                <div className="resume-tags">
-                  {skills.map((skill) => (
-                    <span className="resume-tag" key={skill}>
-                      {skill}
-                    </span>
+                <div className="resume-skill-groups">
+                  {skillGroups.map((group) => (
+                    <div className="resume-skill-group" key={group.key}>
+                      <span className="resume-skill-group-title">
+                        {t(group.key)}
+                      </span>
+                      <div className="resume-tags">
+                        {group.skills.map((skill) => (
+                          <span className="resume-tag" key={skill}>
+                            {SKILL_LABEL_KEYS[skill]
+                              ? t(SKILL_LABEL_KEYS[skill])
+                              : skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </section>
 
               <section className="resume-section">
                 <h2 className="resume-section-title">
-                  <FaLanguage />
+                  <FaLanguage aria-hidden="true" />
                   <span>{t('resume.languages')}</span>
                 </h2>
 
@@ -408,7 +531,7 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
               {products.length > 0 && (
                 <section className="resume-section">
                   <h2 className="resume-section-title">
-                    <FaLayerGroup />
+                    <FaLayerGroup aria-hidden="true" />
                     <span>{t('resume.products')}</span>
                   </h2>
 
@@ -437,7 +560,9 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
 
               <section className="resume-section">
                 <h2 className="resume-section-title">
-                  <span className="resume-stat-icon">+</span>
+                  <span className="resume-stat-icon" aria-hidden="true">
+                    +
+                  </span>
                   <span>{t('resume.atAGlance')}</span>
                 </h2>
 

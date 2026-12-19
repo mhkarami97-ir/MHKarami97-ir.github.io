@@ -5,8 +5,8 @@ body.resume-body-host {
 
 .resume-root {
   --resume-ink: #23202d;
-  --resume-muted: #6d687d;
-  --resume-soft: #8b869b;
+  --resume-muted: #5f5a70;
+  --resume-soft: #6d687d;
   --resume-line: #eae7f2;
   --resume-line-strong: #ddd7ec;
   --resume-accent: #6f48ff;
@@ -19,7 +19,8 @@ body.resume-body-host {
   min-height: 100vh;
   box-sizing: border-box;
   padding: 26px 16px 56px;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       circle at 12% 0%,
       rgba(111, 72, 255, 0.1),
       transparent 34rem
@@ -32,7 +33,12 @@ body.resume-body-host {
     #eef0f6;
   color: var(--resume-ink);
   font-family: Vazirmatn, Tahoma, serif;
-  direction: rtl;
+}
+
+.resume-root a:focus-visible,
+.resume-root button:focus-visible {
+  outline: 2px solid var(--resume-accent);
+  outline-offset: 2px;
 }
 
 .resume-root *,
@@ -157,7 +163,7 @@ body.resume-body-host {
   border-radius: 999px;
   background: var(--resume-accent-soft);
   color: var(--resume-accent-ink);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -178,7 +184,7 @@ body.resume-body-host {
   gap: 6px;
   margin: 7px 0 0;
   color: var(--resume-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -191,7 +197,7 @@ body.resume-body-host {
   max-width: 142mm;
   margin: 12px 0 0;
   color: #504b60;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.95;
   text-align: justify;
 }
@@ -215,7 +221,7 @@ body.resume-body-host {
   align-items: center;
   gap: 6px;
   color: var(--resume-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   text-decoration: none;
   transition: color 0.18s ease;
@@ -296,7 +302,7 @@ body.resume-body-host {
   padding: 0 0 7px;
   border-bottom: 1px solid var(--resume-line);
   color: var(--resume-ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.4;
 }
@@ -344,7 +350,7 @@ body.resume-body-host {
 .resume-experience-role {
   margin: 0;
   color: var(--resume-ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.5;
 }
@@ -352,7 +358,7 @@ body.resume-body-host {
 .resume-experience-company {
   margin: 2px 0 0;
   color: var(--resume-accent-ink);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -374,17 +380,24 @@ body.resume-body-host {
   border-radius: 999px;
   background: #faf9fd;
   color: var(--resume-soft);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
 }
 
-.resume-experience-desc {
+.resume-experience-list {
+  display: grid;
+  gap: 2px;
   margin: 5px 0 0;
+  padding-inline-start: 16px;
   color: #615b71;
-  font-size: 10.5px;
-  line-height: 1.85;
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+.resume-experience-list li::marker {
+  color: var(--resume-accent);
 }
 
 .resume-education-list {
@@ -413,6 +426,23 @@ body.resume-body-host {
   font-weight: 800;
 }
 
+.resume-skill-groups {
+  display: grid;
+  gap: 8px;
+}
+
+.resume-skill-group {
+  display: grid;
+  gap: 5px;
+}
+
+.resume-skill-group-title {
+  color: var(--resume-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .resume-tags {
   display: flex;
   flex-wrap: wrap;
@@ -427,7 +457,7 @@ body.resume-body-host {
   border-radius: 999px;
   background: var(--resume-accent-soft);
   color: var(--resume-accent-ink);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -446,13 +476,13 @@ body.resume-body-host {
   justify-content: space-between;
   gap: 10px;
   color: var(--resume-ink);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
 .resume-language-level {
   color: var(--resume-soft);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 500;
 }
 
@@ -487,7 +517,7 @@ body.resume-body-host {
   min-width: 0;
   flex: 1 1 auto;
   overflow-wrap: break-word;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -499,7 +529,7 @@ body.resume-body-host {
   flex-shrink: 0;
   margin-inline-start: auto;
   color: var(--resume-soft);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -534,7 +564,7 @@ body.resume-body-host {
 
 .resume-stat-label {
   color: var(--resume-soft);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -548,7 +578,7 @@ body.resume-body-host {
   padding-top: 10px;
   border-top: 1px solid var(--resume-line);
   color: var(--resume-soft);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 500;
 }
 
@@ -563,6 +593,7 @@ body.resume-body-host {
   }
 
   .resume-toolbar-inner {
+    flex-wrap: wrap;
     gap: 8px;
     padding: 8px;
     border-radius: 14px;
@@ -573,7 +604,7 @@ body.resume-body-host {
   }
 
   .resume-btn {
-    min-height: 38px;
+    min-height: 44px;
     padding: 8px 11px;
     font-size: 11px;
   }
@@ -600,7 +631,7 @@ body.resume-body-host {
   .resume-summary {
     font-size: 11px;
     line-height: 1.9;
-    text-align: right;
+    text-align: start;
   }
 
   .resume-photo {
@@ -615,7 +646,15 @@ body.resume-body-host {
 
   .resume-contacts a,
   .resume-contact-static {
-    font-size: 10px;
+    min-height: 36px;
+    padding: 6px 2px;
+    font-size: 11.5px;
+  }
+
+  .resume-products a {
+    min-height: 40px;
+    align-items: center;
+    padding: 8px 0;
   }
 
   .resume-rule {
@@ -700,7 +739,7 @@ body.resume-body-host {
     max-width: none;
     min-height: 0;
     margin: 0;
-    padding: 11mm 12mm 9mm;
+    padding: 9mm 10mm 8mm;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -714,7 +753,7 @@ body.resume-body-host {
   .resume-kicker {
     margin-bottom: 5px;
     padding: 3px 8px;
-    font-size: 8.5px;
+    font-size: 9px;
   }
 
   .resume-role {
@@ -754,7 +793,7 @@ body.resume-body-host {
   }
 
   .resume-rule {
-    margin: 6mm 0;
+    margin: 4mm 0;
   }
 
   .resume-body {
@@ -763,14 +802,14 @@ body.resume-body-host {
   }
 
   .resume-section {
-    margin-bottom: 5mm;
+    margin-bottom: 4mm;
   }
 
   .resume-section-title {
     gap: 6px;
     margin-bottom: 7px;
     padding-bottom: 5px;
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .resume-section-title svg,
@@ -782,7 +821,7 @@ body.resume-body-host {
   }
 
   .resume-experience {
-    padding: 6px 0 7px;
+    padding: 5px 0 6px;
   }
 
   .resume-experience-role {
@@ -797,13 +836,15 @@ body.resume-body-host {
   .resume-experience-time,
   .resume-education-time {
     padding: 2px 6px;
-    font-size: 8px;
+    font-size: 8.8px;
   }
 
-  .resume-experience-desc {
-    margin-top: 3px;
-    font-size: 8.8px;
-    line-height: 1.75;
+  .resume-experience-list {
+    gap: 1px;
+    margin-top: 2px;
+    padding-inline-start: 13px;
+    font-size: 9.2px;
+    line-height: 1.7;
   }
 
   .resume-education-list {
@@ -814,13 +855,25 @@ body.resume-body-host {
     font-size: 10px;
   }
 
+  .resume-skill-groups {
+    gap: 5px;
+  }
+
+  .resume-skill-group {
+    gap: 3px;
+  }
+
+  .resume-skill-group-title {
+    font-size: 8.8px;
+  }
+
   .resume-tags {
     gap: 4px;
   }
 
   .resume-tag {
     padding: 3px 7px;
-    font-size: 8.6px;
+    font-size: 9px;
   }
 
   .resume-languages {
@@ -832,7 +885,7 @@ body.resume-body-host {
   }
 
   .resume-language-level {
-    font-size: 8px;
+    font-size: 8.8px;
   }
 
   .resume-products a {
@@ -840,11 +893,11 @@ body.resume-body-host {
   }
 
   .resume-product-name {
-    font-size: 8.8px;
+    font-size: 9.2px;
   }
 
   .resume-product-meta {
-    font-size: 7.2px;
+    font-size: 8.2px;
   }
 
   .resume-stats {
@@ -861,13 +914,13 @@ body.resume-body-host {
   }
 
   .resume-stat-label {
-    font-size: 7.2px;
+    font-size: 8.2px;
   }
 
   .resume-footer {
-    margin-top: 5mm;
+    margin-top: 3.5mm;
     padding-top: 6px;
-    font-size: 7.8px;
+    font-size: 8.2px;
   }
 
   .resume-section,

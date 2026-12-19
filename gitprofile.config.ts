@@ -512,13 +512,13 @@ const CONFIG = {
     shortLink: 's.mhkarami97.ir',
   },
   resume: {
-    fileUrl: '',
+    fileUrl: '/resume.pdf',
   },
   skills: [
-    'NET/CSharp',
+    '.NET / C#',
     'SQL',
     'Angular',
-    'VueJs',
+    'Vue.js',
     'JavaScript',
     'Docker',
     'Git',
@@ -526,8 +526,8 @@ const CONFIG = {
   ],
   experiences: [
     {
-      company: 'FreeLancer',
-      position: 'FullStack',
+      company: 'Freelance',
+      position: 'Full-Stack Developer',
       from: '2018',
       to: '2020',
       companyLink: 'https://mhkarami97.ir',
