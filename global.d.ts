@@ -371,6 +371,14 @@ interface Experience {
   companyLink?: string;
 }
 
+interface WorkProject {
+  name: string;
+  company?: string;
+  companyLink?: string;
+  from: string;
+  to: string;
+}
+
 interface Certification {
   body?: string;
   name?: string;
@@ -546,6 +554,11 @@ interface Config {
    * Experience list
    */
   experiences?: Array<Experience>;
+
+  /**
+   * Key work projects, shown on the resume page
+   */
+  workProjects?: Array<WorkProject>;
 
   /**
    * Certifications list

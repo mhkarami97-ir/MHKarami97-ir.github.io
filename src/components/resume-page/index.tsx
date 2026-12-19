@@ -6,6 +6,7 @@ import {
   FaCode,
   FaDownload,
   FaEnvelope,
+  FaFolderOpen,
   FaGithub,
   FaGlobe,
   FaGraduationCap,
@@ -49,10 +50,17 @@ const COMPANY_KEYS: Record<string, string> = {
 };
 
 const SKILL_GROUP_DEFS: Array<{ key: string; match: string[] }> = [
-  { key: 'resume.skillGroup.backend', match: ['.NET / C#', 'SQL'] },
+  {
+    key: 'resume.skillGroup.backend',
+    match: ['.NET / C#', 'EF Core', 'Dapper', 'SQL', 'Redis'],
+  },
+  {
+    key: 'resume.skillGroup.messaging',
+    match: ['Kafka', 'RabbitMQ'],
+  },
   {
     key: 'resume.skillGroup.frontend',
-    match: ['Angular', 'Vue.js', 'JavaScript'],
+    match: ['Angular', 'Vue.js', 'Nuxt.js', 'JavaScript'],
   },
   { key: 'resume.skillGroup.devops', match: ['Docker', 'Git'] },
   { key: 'resume.skillGroup.soft', match: ['Leadership'] },
@@ -118,6 +126,22 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
 
   const resumePdfUrl = language === 'en' ? '/resume-en.pdf' : '/resume.pdf';
 
+  const workProjects = config.workProjects || [];
+  const projectGroups = Array.from(
+    workProjects
+      .reduce((groups, project) => {
+        const key = project.company || '';
+        const existing = groups.get(key);
+        groups.set(key, {
+          company: project.company,
+          companyLink: existing?.companyLink || project.companyLink,
+          projects: [...(existing?.projects || []), project],
+        });
+        return groups;
+      }, new Map<string, { company?: string; companyLink?: string; projects: WorkProject[] }>())
+      .values(),
+  );
+
   const formatYear = (value: string): string => {
     if (value === 'Present') return t('resume.present');
     if (!/^\d+$/.test(value)) return value;
@@ -128,6 +152,9 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
       Number(value) - JALALI_YEAR_OFFSET,
     );
   };
+
+  const formatRange = (from: string, to: string): string =>
+    from === to ? formatYear(from) : `${formatYear(from)} – ${formatYear(to)}`;
 
   const contacts: ContactItem[] = [
     {
@@ -436,6 +463,50 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                   })}
                 </div>
               </section>
+
+              {projectGroups.length > 0 && (
+                <section className="resume-section">
+                  <h2 className="resume-section-title">
+                    <FaFolderOpen aria-hidden="true" />
+                    <span>{t('resume.projects')}</span>
+                  </h2>
+
+                  {projectGroups.map((group) => (
+                    <div
+                      className="resume-project-group"
+                      key={group.company || 'work-projects'}
+                    >
+                      {group.company && (
+                        <p className="resume-project-company">
+                          {group.companyLink ? (
+                            <a
+                              href={group.companyLink}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {group.company}
+                            </a>
+                          ) : (
+                            group.company
+                          )}
+                        </p>
+                      )}
+                      <ul className="resume-projects">
+                        {group.projects.map((project) => (
+                          <li key={`${project.name}-${project.from}`}>
+                            <span className="resume-project-name" dir="ltr">
+                              {project.name}
+                            </span>
+                            <span className="resume-project-time">
+                              {formatRange(project.from, project.to)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )}
 
               <section className="resume-section">
                 <h2 className="resume-section-title">

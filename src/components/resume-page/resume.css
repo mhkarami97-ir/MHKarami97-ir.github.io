@@ -19,8 +19,7 @@ body.resume-body-host {
   min-height: 100vh;
   box-sizing: border-box;
   padding: 26px 16px 56px;
-  background:
-    radial-gradient(
+  background: radial-gradient(
       circle at 12% 0%,
       rgba(111, 72, 255, 0.1),
       transparent 34rem
@@ -400,6 +399,62 @@ body.resume-body-host {
   color: var(--resume-accent);
 }
 
+.resume-project-group + .resume-project-group {
+  margin-top: 10px;
+}
+
+.resume-project-company {
+  margin: 0 0 6px;
+  color: var(--resume-accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.resume-project-company a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resume-project-company a:hover {
+  text-decoration: underline;
+}
+
+.resume-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-projects li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  color: var(--resume-ink);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.resume-project-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resume-project-time {
+  flex-shrink: 0;
+  color: var(--resume-soft);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .resume-education-list {
   display: grid;
   gap: 9px;
@@ -675,6 +730,15 @@ body.resume-body-host {
     align-items: flex-start;
   }
 
+  .resume-projects {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .resume-projects li {
+    font-size: 12px;
+  }
+
   .resume-footer {
     flex-direction: column;
     align-items: flex-start;
@@ -847,6 +911,28 @@ body.resume-body-host {
     line-height: 1.7;
   }
 
+  .resume-project-group + .resume-project-group {
+    margin-top: 5px;
+  }
+
+  .resume-project-company {
+    margin-bottom: 3px;
+    font-size: 8.8px;
+  }
+
+  .resume-projects {
+    gap: 1px 10px;
+  }
+
+  .resume-projects li {
+    font-size: 9px;
+    line-height: 1.55;
+  }
+
+  .resume-project-time {
+    font-size: 8.2px;
+  }
+
   .resume-education-list {
     gap: 6px;
   }
@@ -926,6 +1012,7 @@ body.resume-body-host {
   .resume-section,
   .resume-experience,
   .resume-education,
+  .resume-projects li,
   .resume-products li,
   .resume-stat,
   .resume-footer {
