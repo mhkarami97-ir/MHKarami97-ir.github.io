@@ -430,14 +430,19 @@ body.resume-body-host {
 }
 
 .resume-projects li {
+  display: block;
+  min-width: 0;
+  color: var(--resume-ink);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.resume-project-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
-  color: var(--resume-ink);
-  font-size: 11.5px;
-  line-height: 1.6;
 }
 
 .resume-project-name {
@@ -453,6 +458,13 @@ body.resume-body-host {
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.resume-project-tech {
+  display: block;
+  color: var(--resume-muted);
+  font-size: 9.5px;
+  line-height: 1.55;
 }
 
 .resume-education-list {
@@ -931,6 +943,11 @@ body.resume-body-host {
 
   .resume-project-time {
     font-size: 8.2px;
+  }
+
+  .resume-project-tech {
+    font-size: 7.6px;
+    line-height: 1.4;
   }
 
   .resume-education-list {

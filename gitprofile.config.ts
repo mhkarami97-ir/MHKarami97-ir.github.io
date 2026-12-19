@@ -518,16 +518,25 @@ const CONFIG = {
     '.NET / C#',
     'EF Core',
     'Dapper',
-    'SQL',
+    'SQL Server',
     'Redis',
+    'Elasticsearch',
+    'MediatR',
+    'Quartz',
+    'gRPC',
     'Kafka',
     'RabbitMQ',
     'Angular',
     'Vue.js',
     'Nuxt.js',
     'JavaScript',
+    'xUnit',
+    'Serilog',
     'Docker',
     'Git',
+    'Grafana',
+    'Kibana',
+    'Argo',
     'Leadership',
   ],
   experiences: [
@@ -567,6 +576,16 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2025',
       to: 'Present',
+      tech: [
+        '.NET',
+        'MediatR',
+        'Redis',
+        'Kafka',
+        'SQL Server',
+        'Angular',
+        'Docker',
+        'Argo',
+      ],
     },
     {
       name: 'FundShareHolder',
@@ -574,6 +593,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2025',
       to: 'Present',
+      tech: ['.NET', 'MediatR', 'EF Core', 'Dapper', 'SQL Server', 'Docker'],
     },
     {
       name: 'Risk Assessment',
@@ -581,6 +601,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2025',
       to: 'Present',
+      tech: ['.NET', 'MediatR', 'Quartz', 'Redis', 'Kafka', 'SQL Server'],
     },
     {
       name: 'Fund Gateway',
@@ -588,6 +609,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2025',
       to: 'Present',
+      tech: ['.NET', 'gRPC', 'Kafka', 'Redis', 'Serilog', 'Argo'],
     },
     {
       name: 'Order Management System',
@@ -595,6 +617,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2020',
       to: '2025',
+      tech: ['.NET', 'EF Core', 'SQL Server', 'RabbitMQ', 'Redis', 'xUnit'],
     },
     {
       name: 'Order Throttling Manager',
@@ -602,6 +625,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2023',
       to: '2025',
+      tech: ['.NET', 'Redis', 'RabbitMQ', 'Serilog', 'xUnit'],
     },
     {
       name: 'Conditional Trading',
@@ -609,6 +633,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2021',
       to: '2023',
+      tech: ['.NET', 'MediatR', 'Quartz', 'RabbitMQ', 'Redis', 'SQL Server'],
     },
     {
       name: 'Market Depth',
@@ -616,6 +641,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2020',
       to: '2023',
+      tech: ['.NET', 'Kafka', 'Redis', 'gRPC'],
     },
     {
       name: 'Real-Time Data Provider',
@@ -623,6 +649,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2020',
       to: '2023',
+      tech: ['.NET', 'Kafka', 'Redis', 'gRPC', 'Serilog', 'Grafana'],
     },
     {
       name: 'Hub',
@@ -630,13 +657,15 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2020',
       to: '2023',
+      tech: ['.NET', 'gRPC', 'Kafka', 'Redis', 'Elasticsearch', 'Kibana'],
     },
     {
-      name: 'Trader Online Panel (Sima)',
+      name: 'Trader Online Panel',
       company: 'Asa Co',
       companyLink: 'https://asax.ir',
       from: '2022',
       to: '2022',
+      tech: ['.NET', 'Angular', 'JavaScript', 'SQL Server', 'Redis'],
     },
     {
       name: 'Back Office Management',
@@ -644,6 +673,7 @@ const CONFIG = {
       companyLink: 'https://asax.ir',
       from: '2020',
       to: '2020',
+      tech: ['.NET', 'Dapper', 'SQL Server', 'Angular', 'JavaScript'],
     },
   ],
   educations: [

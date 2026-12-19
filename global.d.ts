@@ -377,6 +377,7 @@ interface WorkProject {
   companyLink?: string;
   from: string;
   to: string;
+  tech?: Array<string>;
 }
 
 interface Certification {

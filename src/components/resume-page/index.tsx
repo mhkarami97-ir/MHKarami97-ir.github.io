@@ -52,7 +52,17 @@ const COMPANY_KEYS: Record<string, string> = {
 const SKILL_GROUP_DEFS: Array<{ key: string; match: string[] }> = [
   {
     key: 'resume.skillGroup.backend',
-    match: ['.NET / C#', 'EF Core', 'Dapper', 'SQL', 'Redis'],
+    match: [
+      '.NET / C#',
+      'EF Core',
+      'Dapper',
+      'SQL Server',
+      'Redis',
+      'Elasticsearch',
+      'MediatR',
+      'Quartz',
+      'gRPC',
+    ],
   },
   {
     key: 'resume.skillGroup.messaging',
@@ -62,7 +72,10 @@ const SKILL_GROUP_DEFS: Array<{ key: string; match: string[] }> = [
     key: 'resume.skillGroup.frontend',
     match: ['Angular', 'Vue.js', 'Nuxt.js', 'JavaScript'],
   },
-  { key: 'resume.skillGroup.devops', match: ['Docker', 'Git'] },
+  {
+    key: 'resume.skillGroup.devops',
+    match: ['xUnit', 'Serilog', 'Docker', 'Git', 'Grafana', 'Kibana', 'Argo'],
+  },
   { key: 'resume.skillGroup.soft', match: ['Leadership'] },
 ];
 
@@ -494,12 +507,19 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                       <ul className="resume-projects">
                         {group.projects.map((project) => (
                           <li key={`${project.name}-${project.from}`}>
-                            <span className="resume-project-name" dir="ltr">
-                              {project.name}
+                            <span className="resume-project-head">
+                              <span className="resume-project-name" dir="ltr">
+                                {project.name}
+                              </span>
+                              <span className="resume-project-time">
+                                {formatRange(project.from, project.to)}
+                              </span>
                             </span>
-                            <span className="resume-project-time">
-                              {formatRange(project.from, project.to)}
-                            </span>
+                            {project.tech && project.tech.length > 0 && (
+                              <span className="resume-project-tech">
+                                {project.tech.join(' · ')}
+                              </span>
+                            )}
                           </li>
                         ))}
                       </ul>

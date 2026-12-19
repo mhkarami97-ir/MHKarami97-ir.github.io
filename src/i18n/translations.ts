@@ -271,7 +271,7 @@ const fa: Dictionary = {
   'resume.download': 'دانلود PDF',
   'resume.role': 'برنامه‌نویس ارشد نرم‌افزار',
   'resume.summary':
-    'برنامه‌نویس ارشد با {years} سال تجربه در طراحی، توسعه و نگهداری سامانه‌های وب و محصولات دیجیتال. متخصص .NET/C#، SQL، EF Core و Dapper با تجربه ساخت سرویس‌های پیام‌محور با Kafka و RabbitMQ و کش با Redis؛ مسلط به فرانت‌اند مدرن با Angular، Vue.js و Nuxt.js و دارای تجربه رهبری تیم فنی. سازنده {apps} وب‌اپلیکیشن، {packages} پکیج متن‌باز، {extensions} افزونه مرورگر و {software} نرم‌افزار.',
+    'برنامه‌نویس ارشد با {years} سال تجربه در طراحی، توسعه و نگهداری سامانه‌های وب و محصولات دیجیتال. متخصص .NET/C#، SQL Server، EF Core و Dapper با تجربه ساخت سرویس‌های پیام‌محور با Kafka و RabbitMQ، ارتباطات gRPC، کش با Redis و جست‌وجو با Elasticsearch؛ مسلط به فرانت‌اند مدرن با Angular و JavaScript و دارای تجربه رهبری تیم فنی. سازنده {apps} وب‌اپلیکیشن، {packages} پکیج متن‌باز، {extensions} افزونه مرورگر و {software} نرم‌افزار.',
   'resume.location': 'تهران، ایران',
   'resume.experience': 'تجربه کاری',
   'resume.projects': 'پروژه‌های شاخص',
@@ -314,7 +314,7 @@ const fa: Dictionary = {
   'resume.highlight.backend':
     'طراحی و پیاده‌سازی APIها و سرویس‌های بک‌اند با .NET و SQL Server\nهمکاری با تیم فرانت‌اند برای یکپارچه‌سازی سرویس‌ها با Angular',
   'resume.highlight.fullstack':
-    'توسعه از ابتدا تا انتهای پروژه‌های وب برای مشتریان\nساخت وب‌اپلیکیشن‌های کاربردی با .NET، SQL و فرانت‌اند مدرن',
+    'توسعه از ابتدا تا انتهای پروژه‌های وب برای مشتریان\nساخت وب‌اپلیکیشن‌های کاربردی با .NET، SQL Server و فرانت‌اند مدرن',
   'resume.type.app': 'اپلیکیشن',
   'resume.type.extension': 'افزونه مرورگر',
   'resume.type.software': 'نرم‌افزار',
@@ -658,7 +658,7 @@ const en: Dictionary = {
   'resume.download': 'Download PDF',
   'resume.role': 'Senior Software Engineer',
   'resume.summary':
-    'Senior software engineer with {years} years of experience designing, building, and maintaining web systems and digital products. Specialized in .NET/C#, SQL, EF Core, and Dapper, with hands-on experience building message-driven services with Kafka and RabbitMQ and caching with Redis. Comfortable across modern front ends with Angular, Vue.js, and Nuxt.js, with a track record of technical leadership and shipping {apps} web apps, {packages} open-source packages, {extensions} browser extensions, and {software} desktop tools.',
+    'Senior software engineer with {years} years of experience designing, building, and maintaining web systems and digital products. Specialized in .NET/C#, SQL Server, EF Core, and Dapper, with hands-on experience building message-driven services with Kafka and RabbitMQ, gRPC integrations, Redis caching, and Elasticsearch search. Comfortable building modern front ends with Angular and JavaScript, with a track record of technical leadership and shipping {apps} web apps, {packages} open-source packages, {extensions} browser extensions, and {software} desktop tools.',
   'resume.location': 'Tehran, Iran',
   'resume.experience': 'Work experience',
   'resume.projects': 'Selected projects',
@@ -699,9 +699,9 @@ const en: Dictionary = {
   'resume.highlight.lead':
     'Leading the development team and planning software projects\nDelivering projects and coordinating technical execution',
   'resume.highlight.backend':
-    'Designing and implementing APIs and backend services with .NET and SQL Server\nCollaborating with front-end teams to integrate services with Angular and Vue.js',
+    'Designing and implementing APIs and backend services with .NET and SQL Server\nCollaborating with front-end teams to integrate services with Angular',
   'resume.highlight.fullstack':
-    'Building web projects end to end for clients\nShipping practical web apps with .NET, SQL, and modern front-end tooling',
+    'Building web projects end to end for clients\nShipping practical web apps with .NET, SQL Server, and modern front-end tooling',
   'resume.type.app': 'App',
   'resume.type.extension': 'Browser extension',
   'resume.type.software': 'Software',
