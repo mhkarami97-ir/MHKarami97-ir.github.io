@@ -43,21 +43,23 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({});
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const [activeBannerIndex, setActiveBannerIndex] = useState<number | null>(
-    null,
-  );
+  const [activeBannerIndex, setActiveBannerIndex] = useState<number>(0);
+  const [isBannerLightboxOpen, setIsBannerLightboxOpen] =
+    useState<boolean>(false);
 
   const screenshots = product?.screenshots || [];
   const hasScreenshots = screenshots.length > 0;
   const shareBanners =
     product && product.type === 'app' ? getShareBanners(product.id) : [];
+  const activeBanner = shareBanners[activeBannerIndex] || shareBanners[0];
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setActiveImageIndex(0);
     setLoadedImages({});
     setIsFullscreen(false);
-    setActiveBannerIndex(null);
+    setActiveBannerIndex(0);
+    setIsBannerLightboxOpen(false);
     if (!document.documentElement.getAttribute('data-theme')) {
       document.documentElement.setAttribute('data-theme', 'procyon');
     }
@@ -65,31 +67,23 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
 
   // Keyboard navigation for banner lightbox modal
   useEffect(() => {
-    if (activeBannerIndex === null) return;
+    if (!isBannerLightboxOpen || shareBanners.length === 0) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveBannerIndex(null);
+      if (e.key === 'Escape') setIsBannerLightboxOpen(false);
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         setActiveBannerIndex((prev) =>
-          prev === null
-            ? null
-            : prev === 0
-              ? shareBanners.length - 1
-              : prev - 1,
+          prev === 0 ? shareBanners.length - 1 : prev - 1,
         );
       }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         setActiveBannerIndex((prev) =>
-          prev === null
-            ? null
-            : prev === shareBanners.length - 1
-              ? 0
-              : prev + 1,
+          prev === shareBanners.length - 1 ? 0 : prev + 1,
         );
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeBannerIndex, shareBanners.length]);
+  }, [isBannerLightboxOpen, shareBanners.length]);
 
   // Keyboard navigation for fullscreen lightbox modal
   useEffect(() => {
@@ -164,6 +158,20 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
     if (screenshots.length <= 1) return;
     setActiveImageIndex((prev) =>
       prev === 0 ? screenshots.length - 1 : prev - 1,
+    );
+  };
+
+  const handleNextBanner = () => {
+    if (shareBanners.length <= 1) return;
+    setActiveBannerIndex((prev) =>
+      prev === shareBanners.length - 1 ? 0 : prev + 1,
+    );
+  };
+
+  const handlePrevBanner = () => {
+    if (shareBanners.length <= 1) return;
+    setActiveBannerIndex((prev) =>
+      prev === 0 ? shareBanners.length - 1 : prev - 1,
     );
   };
 
@@ -735,75 +743,165 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 </div>
               )}
             </div>
-          </article>
-
-          {/* Share Banners Section */}
-          {shareBanners.length > 0 && (
-            <section className="card bg-base-100 shadow-xl border border-base-300 rounded-3xl p-6 sm:p-8 space-y-5">
-              <div className="border-b border-base-300/60 pb-4">
-                <h2 className="text-xl sm:text-2xl font-bold text-base-content flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                    <FaImages className="w-4 h-4" />
-                  </span>
-                  <span>{t('product.banners')}</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-base-content/60 mt-2">
-                  {t('product.bannersDesc')}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {shareBanners.map((banner, idx) => (
-                  <button
-                    key={`${banner.id}-${banner.theme}`}
-                    type="button"
-                    onClick={() => setActiveBannerIndex(idx)}
-                    className="group text-start rounded-2xl border border-base-300/60 bg-base-200/40 hover:border-primary/40 hover:bg-base-200/80 p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    title={t('product.bannerOpen')}
-                  >
-                    <div
-                      className={`h-44 sm:h-52 rounded-xl overflow-hidden border border-base-300/60 flex items-center justify-center p-2 ${
-                        banner.theme === 'light'
-                          ? 'bg-slate-200'
-                          : 'bg-base-200'
+            {/* Share Banners Showcase */}
+            {shareBanners.length > 0 && activeBanner && (
+              <div className="border-t border-base-300 bg-base-200/40 p-4 sm:p-6 lg:p-8 space-y-4">
+                {/* Window Header */}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <h2 className="text-base sm:text-lg font-bold text-base-content flex items-center gap-2">
+                      <FaImages className="w-4 h-4 text-primary" />
+                      <span>{t('product.banners')}</span>
+                    </h2>
+                    <span
+                      className={`hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-lg border ${
+                        activeBanner.theme === 'light'
+                          ? 'bg-amber-100 text-amber-800 border-amber-200'
+                          : 'bg-base-100 text-base-content/70 border-base-300'
                       }`}
                     >
-                      <img
-                        src={banner.src}
-                        alt={t('product.bannerAlt', {
-                          name: product.name,
-                          size: t(banner.labelKey),
-                          theme: t(banner.themeLabelKey),
-                        })}
-                        className="max-w-full max-h-full object-contain rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-[1.02]"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="mt-3 flex items-center justify-between gap-2 px-1">
-                      <span className="text-sm font-semibold text-base-content flex items-center gap-1.5">
-                        {t(banner.labelKey)}
-                        <span
-                          className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md ${
-                            banner.theme === 'light'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-slate-800 text-slate-200'
-                          }`}
+                      {t(activeBanner.labelKey)} ·{' '}
+                      {t(activeBanner.themeLabelKey)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsBannerLightboxOpen(true)}
+                      className="btn btn-ghost btn-sm rounded-xl gap-1.5 border border-base-300 hover:bg-base-200 text-xs text-base-content/80 shadow-sm"
+                      title={t('product.viewActualSize')}
+                    >
+                      <FaExpand className="w-3 h-3 text-primary" />
+                      <span className="hidden sm:inline">
+                        {t('product.zoom')}
+                      </span>
+                    </button>
+
+                    {shareBanners.length > 1 && (
+                      <div className="flex items-center gap-1 bg-base-100 rounded-xl border border-base-300 p-0.5 shadow-sm">
+                        <button
+                          type="button"
+                          onClick={handlePrevBanner}
+                          className="btn btn-circle btn-xs btn-ghost"
+                          title={t('product.prevImage')}
                         >
-                          {t(banner.themeLabelKey)}
+                          <FaChevronRight className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-mono text-base-content/70 px-1.5">
+                          {activeBannerIndex + 1} / {shareBanners.length}
                         </span>
-                      </span>
-                      <span
-                        className="text-[11px] font-mono text-base-content/50"
-                        dir="ltr"
+                        <button
+                          type="button"
+                          onClick={handleNextBanner}
+                          className="btn btn-circle btn-xs btn-ghost"
+                          title={t('product.nextImage')}
+                        >
+                          <FaChevronLeft className="w-3 h-3" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-base-content/60">
+                  {t('product.bannersDesc')}
+                </p>
+
+                {/* Large Interactive Preview Box */}
+                <div
+                  className="group relative rounded-2xl overflow-hidden bg-gradient-to-b from-base-300/40 via-base-200/50 to-base-300/30 border border-base-300 shadow-inner flex items-center justify-center p-3 sm:p-6 min-h-[340px] sm:min-h-[480px] text-center cursor-pointer select-none transition-all duration-300 hover:shadow-lg"
+                  onClick={() => setIsBannerLightboxOpen(true)}
+                  title={t('product.clickToView')}
+                >
+                  <img
+                    key={`${activeBanner.id}-${activeBanner.theme}`}
+                    src={activeBanner.src}
+                    alt={t('product.bannerAlt', {
+                      name: product.name,
+                      size: t(activeBanner.labelKey),
+                      theme: t(activeBanner.themeLabelKey),
+                    })}
+                    className="max-h-[520px] max-w-full rounded-xl object-contain shadow-2xl mx-auto transition-all duration-500 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+
+                  {/* Hover Floating Action Badge */}
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-20">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral/85 text-white text-xs font-semibold shadow-xl backdrop-blur-md border border-white/10">
+                      <FaSearchPlus className="w-3.5 h-3.5 text-primary" />
+                      <span>{t('product.bannerOpen')}</span>
+                    </span>
+                  </div>
+
+                  {/* Hover Floating Next/Prev Arrows */}
+                  {shareBanners.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handlePrevBanner();
+                        }}
+                        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-base-100/90 hover:bg-primary hover:text-white text-base-content shadow-xl border border-base-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 z-20 hover:scale-110"
+                        title={t('product.prevImage')}
                       >
-                        {banner.width}×{banner.height}
-                      </span>
-                    </div>
-                  </button>
-                ))}
+                        <FaChevronRight className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleNextBanner();
+                        }}
+                        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-base-100/90 hover:bg-primary hover:text-white text-base-content shadow-xl border border-base-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 z-20 hover:scale-110"
+                        title={t('product.nextImage')}
+                      >
+                        <FaChevronLeft className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Banner Thumbnails Row */}
+                {shareBanners.length > 1 && (
+                  <div className="flex items-center justify-center flex-wrap sm:flex-nowrap gap-3 overflow-x-auto pb-2 pt-2 scrollbar-thin">
+                    {shareBanners.map((banner, idx) => (
+                      <button
+                        key={`${banner.id}-${banner.theme}`}
+                        type="button"
+                        onClick={() => setActiveBannerIndex(idx)}
+                        className={`relative flex-shrink-0 w-20 h-24 sm:w-24 sm:h-28 rounded-xl overflow-hidden border-2 transition-all duration-200 ${
+                          banner.theme === 'light'
+                            ? 'bg-slate-200'
+                            : 'bg-base-200'
+                        } ${
+                          idx === activeBannerIndex
+                            ? 'border-primary ring-4 ring-primary/30 scale-105 shadow-xl'
+                            : 'border-base-300 opacity-60 hover:opacity-100 hover:border-base-content/40 hover:scale-105'
+                        }`}
+                        title={`${t(banner.labelKey)} · ${t(banner.themeLabelKey)}`}
+                      >
+                        <img
+                          src={banner.src}
+                          alt={t('product.bannerAlt', {
+                            name: product.name,
+                            size: t(banner.labelKey),
+                            theme: t(banner.themeLabelKey),
+                          })}
+                          className="w-full h-full object-contain p-1.5"
+                          loading="lazy"
+                        />
+                        {idx === activeBannerIndex && (
+                          <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary ring-2 ring-white" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-            </section>
-          )}
+            )}
+          </article>
 
           {/* Features Section - Balanced 2x2 Grid */}
           {product.features && product.features.length > 0 && (
@@ -1088,10 +1186,10 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
           </div>
         )}
         {/* Banner Lightbox Modal */}
-        {activeBannerIndex !== null && shareBanners[activeBannerIndex] && (
+        {isBannerLightboxOpen && activeBanner && (
           <div
             className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center gap-4 p-4 sm:p-6"
-            onClick={() => setActiveBannerIndex(null)}
+            onClick={() => setIsBannerLightboxOpen(false)}
             role="dialog"
             aria-modal="true"
           >
@@ -1104,14 +1202,14 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   {activeBannerIndex + 1} / {shareBanners.length}
                 </span>
                 <span className="text-xs sm:text-sm font-semibold opacity-90 truncate">
-                  {product.name} — {t(shareBanners[activeBannerIndex].labelKey)}{' '}
-                  ({t(shareBanners[activeBannerIndex].themeLabelKey)})
+                  {product.name} — {t(activeBanner.labelKey)} (
+                  {t(activeBanner.themeLabelKey)})
                 </span>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
                 <a
-                  href={shareBanners[activeBannerIndex].src}
-                  download={shareBanners[activeBannerIndex].fileName}
+                  href={activeBanner.src}
+                  download={activeBanner.fileName}
                   className="btn btn-sm btn-ghost text-white hover:bg-white/20 border border-white/20 rounded-xl gap-1.5"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -1122,7 +1220,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setActiveBannerIndex(null)}
+                  onClick={() => setIsBannerLightboxOpen(false)}
                   className="btn btn-circle btn-sm btn-ghost text-white hover:bg-white/20 border border-white/20"
                   title={t('product.closeEsc')}
                 >
@@ -1136,11 +1234,11 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={shareBanners[activeBannerIndex].src}
+                src={activeBanner.src}
                 alt={t('product.bannerAlt', {
                   name: product.name,
-                  size: t(shareBanners[activeBannerIndex].labelKey),
-                  theme: t(shareBanners[activeBannerIndex].themeLabelKey),
+                  size: t(activeBanner.labelKey),
+                  theme: t(activeBanner.themeLabelKey),
                 })}
                 className="max-h-[78vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl select-none"
               />
