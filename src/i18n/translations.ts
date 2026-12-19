@@ -300,7 +300,7 @@ const fa: Dictionary = {
   'resume.position.backend': 'توسعه‌دهنده بک‌اند',
   'resume.position.fullstack': 'توسعه‌دهنده فول‌استک',
   'resume.company.freelance': 'فریلنسری',
-  'resume.skill.leadership': 'رهبری تیم',
+  'resume.skill.leadership': 'Team Lead',
   'resume.highlight.senior':
     'معماری و توسعه سامانه‌های سازمانی با .NET و SQL Server\nارتقای کیفیت کد و هدایت فنی تیم محصول',
   'resume.highlight.lead':
