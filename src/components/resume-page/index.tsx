@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import {
   FaArrowRight,
@@ -475,7 +475,12 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
                             </span>
                             {project.tech && project.tech.length > 0 && (
                               <span className="resume-project-tech">
-                                {project.tech.slice(0, 5).join(' · ')}
+                                {project.tech.slice(0, 5).map((tech, index) => (
+                                  <Fragment key={tech}>
+                                    {index > 0 && ' · '}
+                                    <bdi dir="ltr">{tech}</bdi>
+                                  </Fragment>
+                                ))}
                               </span>
                             )}
                           </li>
@@ -612,7 +617,11 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
             <div className="resume-tags">
               {skills.map((skill) => (
                 <span className="resume-tag" key={skill}>
-                  {SKILL_LABEL_KEYS[skill] ? t(SKILL_LABEL_KEYS[skill]) : skill}
+                  <bdi>
+                    {SKILL_LABEL_KEYS[skill]
+                      ? t(SKILL_LABEL_KEYS[skill])
+                      : skill}
+                  </bdi>
                 </span>
               ))}
             </div>
