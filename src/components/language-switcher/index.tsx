@@ -15,11 +15,14 @@ const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
 
   return (
     <div
-      className={`inline-flex items-center gap-1 rounded-full border border-base-300 bg-base-100/90 p-1 shadow-sm ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-full border border-base-300 bg-base-100/90 p-0.5 shadow-sm sm:gap-1 sm:p-1 ${className}`}
       role="group"
       aria-label={t('common.language')}
     >
-      <span className="pl-2 pr-1 text-base-content/50" aria-hidden="true">
+      <span
+        className="hidden pl-2 pr-1 text-base-content/50 sm:inline-flex"
+        aria-hidden="true"
+      >
         <FaGlobe className="h-3.5 w-3.5" />
       </span>
       {OPTIONS.map((option) => {
@@ -31,7 +34,7 @@ const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
             onClick={() => setLanguage(option.value)}
             aria-pressed={active}
             lang={option.value}
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+            className={`rounded-full px-1 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
               active
                 ? 'bg-primary text-primary-content shadow-sm'
                 : 'text-base-content/70 hover:bg-base-200 hover:text-base-content'

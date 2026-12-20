@@ -406,7 +406,7 @@ const GitProfile = ({
             </div>
             {sanitizedConfig.footer && (
               <footer
-                className={`border-t border-base-content/10 px-4 py-4 text-base-content lg:px-10 lg:py-5 ${BG_COLOR}`}
+                className={`border-t border-base-content/10 px-3 py-4 text-base-content sm:px-4 lg:px-10 lg:py-5 ${BG_COLOR}`}
               >
                 <Footer
                   content={sanitizedConfig.footer}

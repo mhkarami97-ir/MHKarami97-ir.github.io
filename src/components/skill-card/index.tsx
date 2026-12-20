@@ -44,7 +44,7 @@ const SkillCard = ({
                     key={index}
                     className="text-xs inline-flex items-center leading-sm px-2 py-1 m-2 text-base-content text-opacity-60 ring ring-primary ring-opacity-60 hover:ring-opacity-100 rounded-full transition-all duration-200"
                   >
-                    {skill}
+                    <bdi>{skill}</bdi>
                   </div>
                 ))}
           </div>
