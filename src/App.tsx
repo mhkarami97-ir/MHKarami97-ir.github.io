@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import GitProfile from './components/gitprofile';
 import PrivacyPolicy from './components/privacy-policy';
 import ProductDetail from './components/product-detail';
+import AppsPage from './components/apps-page';
+import WebsitesPage from './components/websites-page';
 import ContactPage from './components/contact-page';
 import ResumePage from './components/resume-page';
 import {
@@ -18,7 +20,8 @@ import { localizeConfig } from './i18n/localize-config';
 import { applyTheme, getStoredTheme, storeTheme, type Theme } from './theme';
 
 type Route = {
-  view: 'home' | 'privacy' | 'contact' | 'product' | 'resume';
+  view:
+    'home' | 'apps' | 'websites' | 'privacy' | 'contact' | 'product' | 'resume';
   slug?: string;
 };
 
@@ -38,6 +41,12 @@ function parseRoute(): Route {
       .replace(/^en\//i, '')
       .toLowerCase()
       .replace(/\.html$/, '');
+    if (normalizedP === 'apps') {
+      return { view: 'apps' };
+    }
+    if (normalizedP === 'websites') {
+      return { view: 'websites' };
+    }
     if (normalizedP === 'contact') {
       return { view: 'contact' };
     }
@@ -48,6 +57,16 @@ function parseRoute(): Route {
       return { view: 'resume' };
     }
     return { view: 'product', slug: normalizedP };
+  }
+
+  // Check apps
+  if (pathname === '/apps' || pathname === '/apps.html') {
+    return { view: 'apps' };
+  }
+
+  // Check websites
+  if (pathname === '/websites' || pathname === '/websites.html') {
+    return { view: 'websites' };
   }
 
   // Check contact
@@ -217,6 +236,8 @@ export function App({ config }: { config: Config }) {
       const cleanPath = stripLanguagePrefix(href.split(/[?#]/)[0]);
       const isInternalRoute =
         cleanPath === '/' ||
+        cleanPath === '/apps' ||
+        cleanPath === '/websites' ||
         cleanPath === '/contact' ||
         cleanPath === '/resume' ||
         cleanPath === '/privacy' ||
@@ -234,7 +255,19 @@ export function App({ config }: { config: Config }) {
 
   return (
     <LanguageProvider language={language} setLanguage={changeLanguage}>
-      {route.view === 'contact' ? (
+      {route.view === 'websites' ? (
+        <WebsitesPage
+          websites={localizedConfig.projects?.external?.projects || []}
+          onNavigateHome={() => navigate('/')}
+          onNavigateItem={(link) => navigate(link)}
+        />
+      ) : route.view === 'apps' ? (
+        <AppsPage
+          apps={localizedConfig.apps?.items || []}
+          onNavigateHome={() => navigate('/')}
+          onNavigateApp={(link) => navigate(link)}
+        />
+      ) : route.view === 'contact' ? (
         <ContactPage
           onNavigateHome={() => navigate('/')}
           ownerEmail={config.social?.email}

@@ -109,6 +109,54 @@ const fa: Dictionary = {
   'product.viewProduct': 'مشاهده و استفاده از محصول',
   'product.viewProductSub': 'لینک مستقیم به صفحه محصول',
 
+  // Apps page
+  'apps.title': 'اپلیکیشن‌ها و ابزارها | محمد حسین کرمی',
+  'apps.metaDescription':
+    'فهرست کامل اپلیکیشن‌های محمد حسین کرمی با امکان جستجو و فیلتر بر اساس دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک دریافت روی هر اپ کلیک کنید.',
+  'apps.badge': 'کتابخانه اپلیکیشن‌ها',
+  'apps.breadcrumb': 'اپلیکیشن‌ها',
+  'apps.heroTitle': 'اپلیکیشن‌ها',
+  'apps.heroDescription':
+    'اپلیکیشن‌ها را بر اساس دسته‌بندی مرور کنید یا با جستجو سریع پیدا کنید. روی هر اپ کلیک کنید تا جزئیات، تصاویر و لینک دریافت آن را ببینید.',
+  'apps.statsApps': 'اپلیکیشن',
+  'apps.statsCategories': 'دسته‌بندی',
+  'apps.searchLabel': 'جستجو در اپلیکیشن‌ها',
+  'apps.searchPlaceholder': 'نام اپ، قابلیت یا موضوع را جستجو کنید...',
+  'apps.clearSearch': 'پاک کردن عبارت جستجو',
+  'apps.filterAria': 'فیلتر بر اساس دسته‌بندی',
+  'apps.all': 'همه',
+  'apps.resultsCount': '{count} اپلیکیشن',
+  'apps.clearFilters': 'پاک کردن فیلترها',
+  'apps.emptyTitle': 'اپلیکیشنی پیدا نشد',
+  'apps.emptyDescription': 'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
+  'apps.viewApp': 'مشاهده جزئیات',
+  'apps.footerNote':
+    'برای دیدن تصاویر، امکانات و لینک دریافت، روی هر اپلیکیشن کلیک کنید.',
+
+  // Websites page
+  'websites.title': 'وب‌سایت‌ها و پروژه‌های وب | محمد حسین کرمی',
+  'websites.metaDescription':
+    'فهرست وب‌سایت‌ها و پروژه‌های وب محمد حسین کرمی مانند وبلاگ، کتابخانه، سفرنامه و آی ترفند با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات روی هر سایت کلیک کنید.',
+  'websites.badge': 'کتابخانه وب‌سایت‌ها',
+  'websites.breadcrumb': 'وب‌سایت‌ها',
+  'websites.heroTitle': 'وب‌سایت‌ها',
+  'websites.heroDescription':
+    'وب‌سایت‌ها را بر اساس دسته‌بندی مرور کنید یا با جستجو سریع پیدا کنید. روی هر سایت کلیک کنید تا جزئیات، تصاویر و لینک مشاهده آن را ببینید.',
+  'websites.statsWebsites': 'وب‌سایت',
+  'websites.statsCategories': 'دسته‌بندی',
+  'websites.searchLabel': 'جستجو در وب‌سایت‌ها',
+  'websites.searchPlaceholder': 'نام سایت، موضوع یا قابلیت را جستجو کنید...',
+  'websites.clearSearch': 'پاک کردن عبارت جستجو',
+  'websites.filterAria': 'فیلتر بر اساس دسته‌بندی',
+  'websites.all': 'همه',
+  'websites.resultsCount': '{count} وب‌سایت',
+  'websites.clearFilters': 'پاک کردن فیلترها',
+  'websites.emptyTitle': 'وب‌سایتی پیدا نشد',
+  'websites.emptyDescription': 'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
+  'websites.viewItem': 'مشاهده جزئیات',
+  'websites.footerNote':
+    'برای دیدن تصاویر، امکانات و لینک مشاهده، روی هر وب‌سایت کلیک کنید.',
+
   // Contact page
   'contact.title': 'تماس با من و گزارش مشکل | محمد حسین کرمی',
   'contact.metaDescription':
@@ -491,6 +539,54 @@ const en: Dictionary = {
   'product.openWebsiteSub': 'View it online in your browser',
   'product.viewProduct': 'View and use the product',
   'product.viewProductSub': 'Direct link to the product page',
+
+  // Apps page
+  'apps.title': 'Apps & Tools | Mohammad Hossein Karami',
+  'apps.metaDescription':
+    'Browse all apps by Mohammad Hossein Karami with category filters and search; open any app to see details, screenshots, and download links.',
+  'apps.badge': 'App Library',
+  'apps.breadcrumb': 'Apps',
+  'apps.heroTitle': 'Apps',
+  'apps.heroDescription':
+    'Browse apps by category or find one quickly with search. Open any app to see its details, screenshots, and download links.',
+  'apps.statsApps': 'Apps',
+  'apps.statsCategories': 'Categories',
+  'apps.searchLabel': 'Search apps',
+  'apps.searchPlaceholder': 'Search by app name, feature, or topic...',
+  'apps.clearSearch': 'Clear search',
+  'apps.filterAria': 'Filter by category',
+  'apps.all': 'All',
+  'apps.resultsCount': '{count} apps',
+  'apps.clearFilters': 'Clear filters',
+  'apps.emptyTitle': 'No apps found',
+  'apps.emptyDescription': 'Try a different search term or category.',
+  'apps.viewApp': 'View details',
+  'apps.footerNote':
+    'Click any app to see screenshots, features, and download links.',
+
+  // Websites page
+  'websites.title': 'Websites & Web Projects | Mohammad Hossein Karami',
+  'websites.metaDescription':
+    'Browse websites and web projects by Mohammad Hossein Karami, including the blog, library, travelogue, and iTarfand, with search and category filters; open any site for details.',
+  'websites.badge': 'Website Library',
+  'websites.breadcrumb': 'Websites',
+  'websites.heroTitle': 'Websites',
+  'websites.heroDescription':
+    'Browse websites by category or find one quickly with search. Open any site to see its details, screenshots, and link.',
+  'websites.statsWebsites': 'Websites',
+  'websites.statsCategories': 'Categories',
+  'websites.searchLabel': 'Search websites',
+  'websites.searchPlaceholder': 'Search by site name, topic, or feature...',
+  'websites.clearSearch': 'Clear search',
+  'websites.filterAria': 'Filter by category',
+  'websites.all': 'All',
+  'websites.resultsCount': '{count} websites',
+  'websites.clearFilters': 'Clear filters',
+  'websites.emptyTitle': 'No websites found',
+  'websites.emptyDescription': 'Try a different search term or category.',
+  'websites.viewItem': 'View details',
+  'websites.footerNote':
+    'Click any website to see screenshots, features, and its link.',
 
   // Contact page
   'contact.title': 'Contact me and report an issue | Mohammad Hossein Karami',

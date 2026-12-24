@@ -761,6 +761,30 @@ addSitemapEntry({
   alternates: pageAlternates('/privacy', '/privacy'),
 });
 addSitemapEntry({
+  loc: 'https://mhkarami97.ir/apps',
+  changefreq: 'monthly',
+  priority: '0.8',
+  alternates: pageAlternates('/apps', '/apps'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/en/apps',
+  changefreq: 'monthly',
+  priority: '0.8',
+  alternates: pageAlternates('/apps', '/apps'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/websites',
+  changefreq: 'monthly',
+  priority: '0.8',
+  alternates: pageAlternates('/websites', '/websites'),
+});
+addSitemapEntry({
+  loc: 'https://mhkarami97.ir/en/websites',
+  changefreq: 'monthly',
+  priority: '0.8',
+  alternates: pageAlternates('/websites', '/websites'),
+});
+addSitemapEntry({
   loc: 'https://mhkarami97.ir/contact',
   changefreq: 'monthly',
   priority: '0.7',

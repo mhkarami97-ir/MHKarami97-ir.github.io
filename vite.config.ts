@@ -20,6 +20,38 @@ const SITE_URL = 'https://mhkarami97.ir';
 
 const STATIC_PAGES: StaticPage[] = [
   {
+    path: '/apps',
+    schemaType: 'CollectionPage',
+    fa: {
+      title: 'اپلیکیشن‌ها و ابزارها | محمد حسین کرمی',
+      description:
+        'فهرست کامل اپلیکیشن‌های محمد حسین کرمی با جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک دریافت روی هر اپ کلیک کنید.',
+      back: 'بازگشت',
+    },
+    en: {
+      title: 'Apps & Tools | Mohammad Hossein Karami',
+      description:
+        'Browse all apps by Mohammad Hossein Karami with category filters and search; open any app to see details, screenshots, and download links.',
+      back: 'Back to home',
+    },
+  },
+  {
+    path: '/websites',
+    schemaType: 'CollectionPage',
+    fa: {
+      title: 'وب‌سایت‌ها و پروژه‌های وب | محمد حسین کرمی',
+      description:
+        'فهرست وب‌سایت‌ها و پروژه‌های وب محمد حسین کرمی با جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک هر سایت روی آن کلیک کنید.',
+      back: 'بازگشت',
+    },
+    en: {
+      title: 'Websites & Web Projects | Mohammad Hossein Karami',
+      description:
+        'Browse websites and web projects by Mohammad Hossein Karami with search and category filters; open any site to see details, screenshots, and its link.',
+      back: 'Back to home',
+    },
+  },
+  {
     path: '/contact',
     schemaType: 'ContactPage',
     fa: {

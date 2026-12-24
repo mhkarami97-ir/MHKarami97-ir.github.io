@@ -37,6 +37,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/privacy" />
   </url>
   <url>
+    <loc>https://mhkarami97.ir/apps</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/apps" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/apps" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/apps" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/apps</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/apps" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/apps" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/apps" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/websites</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/websites" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/websites" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/websites" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/websites</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/websites" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/websites" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/websites" />
+  </url>
+  <url>
     <loc>https://mhkarami97.ir/contact</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>

@@ -44,6 +44,8 @@ function localizeInternalPath(value: string): string {
   if (value === '/') return '/en';
   if (
     /^\/(?:p|product|app|project)\//.test(value) ||
+    value === '/apps' ||
+    value === '/websites' ||
     value === '/contact' ||
     value === '/resume' ||
     value === '/privacy'
