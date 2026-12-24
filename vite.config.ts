@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -303,6 +304,46 @@ function englishHomePagePlugin(): Plugin {
   };
 }
 
+function appBannerVersionPlugin(): Plugin {
+  let root = process.cwd();
+
+  const buildVersionScript = () => {
+    const widgetPath = path.resolve(
+      root,
+      'public/widgets/app-banner.widget.js',
+    );
+    const version = createHash('sha256')
+      .update(fs.readFileSync(widgetPath))
+      .digest('hex')
+      .slice(0, 12);
+    return `(window.__mhkaramiAppBannerVersion||function(){})(${JSON.stringify(version)});`;
+  };
+
+  return {
+    name: 'app-banner-version',
+    configResolved(config) {
+      root = config.root;
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url || '').split('?')[0];
+        if (pathname !== '/widgets/app-banner.version.js') return next();
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(buildVersionScript());
+      });
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'widgets/app-banner.version.js',
+        source: buildVersionScript(),
+      });
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   base: CONFIG.base || '/',
@@ -319,6 +360,7 @@ export default defineConfig({
     }),
     staticPagesPlugin(),
     englishHomePagePlugin(),
+    appBannerVersionPlugin(),
     ...(CONFIG.enablePWA
       ? [
           VitePWA({

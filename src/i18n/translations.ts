@@ -130,6 +130,8 @@ const fa: Dictionary = {
   'apps.emptyTitle': 'اپلیکیشنی پیدا نشد',
   'apps.emptyDescription': 'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
   'apps.viewApp': 'مشاهده جزئیات',
+  'apps.quickDownload': 'دانلود سریع',
+  'apps.featured': 'پیشنهاد ویژه برای شما',
   'apps.footerNote':
     'برای دیدن تصاویر، امکانات و لینک دریافت، روی هر اپلیکیشن کلیک کنید.',
 
@@ -561,6 +563,8 @@ const en: Dictionary = {
   'apps.emptyTitle': 'No apps found',
   'apps.emptyDescription': 'Try a different search term or category.',
   'apps.viewApp': 'View details',
+  'apps.quickDownload': 'Quick download',
+  'apps.featured': 'Featured for you',
   'apps.footerNote':
     'Click any app to see screenshots, features, and download links.',
 

@@ -1,12 +1,14 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import type { IconType } from 'react-icons';
 import {
   FaArrowLeft,
   FaArrowRight,
+  FaDownload,
   FaGlobe,
   FaMobileAlt,
   FaSearch,
+  FaStar,
   FaThLarge,
   FaTimes,
 } from 'react-icons/fa';
@@ -25,6 +27,8 @@ export interface CatalogPageItem {
   description: string;
   icon: string;
   link: string;
+  /** Direct store link (e.g. Cafe Bazaar) for the quick-download action. */
+  downloadUrl?: string;
   /** Absolute URL used in structured data; defaults to the internal product URL. */
   url?: string;
   categoryId: string;
@@ -55,6 +59,8 @@ export interface CatalogPageCopy {
   emptyTitle: string;
   emptyDescription: string;
   viewItem: string;
+  quickDownload?: string;
+  featuredLabel?: string;
   footerNote: string;
 }
 
@@ -70,6 +76,7 @@ type Props<T extends CatalogPageItem> = {
   matchesSearch: (item: T, query: string, categoryLabel: string) => boolean;
   copy: CatalogPageCopy;
   headerIcon: IconType;
+  highlightedSlug?: string;
   onNavigateHome?: () => void;
   onNavigateItem?: (link: string) => void;
 };
@@ -123,6 +130,7 @@ function CatalogPage<T extends CatalogPageItem>({
   matchesSearch,
   copy,
   headerIcon: HeaderIcon,
+  highlightedSlug,
   onNavigateHome,
   onNavigateItem,
 }: Props<T>) {
@@ -146,9 +154,44 @@ function CatalogPage<T extends CatalogPageItem>({
     [categories, categoryCounts],
   );
 
+  const normalizedHighlightSlug = highlightedSlug?.trim().toLowerCase();
+  const highlightedItem = useMemo(() => {
+    if (!normalizedHighlightSlug) return undefined;
+    return items.find(
+      (item) => item.slug.toLowerCase() === normalizedHighlightSlug,
+    );
+  }, [items, normalizedHighlightSlug]);
+
+  const highlightedRef = useRef<HTMLDivElement | null>(null);
+
+  // Arriving from the promo banner: glide down to the featured card so the
+  // highlighted app is actually on screen instead of only reordered.
+  useEffect(() => {
+    if (!highlightedItem) return;
+    const node = highlightedRef.current;
+    if (!node) return;
+    const reduceMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const timer = window.setTimeout(() => {
+      node.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [highlightedItem]);
+
+  const orderedItems = useMemo(() => {
+    if (!highlightedItem) return items;
+    return [
+      highlightedItem,
+      ...items.filter((item) => item !== highlightedItem),
+    ];
+  }, [highlightedItem, items]);
+
   const filteredItems = useMemo(
     () =>
-      items.filter((item) => {
+      orderedItems.filter((item) => {
         if (activeCategory !== 'all' && item.categoryId !== activeCategory) {
           return false;
         }
@@ -157,7 +200,7 @@ function CatalogPage<T extends CatalogPageItem>({
           categories[categories.length - 1];
         return matchesSearch(item, query, category?.label[language] ?? '');
       }),
-    [activeCategory, categories, items, language, matchesSearch, query],
+    [activeCategory, categories, language, matchesSearch, orderedItems, query],
   );
 
   const hasActiveFilters = activeCategory !== 'all' || query.trim() !== '';
@@ -476,19 +519,50 @@ function CatalogPage<T extends CatalogPageItem>({
                   const CategoryIcon =
                     categoryIcons[item.categoryId] ?? HeaderIcon;
                   const isExternal = /^https?:\/\//i.test(item.link);
+                  const isHighlighted = Boolean(
+                    highlightedItem && item === highlightedItem,
+                  );
 
                   return (
-                    <a
+                    <div
                       key={item.id}
-                      href={item.link}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      onClick={(event) => handleItemClick(event, item)}
-                      className="group card h-full overflow-hidden rounded-3xl border border-base-300 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                      ref={isHighlighted ? highlightedRef : undefined}
+                      data-highlighted={isHighlighted ? 'true' : undefined}
+                      className={`group card relative flex h-full flex-col overflow-hidden rounded-3xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                        isHighlighted
+                          ? 'border-primary/70 bg-gradient-to-br from-primary/10 via-base-100 to-base-100 shadow-lg ring-2 ring-primary/35 hover:border-primary'
+                          : 'border-base-300 bg-base-100 shadow-sm hover:border-primary/40'
+                      }`}
                     >
-                      <div className="flex h-full flex-col gap-3 p-4 sm:p-5">
+                      {isHighlighted ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-primary via-secondary to-accent"
+                        />
+                      ) : null}
+                      <a
+                        href={item.link}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        onClick={(event) => handleItemClick(event, item)}
+                        className="flex flex-1 flex-col gap-3 rounded-t-3xl p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50 sm:p-5"
+                      >
+                        {isHighlighted && copy.featuredLabel ? (
+                          <div className="flex items-center">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold text-primary-content shadow-sm">
+                              <FaStar className="h-3 w-3 shrink-0" />
+                              {copy.featuredLabel}
+                            </span>
+                          </div>
+                        ) : null}
                         <div className="flex items-start gap-3.5">
-                          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-base-200 shadow-md ring-2 ring-base-300 ring-offset-2 ring-offset-base-100 transition-all duration-300 group-hover:shadow-lg group-hover:ring-primary/60 sm:h-16 sm:w-16 sm:rounded-3xl">
+                          <div
+                            className={`h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-base-200 shadow-md ring-2 ring-offset-2 ring-offset-base-100 transition-all duration-300 group-hover:shadow-lg group-hover:ring-primary/60 sm:h-16 sm:w-16 sm:rounded-3xl ${
+                              isHighlighted
+                                ? 'ring-primary/50 shadow-lg'
+                                : 'ring-base-300'
+                            }`}
+                          >
                             <LazyImage
                               src={item.icon}
                               alt={item.name}
@@ -522,21 +596,44 @@ function CatalogPage<T extends CatalogPageItem>({
                             {item.description}
                           </p>
                         ) : null}
+                      </a>
 
-                        <div className="mt-auto flex items-center justify-end border-t border-base-300/70 pt-2.5">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary sm:text-xs">
-                            {copy.viewItem}
-                            <FaArrowLeft
-                              className={`h-3 w-3 transition-transform duration-200 ${
-                                language === 'en'
-                                  ? 'rotate-180 group-hover:translate-x-0.5'
-                                  : 'group-hover:-translate-x-0.5'
-                              }`}
-                            />
-                          </span>
-                        </div>
+                      <div
+                        className={`mt-auto flex flex-wrap items-center ${
+                          item.downloadUrl && copy.quickDownload
+                            ? 'justify-between'
+                            : 'justify-end'
+                        } gap-2 border-t border-base-300/70 px-4 pb-4 pt-3 sm:px-5 sm:pb-5`}
+                      >
+                        {item.downloadUrl && copy.quickDownload ? (
+                          <a
+                            href={item.downloadUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-bold text-primary-content shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:text-xs"
+                          >
+                            <FaDownload className="h-3 w-3 shrink-0" />
+                            {copy.quickDownload}
+                          </a>
+                        ) : null}
+                        <a
+                          href={item.link}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          onClick={(event) => handleItemClick(event, item)}
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-[11px] font-bold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:text-xs"
+                        >
+                          {copy.viewItem}
+                          <FaArrowLeft
+                            className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+                              language === 'en'
+                                ? 'rotate-180 group-hover:translate-x-0.5'
+                                : 'group-hover:-translate-x-0.5'
+                            }`}
+                          />
+                        </a>
                       </div>
-                    </a>
+                    </div>
                   );
                 })}
               </div>

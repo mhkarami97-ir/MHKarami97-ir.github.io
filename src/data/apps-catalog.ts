@@ -100,6 +100,8 @@ export interface AppCatalogItem {
   description: string;
   icon: string;
   link: string;
+  /** Direct store link (e.g. Cafe Bazaar) used by the quick-download action. */
+  downloadUrl?: string;
   categoryId: AppCategoryId;
   tags: string[];
 }
@@ -139,6 +141,7 @@ export function buildAppCatalog(
       description: product?.shortDescription || '',
       icon: product?.icon || item.imageUrl,
       link: item.link,
+      downloadUrl: product?.links.android,
       categoryId: APP_CATEGORY_MAP[key] ?? 'other',
       tags: product?.tags ?? [],
     });

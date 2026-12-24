@@ -48,6 +48,11 @@ type Props = {
 
 const AppsPage = ({ apps = [], onNavigateHome, onNavigateApp }: Props) => {
   const { language, t } = useLanguage();
+  const highlightedSlug =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('app')?.trim() ||
+        undefined
+      : undefined;
 
   const catalog = useMemo(
     () => buildAppCatalog(apps, language),
@@ -73,6 +78,8 @@ const AppsPage = ({ apps = [], onNavigateHome, onNavigateApp }: Props) => {
     emptyTitle: t('apps.emptyTitle'),
     emptyDescription: t('apps.emptyDescription'),
     viewItem: t('apps.viewApp'),
+    quickDownload: t('apps.quickDownload'),
+    featuredLabel: t('apps.featured'),
     footerNote: t('apps.footerNote'),
   };
 
@@ -86,6 +93,7 @@ const AppsPage = ({ apps = [], onNavigateHome, onNavigateApp }: Props) => {
       matchesSearch={matchesAppSearch}
       copy={copy}
       headerIcon={FaThLarge}
+      highlightedSlug={highlightedSlug}
       onNavigateHome={onNavigateHome}
       onNavigateItem={onNavigateApp}
     />
