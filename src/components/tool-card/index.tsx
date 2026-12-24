@@ -26,6 +26,9 @@ import {
   FaPenNib,
   FaBookReader,
   FaVideo,
+  FaArrowLeft,
+  FaGlobe,
+  FaThLarge,
 } from 'react-icons/fa';
 import { Profile } from '../../interfaces/profile';
 import {
@@ -185,10 +188,10 @@ const ListItem: React.FC<{
 };
 
 const ToolsCard = ({ profile, loading, tool }: Props) => {
-  const { language, t } = useLanguage();
+  const { language, t, localizePath } = useLanguage();
   const renderSkeleton = () => {
     const array = [];
-    for (let index = 0; index < 4; index++) {
+    for (let index = 0; index < 5; index++) {
       array.push(
         <ListItem
           key={index}
@@ -291,6 +294,31 @@ const ToolsCard = ({ profile, loading, tool }: Props) => {
                     />
                   );
                 })}
+              {tool && Object.keys(tool).length > 0 && (
+                <div className="my-1 border-t border-base-300/60" />
+              )}
+              <ListItem
+                icon={<FaThLarge />}
+                title={t('apps.breadcrumb')}
+                value={
+                  <FaArrowLeft
+                    aria-hidden="true"
+                    className={`h-3 w-3 ${language === 'en' ? 'rotate-180' : ''}`}
+                  />
+                }
+                link={localizePath('/apps')}
+              />
+              <ListItem
+                icon={<FaGlobe />}
+                title={t('websites.breadcrumb')}
+                value={
+                  <FaArrowLeft
+                    aria-hidden="true"
+                    className={`h-3 w-3 ${language === 'en' ? 'rotate-180' : ''}`}
+                  />
+                }
+                link={localizePath('/websites')}
+              />
             </Fragment>
           )}
         </div>
