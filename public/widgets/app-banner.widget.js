@@ -326,12 +326,6 @@
     return null;
   }
 
-  function getDismissCookieDomain() {
-    var host = window.location.hostname.toLowerCase();
-    if (/(^|\.)mhkarami97\.ir$/.test(host)) return 'mhkarami97.ir';
-    return null;
-  }
-
   function getDismissedUntil() {
     var localUntil = Number(safeGet(STORAGE_KEY) || 0);
     var cookieUntil = Number(readCookie(COOKIE_NAME) || 0);
@@ -352,8 +346,6 @@
         '; Path=/; Max-Age=' +
         Math.ceil(DISMISS_MS / 1000) +
         '; SameSite=Lax';
-      var domain = getDismissCookieDomain();
-      if (domain) cookie += '; Domain=.' + domain;
       if (window.location.protocol === 'https:') cookie += '; Secure';
       document.cookie = cookie;
     } catch (error) {
