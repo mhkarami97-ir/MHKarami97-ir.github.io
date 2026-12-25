@@ -27,7 +27,6 @@
   var DISMISS_MS = 5 * 60 * 60 * 1000;
   var SHOW_DELAY_MS = 1000;
   var CLOSE_COOLDOWN_MS = 3000;
-  var MOBILE_QUERY = '(max-width: 768px) and (pointer: coarse)';
   var RING_RADIUS = 16;
   var RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
@@ -371,14 +370,6 @@
     return path === '/apps' || path === '/apps.html';
   }
 
-  function isMobileViewport() {
-    try {
-      return window.matchMedia(MOBILE_QUERY).matches;
-    } catch (error) {
-      return false;
-    }
-  }
-
   function random() {
     try {
       if (window.crypto && window.crypto.getRandomValues) {
@@ -621,10 +612,10 @@
   }
 
   function scheduleShow() {
-    if (isDismissed() || isAppsPage() || !isMobileViewport()) return;
+    if (isDismissed() || isAppsPage()) return;
     showTimer = window.setTimeout(function () {
       showTimer = 0;
-      if (isDismissed() || isAppsPage() || !isMobileViewport()) return;
+      if (isDismissed() || isAppsPage()) return;
       if (activeHost) return;
       mountBanner();
     }, SHOW_DELAY_MS);
