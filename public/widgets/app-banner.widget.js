@@ -24,7 +24,7 @@
   var STORAGE_KEY = 'mhkarami97_app_banner_dismissed_until';
   var LAST_APP_KEY = 'mhkarami97_app_banner_last_app';
   var COOKIE_NAME = 'mhk_app_banner_off';
-  var DISMISS_MS = 5 * 60 * 60 * 1000;
+  var DISMISS_MS = 1 * 60 * 60 * 1000;
   var SHOW_DELAY_MS = 1000;
   var CLOSE_COOLDOWN_MS = 3000;
   var RING_RADIUS = 16;
