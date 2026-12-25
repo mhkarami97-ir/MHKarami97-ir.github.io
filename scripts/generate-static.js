@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
 import { fileURLToPath } from 'url';
+import { Resvg } from '@resvg/resvg-js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,8 +36,58 @@ console.log(
 const publicDir = path.join(rootDir, 'public');
 const pDir = path.join(publicDir, 'p');
 const enPDir = path.join(publicDir, 'en', 'p');
+const ogDir = path.join(publicDir, 'og');
 fs.mkdirSync(pDir, { recursive: true });
 fs.mkdirSync(enPDir, { recursive: true });
+fs.mkdirSync(ogDir, { recursive: true });
+
+function generateOgImage(product) {
+  const iconAbsPath = path.join(publicDir, product.icon.replace(/^\/+/, ''));
+  const iconBase64 = fs.readFileSync(iconAbsPath).toString('base64');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090d1a" />
+      <stop offset="0.5" stop-color="#13122a" />
+      <stop offset="1" stop-color="#1c1038" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#8d3bff" stop-opacity="0.5" />
+      <stop offset="0.55" stop-color="#6f48ff" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#6f48ff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+    <radialGradient id="frameFill" cx="50%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#2a2445" />
+      <stop offset="1" stop-color="#12101f" />
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.25" />
+    </linearGradient>
+    <filter id="frameShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+    <clipPath id="iconClip">
+      <rect x="474" y="189" width="252" height="252" rx="54" />
+    </clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <circle cx="600" cy="315" r="216" fill="none" stroke="#a78bfa" stroke-opacity="0.14" stroke-width="1.5" />
+  <circle cx="600" cy="315" r="264" fill="none" stroke="#a78bfa" stroke-opacity="0.07" stroke-width="1.5" />
+  <g filter="url(#frameShadow)">
+    <rect x="450" y="165" width="300" height="300" rx="68" fill="url(#frameFill)" stroke="url(#ring)" stroke-width="2.5" />
+  </g>
+  <image href="data:image/png;base64,${iconBase64}" x="474" y="189" width="252" height="252" preserveAspectRatio="xMidYMid meet" clip-path="url(#iconClip)" />
+  <text x="600" y="566" text-anchor="middle" font-family="Tahoma, Segoe UI, sans-serif" font-size="22" letter-spacing="1" fill="#cbd5e1" fill-opacity="0.55">mhkarami97.ir</text>
+</svg>`;
+  const png = new Resvg(svg).render().asPng();
+  fs.writeFileSync(path.join(ogDir, `${product.id}.png`), png);
+}
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -378,10 +429,7 @@ function renderProductPage(product, language) {
   const canonicalUrl = `https://mhkarami97.ir${prefix}/p/${product.id}`;
   const faUrl = `https://mhkarami97.ir/p/${product.id}`;
   const enUrl = `https://mhkarami97.ir/en/p/${product.id}`;
-  const ogImage =
-    product.screenshots && product.screenshots.length > 0
-      ? `https://mhkarami97.ir${product.screenshots[0]}`
-      : `https://mhkarami97.ir${product.icon}`;
+  const ogImage = `https://mhkarami97.ir/og/${product.id}.png`;
 
   const metaDesc = escapeHtml(product.shortDescription || product.title);
   const escapedTitle = escapeHtml(`${product.title} | ${labels.authorName}`);
@@ -481,6 +529,9 @@ function renderProductPage(product, language) {
     <meta property="og:title" content="${escapedTitle}" />
     <meta property="og:description" content="${metaDesc}" />
     <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapedTitle}" />
     <meta property="og:site_name" content="${labels.siteName}" />
     <meta property="og:locale" content="${labels.locale}" />
@@ -891,6 +942,8 @@ function renderProductPage(product, language) {
 }
 
 for (const product of products) {
+  generateOgImage(product);
+
   const faHtml = renderProductPage(product, 'fa');
   const faItemDir = path.join(pDir, product.id);
   fs.mkdirSync(faItemDir, { recursive: true });

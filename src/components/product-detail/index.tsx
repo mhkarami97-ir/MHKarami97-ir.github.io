@@ -296,9 +296,7 @@ const ProductDetail = ({
   const canonicalUrl = `https://mhkarami97.ir${language === 'en' ? '/en' : ''}/p/${product.id}`;
   const faUrl = `https://mhkarami97.ir/p/${product.id}`;
   const enUrl = `https://mhkarami97.ir/en/p/${product.id}`;
-  const ogImage = hasScreenshots
-    ? `https://mhkarami97.ir${screenshots[0]}`
-    : `https://mhkarami97.ir${product.icon}`;
+  const ogImage = `https://mhkarami97.ir/og/${product.id}.png`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -361,6 +359,9 @@ const ProductDetail = ({
             content={product.shortDescription || product.fullDescription}
           />
           <meta property="og:image" content={ogImage} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
           <meta
             property="og:site_name"
             content={
