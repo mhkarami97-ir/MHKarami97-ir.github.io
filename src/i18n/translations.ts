@@ -82,7 +82,7 @@ const fa: Dictionary = {
   'product.viewAll': 'مشاهده همه موارد',
   'product.reportIssue': 'گزارش مشکل یا پیشنهاد قابلیت جدید برای این محصول',
   'product.reportIssueQuery': 'گزارش مشکل یا پیشنهاد درباره {name}',
-  'product.designedBy': 'طراحی و توسعه با ❤️ توسط',
+  'product.designedBy': 'طراحی و توسعه توسط',
   'product.imageAlt': '{name} - تصویر {index}',
   'product.fullscreenAlt': '{name} - تمام‌صفحه {index}',
   'product.closeEsc': 'بستن (Esc)',
@@ -515,7 +515,7 @@ const en: Dictionary = {
   'product.reportIssue':
     'Report an issue or suggest a new feature for this product',
   'product.reportIssueQuery': 'Report an issue or suggestion about {name}',
-  'product.designedBy': 'Designed and developed with ❤️ by',
+  'product.designedBy': 'Designed by',
   'product.imageAlt': '{name} - image {index}',
   'product.fullscreenAlt': '{name} - fullscreen {index}',
   'product.closeEsc': 'Close (Esc)',

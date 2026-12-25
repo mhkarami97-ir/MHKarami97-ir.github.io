@@ -284,6 +284,8 @@ export function App({ config }: { config: Config }) {
       ) : route.view === 'product' && route.slug ? (
         <ProductDetail
           slug={route.slug}
+          theme={theme}
+          onToggleTheme={toggleTheme}
           onNavigateHome={() => navigate('/')}
           onNavigateProduct={(id) => navigate(`/p/${id}`)}
         />

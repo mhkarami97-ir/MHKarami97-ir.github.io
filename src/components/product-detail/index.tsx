@@ -21,6 +21,8 @@ import {
   FaSpinner,
   FaImages,
   FaDownload,
+  FaMoon,
+  FaSun,
 } from 'react-icons/fa';
 import { SiJetbrains, SiNuget } from 'react-icons/si';
 import { ProductConfig } from '../../data/products';
@@ -30,16 +32,27 @@ import LazyImage from '../lazy-image';
 import LanguageSwitcher from '../language-switcher';
 import { skeleton } from '../../utils';
 import { useLanguage } from '../../i18n';
+import type { Theme } from '../../theme';
 
 interface Props {
   slug: string;
+  theme: Theme;
+  onToggleTheme: () => void;
   onNavigateHome?: () => void;
   onNavigateProduct?: (id: string) => void;
 }
 
-const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
+const ProductDetail = ({
+  slug,
+  theme,
+  onToggleTheme,
+  onNavigateHome,
+  onNavigateProduct,
+}: Props) => {
   const { language, dir, t, localizePath } = useLanguage();
   const product: ProductConfig | undefined = getProductById(slug, language);
+  const isDark = theme === 'dark';
+  const toggleLabel = isDark ? t('common.lightMode') : t('common.darkMode');
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({});
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
@@ -1073,19 +1086,35 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                 <span>{t('product.reportIssue')}</span>
               </a>
             </div>
-            <p>
-              {t('product.designedBy')}{' '}
-              <a
-                href="https://mhkarami97.ir"
-                className="text-primary hover:underline font-bold"
-              >
-                {language === 'en'
-                  ? 'Mohammad Hossein Karami'
-                  : 'محمد حسین کرمی'}
-              </a>
-            </p>
-            <div className="flex justify-center pt-1">
-              <LanguageSwitcher />
+            <div className="flex items-center justify-between gap-2 text-[11px] leading-normal">
+              <p className="min-w-0 flex-1 truncate text-start">
+                {t('product.designedBy')}{' '}
+                <a
+                  href="https://mhkarami97.ir"
+                  className="text-primary hover:underline font-bold"
+                >
+                  {language === 'en'
+                    ? 'Mohammad Hossein Karami'
+                    : 'محمد حسین کرمی'}
+                </a>
+              </p>
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={toggleLabel}
+                  title={toggleLabel}
+                  aria-pressed={isDark}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-base-300 bg-base-100/90 text-base-content/70 shadow-sm transition-colors hover:bg-base-200 hover:text-base-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 sm:h-8 sm:w-8"
+                >
+                  {isDark ? (
+                    <FaSun className="h-3.5 w-3.5" />
+                  ) : (
+                    <FaMoon className="h-3.5 w-3.5" />
+                  )}
+                </button>
+                <LanguageSwitcher />
+              </div>
             </div>
           </footer>
         </div>

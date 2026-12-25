@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="procyon">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('gitprofile-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            storedTheme === 'dark' ? 'dark' : 'light',
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     <title>Persian Calendar | Telegram Bot | Mohammad Hossein Karami</title>
 
     <meta name="title" content="Persian Calendar | Telegram Bot | Mohammad Hossein Karami" />
@@ -50,11 +63,55 @@
     <style>
       :root {
         --primary: #6f48ff;
+        --primary-fill: #6f48ff;
         --secondary: #8d3bff;
         --bg-page: #f2f3f8;
         --bg-card: #ffffff;
         --text: #2a2730;
         --border: #e2e4ed;
+        --muted: #555;
+        --muted-2: #666;
+        --muted-3: #777;
+        --surface: #f8f9fc;
+        --surface-2: #f0f1f5;
+        --chip-border: #ddd;
+        --nav-bg: rgba(255, 255, 255, 0.9);
+        --primary-soft: rgba(111, 72, 255, 0.08);
+        --primary-border: rgba(111, 72, 255, 0.2);
+        --primary-soft-2: rgba(111, 72, 255, 0.1);
+        --primary-soft-3: rgba(111, 72, 255, 0.12);
+        --preview-bg: #f8f9fd;
+        --preview-glow: rgba(111, 72, 255, 0.05);
+        --preview-shadow: rgba(0, 0, 0, 0.02);
+        --btn-secondary-bg: #2a2730;
+        --btn-neutral-bg: #1a1a24;
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.05);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #a595ff;
+        --secondary: #c2a3ff;
+        --bg-page: #15191e;
+        --bg-card: #1d232a;
+        --text: #e6eaf0;
+        --border: #2f3a46;
+        --muted: #b3bcc9;
+        --muted-2: #a6adbb;
+        --muted-3: #9aa3b2;
+        --surface: #232b34;
+        --surface-2: #2a323c;
+        --chip-border: #3a4654;
+        --nav-bg: rgba(29, 35, 42, 0.9);
+        --primary-soft: rgba(165, 149, 255, 0.14);
+        --primary-border: rgba(165, 149, 255, 0.28);
+        --primary-soft-2: rgba(165, 149, 255, 0.16);
+        --primary-soft-3: rgba(165, 149, 255, 0.2);
+        --preview-bg: #1a2027;
+        --preview-glow: rgba(165, 149, 255, 0.12);
+        --preview-shadow: rgba(0, 0, 0, 0.25);
+        --btn-secondary-bg: #374151;
+        --btn-neutral-bg: #11161c;
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.35);
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
@@ -68,26 +125,26 @@
       .container { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
       .nav-top {
         display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
+        background: var(--nav-bg); backdrop-filter: blur(8px);
         border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px;
         margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         flex-wrap: wrap;
       }
-      .btn-back, .btn-lang {
+      .btn-back {
         display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
-        background: rgba(111,72,255,0.08); border: 1px solid rgba(111,72,255,0.2); border-radius: 12px;
+        background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 12px;
         color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 700;
         transition: all 0.2s;
       }
-      .btn-back:hover, .btn-lang:hover { background: var(--primary); color: #fff; }
-      .breadcrumb { font-size: 13px; color: #666; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .btn-back:hover { background: var(--primary-fill); color: #fff; }
+      .breadcrumb { font-size: 13px; color: var(--muted-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .breadcrumb-badge {
-        background: rgba(111,72,255,0.1); color: var(--primary); padding: 2px 8px;
+        background: var(--primary-soft-2); color: var(--primary); padding: 2px 8px;
         border-radius: 9999px; font-weight: 600; font-size: 12px;
       }
       .hero-card {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
-        padding: 36px 28px; box-shadow: 0 10px 30px -8px rgba(0,0,0,0.05);
+        padding: 36px 28px; box-shadow: var(--card-shadow);
         display: flex; flex-direction: column; gap: 28px; margin-bottom: 24px;
       }
       @media (min-width: 640px) {
@@ -95,7 +152,7 @@
       }
       .product-icon {
         width: 124px; height: 124px; border-radius: 28px; object-fit: cover;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.08); border: 3px solid rgba(111,72,255,0.2);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08); border: 3px solid var(--primary-border);
         flex-shrink: 0; margin: 0 auto;
       }
       .hero-content { flex-grow: 1; }
@@ -104,9 +161,9 @@
         display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px;
         font-weight: 600; color: var(--primary); border: 1px solid var(--primary);
       }
-      .badge-free { background: #f0f1f5; color: #555; border: 1px solid #ddd; }
+      .badge-free { background: var(--surface-2); color: var(--muted); border: 1px solid var(--chip-border); }
       h1 { font-size: 26px; font-weight: 800; margin-bottom: 10px; color: var(--text); line-height: 1.4; }
-      .short-desc { font-size: 16px; color: #555; margin-bottom: 22px; line-height: 1.7; }
+      .short-desc { font-size: 16px; color: var(--muted); margin-bottom: 22px; line-height: 1.7; }
       .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
       .btn-action {
         display: inline-flex; flex-direction: column; text-align: left;
@@ -116,13 +173,13 @@
       .btn-action:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
       .btn-sub { font-size: 11px; opacity: 0.85; font-weight: normal; margin-bottom: 2px; }
       .btn-main { font-size: 14px; font-weight: 700; }
-      .btn-primary-action { background: var(--primary); color: #fff; }
-      .btn-secondary-action { background: #2a2730; color: #fff; }
-      .btn-neutral-action { background: #1a1a24; color: #fff; }
+      .btn-primary-action { background: var(--primary-fill); color: #fff; }
+      .btn-secondary-action { background: var(--btn-secondary-bg); color: #fff; }
+      .btn-neutral-action { background: var(--btn-neutral-bg); color: #fff; }
       .btn-info-action { background: #0284c7; color: #fff; }
       .section-card {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
-        padding: 28px; box-shadow: 0 10px 30px -8px rgba(0,0,0,0.05); margin-bottom: 24px;
+        padding: 28px; box-shadow: var(--card-shadow); margin-bottom: 24px;
       }
       .section-header {
         display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -131,19 +188,19 @@
       }
       .section-title { font-size: 20px; font-weight: 800; color: var(--text); }
       .badge-count {
-        background: #f0f1f5; color: #555; padding: 4px 10px; border-radius: 9999px;
+        background: var(--surface-2); color: var(--muted); padding: 4px 10px; border-radius: 9999px;
         font-size: 12px; font-weight: 600;
       }
-      .header-badges { font-size: 12px; color: #777; display: flex; align-items: center; gap: 6px; }
+      .header-badges { font-size: 12px; color: var(--muted-3); display: flex; align-items: center; gap: 6px; }
       .features-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 640px) { .features-grid { grid-template-columns: 1fr 1fr; } }
       .feature-item {
         display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
-        background: #f8f9fc; border: 1px solid var(--border); border-radius: 16px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
         font-size: 14px; font-weight: 500; line-height: 1.6;
       }
       .feature-item .check {
-        color: var(--primary); font-weight: bold; background: rgba(111,72,255,0.12);
+        color: var(--primary); font-weight: bold; background: var(--primary-soft-3);
         width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
         border-radius: 50%; flex-shrink: 0; margin-top: 2px;
       }
@@ -153,7 +210,7 @@
       .dot-yellow { background: #ffbd2e; }
       .dot-green { background: #27c93f; }
       .preview-box {
-        background: radial-gradient(circle at center, rgba(111,72,255,0.05) 0%, rgba(0,0,0,0.02) 100%), #f8f9fd;
+        background: radial-gradient(circle at center, var(--preview-glow) 0%, var(--preview-shadow) 100%), var(--preview-bg);
         border: 1px solid var(--border); border-radius: 20px;
         padding: 24px; display: flex; justify-content: center; align-items: center;
         min-height: 360px; margin-bottom: 18px; overflow: hidden;
@@ -174,10 +231,10 @@
         transition: transform 0.2s, border-color 0.2s;
       }
       .screenshot-img:hover { transform: scale(1.05); border-color: var(--primary); }
-      .description-body { font-size: 15px; color: #444; line-height: 1.9; }
+      .description-body { font-size: 15px; color: var(--muted); line-height: 1.9; }
       .description-body p { margin-bottom: 16px; text-align: justify; }
       .desc-list {
-        background: #f8f9fc; border: 1px solid var(--border); border-radius: 16px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
         padding: 16px 20px; list-style: none; margin: 16px 0;
       }
       .desc-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 14px; }
@@ -186,11 +243,62 @@
       .desc-footer {
         margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
         display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-        font-size: 13px; color: #666;
+        font-size: 13px; color: var(--muted-2);
       }
       .desc-footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
-      footer { text-align: center; font-size: 13px; color: #777; margin-top: 36px; padding: 24px; }
-      footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+      .site-footer {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        flex-wrap: nowrap; margin-top: 36px; padding: 20px 4px 4px;
+        border-top: 1px solid var(--border); font-size: 11px; line-height: 1.5; color: var(--muted-3);
+      }
+      .footer-credit {
+        margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .footer-credit a { color: var(--primary); text-decoration: none; font-weight: 700; }
+      .footer-credit a:hover { text-decoration: underline; }
+      .footer-controls { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; flex-shrink: 0; }
+      .theme-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; padding: 0; cursor: pointer;
+        border-radius: 9999px; border: 1px solid var(--border);
+        background: var(--bg-card); color: var(--muted-2);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+      .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      .theme-toggle .icon-sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      .lang-switcher {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border-radius: 9999px; border: 1px solid var(--border);
+        background: var(--bg-card); box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      }
+      .lang-globe {
+        display: inline-flex; align-items: center; padding-inline-start: 8px; padding-inline-end: 4px;
+        color: var(--muted-3);
+      }
+      .lang-globe svg { width: 14px; height: 14px; }
+      .lang-option {
+        display: inline-flex; align-items: center; border-radius: 9999px;
+        padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 1.5;
+        color: var(--muted-2); text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .site-footer a.lang-option:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+      .lang-option.is-active {
+        background: var(--primary-fill); color: #fff; cursor: default;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      }
+      @media (max-width: 639px) {
+        .lang-globe { display: none; }
+        .lang-option { padding: 3px 8px; font-size: 11px; }
+        .site-footer { gap: 6px; font-size: 10px; }
+        .footer-controls { gap: 6px; }
+        .theme-toggle { width: 28px; height: 28px; }
+      }
     </style>
   </head>
   <body>
@@ -205,7 +313,6 @@
             <span>/</span>
             <strong>Persian Calendar</strong>
           </div>
-          <a href="/p/my_persian_date_bot" class="btn-lang" hreflang="fa" lang="fa">فارسی</a>
         </nav>
 
         <article class="hero-card">
@@ -256,8 +363,21 @@
         </div>
       </section>
 
-        <footer>
-          <p>Designed and developed with ❤️ by <a href="https://mhkarami97.ir">Mohammad Hossein Karami</a></p>
+        <footer class="site-footer">
+          <p class="footer-credit">Designed by <a href="https://mhkarami97.ir">Mohammad Hossein Karami</a></p>
+          <div class="footer-controls">
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <div class="lang-switcher" role="group" aria-label="Language">
+              <span class="lang-globe" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <a href="/p/my_persian_date_bot" class="lang-option" hreflang="fa" lang="fa" data-lang="fa">فارسی</a>
+              <span class="lang-option is-active" lang="en" aria-current="true">English</span>
+            </div>
+          </div>
         </footer>
       </div>
     </div>
@@ -269,18 +389,55 @@
         } catch (error) {
           // Ignore storage errors.
         }
-        var link = document.querySelector('.btn-lang');
-        if (!link) return;
-        link.addEventListener('click', function () {
-          try {
-            localStorage.setItem(
-              'mhkarami97-language',
-              link.getAttribute('hreflang'),
-            );
-          } catch (error) {
-            // Ignore storage errors.
-          }
-        });
+
+        var root = document.documentElement;
+        var themeToggle = document.getElementById('theme-toggle');
+
+        function getTheme() {
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          if (!themeToggle) return;
+          var isDark = theme === 'dark';
+          var label = isDark
+            ? "Light mode"
+            : "Dark mode";
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+
+        applyTheme(getTheme());
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('gitprofile-theme', nextTheme);
+            } catch (error) {
+              // Ignore storage errors.
+            }
+            applyTheme(nextTheme);
+          });
+        }
+
+        var languageLinks = document.querySelectorAll(
+          '.lang-option[data-lang]',
+        );
+        for (var i = 0; i < languageLinks.length; i += 1) {
+          languageLinks[i].addEventListener('click', function () {
+            try {
+              localStorage.setItem(
+                'mhkarami97-language',
+                this.getAttribute('data-lang'),
+              );
+            } catch (error) {
+              // Ignore storage errors.
+            }
+          });
+        }
       })();
     </script>
   </body>
