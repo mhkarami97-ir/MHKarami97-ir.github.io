@@ -86,6 +86,8 @@ const LABELS = {
     licenseValue: 'کاملاً رایگان برای عموم کاربران',
     developer: 'توسعه‌دهنده:',
     designedBy: 'طراحی و توسعه توسط',
+    reportIssue: 'گزارش مشکل یا پیشنهاد قابلیت جدید برای این محصول',
+    reportIssueQuery: (name) => `گزارش مشکل یا پیشنهاد درباره ${name}`,
     authorName: 'محمد حسین کرمی',
     appBadge: 'PWA / وب‌اپلیکیشن',
     mainImageAlt: (name) => `${name} - تصویر اصلی`,
@@ -136,6 +138,8 @@ const LABELS = {
     licenseValue: 'Completely free for all users',
     developer: 'Developer:',
     designedBy: 'Designed by',
+    reportIssue: 'Report an issue or suggest a new feature for this product',
+    reportIssueQuery: (name) => `Report an issue or suggestion about ${name}`,
     authorName: 'Mohammad Hossein Karami',
     appBadge: 'PWA / Web app',
     mainImageAlt: (name) => `${name} - main image`,
@@ -384,6 +388,7 @@ function renderProductPage(product, language) {
   const escapedName = escapeHtml(product.name);
   const escapedCategory = escapeHtml(product.category);
   const switchHref = isEnglish ? `/p/${product.id}` : `/en/p/${product.id}`;
+  const reportHref = `${prefix}/contact?category=bug&app=${encodeURIComponent(product.name)}&title=${encodeURIComponent(labels.reportIssueQuery(product.name))}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -564,7 +569,10 @@ function renderProductPage(product, language) {
         direction: ${labels.dir};
         text-align: ${isEnglish ? 'left' : 'right'};
       }
-      .container { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
+      .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 16px; }
+      @media (min-width: 1024px) {
+        .container { padding-bottom: 20px; }
+      }
       .nav-top {
         display: flex; align-items: center; justify-content: space-between; gap: 12px;
         background: var(--nav-bg); backdrop-filter: blur(8px);
@@ -623,6 +631,7 @@ function renderProductPage(product, language) {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
         padding: 28px; box-shadow: var(--card-shadow); margin-bottom: 24px;
       }
+      .section-card:last-of-type { margin-bottom: 0; }
       .section-header {
         display: flex; align-items: center; justify-content: space-between; gap: 12px;
         border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
@@ -689,10 +698,21 @@ function renderProductPage(product, language) {
       }
       .desc-footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
       .site-footer {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        flex-wrap: nowrap; margin-top: 36px; padding: 20px 4px 4px;
-        border-top: 1px solid var(--border); font-size: 11px; line-height: 1.5; color: var(--muted-3);
+        margin-top: 20px; padding: 12px 4px 0;
+        border-top: 1px solid var(--border);
+        font-size: 11px; line-height: 1.5; color: var(--muted-3);
       }
+      .footer-report-row { margin-bottom: 10px; text-align: center; }
+      .footer-report {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 14px; border-radius: 12px;
+        background: var(--bg-card); border: 1px solid var(--border);
+        color: var(--muted-2); font-size: 12px; font-weight: 600;
+        text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .footer-report:hover { border-color: var(--primary); color: var(--primary); }
+      .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
       .footer-credit {
         margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
@@ -737,7 +757,10 @@ function renderProductPage(product, language) {
       @media (max-width: 639px) {
         .lang-globe { display: none; }
         .lang-option { padding: 3px 8px; font-size: 11px; }
-        .site-footer { gap: 6px; font-size: 10px; }
+        .site-footer { padding-top: 10px; }
+        .footer-report-row { margin-bottom: 8px; }
+        .footer-report { padding: 5px 12px; font-size: 11px; }
+        .footer-row { gap: 6px; font-size: 10px; }
         .footer-controls { gap: 6px; }
         .theme-toggle { width: 28px; height: 28px; }
       }
@@ -777,8 +800,12 @@ function renderProductPage(product, language) {
         ${buildDescription(product, language)}
 
         <footer class="site-footer">
-          <p class="footer-credit">${labels.designedBy} <a href="https://mhkarami97.ir">${labels.authorName}</a></p>
-          <div class="footer-controls">
+          <div class="footer-report-row">
+            <a href="${reportHref}" class="footer-report">${labels.reportIssue}</a>
+          </div>
+          <div class="footer-row">
+            <p class="footer-credit">${labels.designedBy} <a href="https://mhkarami97.ir">${labels.authorName}</a></p>
+            <div class="footer-controls">
             <button type="button" id="theme-toggle" class="theme-toggle" aria-label="${labels.darkMode}" title="${labels.darkMode}" aria-pressed="false">
               <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
               <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -795,6 +822,7 @@ function renderProductPage(product, language) {
               <a href="${switchHref}" class="lang-option" hreflang="en" lang="en" data-lang="en">English</a>`
               }
             </div>
+          </div>
           </div>
         </footer>
       </div>

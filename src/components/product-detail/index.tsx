@@ -331,7 +331,7 @@ const ProductDetail = ({
   return (
     <HelmetProvider>
       <div
-        className="fade-in min-h-screen bg-base-200/40 py-6 px-4 sm:px-6 lg:px-8 text-base-content"
+        className="fade-in min-h-screen bg-base-200/40 pt-6 pb-3 px-4 sm:px-6 lg:px-8 text-base-content"
         dir={dir}
       >
         <Helmet>
@@ -1071,7 +1071,7 @@ const ProductDetail = ({
           )}
 
           {/* Footer Bar - Address URL Removed */}
-          <footer className="text-center text-xs text-base-content/60 py-8 space-y-3">
+          <footer className="text-center text-xs text-base-content/60 pt-1 pb-1 space-y-2.5">
             <div>
               <a
                 href={localizePath(
