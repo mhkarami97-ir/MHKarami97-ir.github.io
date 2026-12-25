@@ -440,7 +440,7 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                       {product.category}
                     </span>
                     {product.type === 'app' && (
-                      <span className="badge badge-secondary badge-outline px-3 py-1">
+                      <span className="badge badge-primary badge-outline px-3 py-1">
                         {t('product.webApp')}
                       </span>
                     )}
@@ -457,25 +457,25 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                   )}
 
                   {/* Action Buttons */}
-                  <div className="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                  <div className="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-1.5">
                     {/* App Buttons (Android + iOS) */}
                     {product.type === 'app' && (
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
+                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 w-full sm:w-auto">
                         {product.links.android && (
                           <a
                             href={product.links.android}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-primary rounded-2xl gap-3 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-5 py-2.5 h-auto"
+                            className="btn btn-primary rounded-2xl gap-1.5 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-2 py-2.5 h-auto"
                           >
-                            <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                              <FaAndroid className="w-5 h-5 text-white" />
+                            <div className="w-6 h-6 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                              <FaAndroid className="w-4 h-4 text-white" />
                             </div>
                             <div className="text-start">
-                              <div className="text-[11px] opacity-80 font-normal">
+                              <div className="text-[10px] opacity-80 font-normal whitespace-nowrap">
                                 {t('product.getAndroidSub')}
                               </div>
-                              <div className="text-sm font-bold">
+                              <div className="text-xs font-bold whitespace-nowrap">
                                 {t('product.getAndroid')}
                               </div>
                             </div>
@@ -486,16 +486,16 @@ const ProductDetail = ({ slug, onNavigateHome, onNavigateProduct }: Props) => {
                             href={product.links.ios}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-secondary rounded-2xl gap-3 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-5 py-2.5 h-auto"
+                            className="btn btn-primary rounded-2xl gap-1.5 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-2 py-2.5 h-auto"
                           >
-                            <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                              <FaApple className="w-5 h-5 text-white" />
+                            <div className="w-6 h-6 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                              <FaApple className="w-4 h-4 text-white" />
                             </div>
                             <div className="text-start">
-                              <div className="text-[11px] opacity-80 font-normal">
+                              <div className="text-[10px] opacity-80 font-normal whitespace-nowrap">
                                 {t('product.webSub')}
                               </div>
-                              <div className="text-sm font-bold">
+                              <div className="text-xs font-bold whitespace-nowrap">
                                 {t('product.web')}
                               </div>
                             </div>
