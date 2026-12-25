@@ -329,7 +329,7 @@ const ProductDetail = ({
   return (
     <HelmetProvider>
       <div
-        className="fade-in min-h-screen bg-base-200/40 pt-6 pb-3 px-4 sm:px-6 lg:px-8 text-base-content"
+        className="fade-in min-h-screen bg-base-200/40 pt-6 pb-1 px-4 sm:px-6 lg:px-8 sm:pb-3 text-base-content"
         dir={dir}
       >
         <Helmet>
