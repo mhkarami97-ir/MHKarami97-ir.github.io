@@ -816,6 +816,9 @@
       '.mhk-link:focus-visible{outline:2px solid #6F48FF;outline-offset:3px}' +
       '.mhk-icon-wrap{position:relative;width:54px;height:54px;flex:0 0 54px;border-radius:16px;overflow:hidden;background:#eeeaff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(76,46,180,.2),0 0 0 1px rgba(111,72,255,.12)}' +
       '.mhk-card.is-dark .mhk-icon-wrap{background:#2a2247;box-shadow:0 4px 12px rgba(0,0,0,.38),0 0 0 1px rgba(163,133,255,.16)}' +
+      ':host([data-kind="site"]) .mhk-card:not(.is-dark) .mhk-icon-wrap{background:#ffffff;box-shadow:0 4px 12px rgba(76,46,180,.16),0 0 0 1px rgba(111,72,255,.22)}' +
+      ':host([data-kind="site"]) .mhk-card:not(.is-dark) .mhk-icon-fallback{background:transparent;color:#6F48FF}' +
+      ':host([data-kind="site"]) .mhk-card.is-dark .mhk-icon-fallback{background:transparent;color:#c9b8ff}' +
       '.mhk-icon-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6F48FF,#A27AFF)}' +
       '.mhk-icon{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:cover}' +
       '.mhk-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right}' +
