@@ -21,6 +21,7 @@
   }
 
   var APPS_PAGE_URL = assetOrigin + '/apps';
+  var WEBSITES_PAGE_URL = assetOrigin + '/websites';
   var STORAGE_KEY = 'mhkarami97_app_banner_dismissed_until';
   var LAST_APP_KEY = 'mhkarami97_app_banner_last_app';
   var LAST_SITE_KEY = 'mhkarami97_app_banner_last_site';
@@ -292,176 +293,152 @@
   ];
 
   // Websites listed in gitprofile.config.ts -> projects.external.projects.
-  // `link` points at the site's own detail page on mhkarami97.ir (the same
-  // target the /websites page uses for each card).
+  // The banner sends visitors to the /websites page with `?site=<slug>` so the
+  // matching card is highlighted and scrolled into view.
   var WEBSITES = [
     {
       slug: 'tarfand',
       name: 'آی ترفند',
       icon: '/icons/09.png',
       desc: 'ترفندهای کاربردی حوضه تکنولوژی',
-      link: '/p/tarfand',
     },
     {
       slug: 'blog',
       name: 'وبلاگ',
       icon: '/icons/12.png',
       desc: 'وبلاگ روزمرگی‌های برنامه‌نویسی',
-      link: '/p/blog',
     },
     {
       slug: 'book',
       name: 'کتابخانه',
       icon: '/icons/03.png',
       desc: 'کتاب‌های خوانده شده',
-      link: '/p/book',
     },
     {
       slug: 'video',
       name: 'فیلم‌خانه',
       icon: '/icons/05.png',
       desc: 'فیلم‌های دیده شده',
-      link: '/p/video',
     },
     {
       slug: 'travel',
       name: 'سفرنامه',
       icon: '/icons/06.png',
       desc: 'سفرهای رفته',
-      link: '/p/travel',
     },
     {
       slug: 'trip',
       name: 'کلیپ',
       icon: '/icons/31.png',
       desc: 'کلیپ سفرهای رفته شده',
-      link: '/p/trip',
     },
     {
       slug: 'poem',
       name: 'شعر‌خانه',
       icon: '/icons/11.png',
       desc: 'شعرهای خوانده شده',
-      link: '/p/poem',
     },
     {
       slug: 'trick',
       name: 'فوت‌و‌فن',
       icon: '/icons/16.png',
       desc: 'نکات کاربردی',
-      link: '/p/trick',
     },
     {
       slug: 'sentence',
       name: 'جملات انگیزشی',
       icon: '/icons/13.png',
       desc: 'جملات انگیزشی بزرگان',
-      link: '/p/sentence',
     },
     {
       slug: 'link',
       name: 'لینکدونی',
       icon: '/icons/02.png',
       desc: 'لینک سایت‌های کاربردی',
-      link: '/p/link',
     },
     {
       slug: 'event',
       name: 'ایونت',
       icon: '/icons/14.png',
       desc: 'ایونت‌های طبیعت‌گردی',
-      link: '/p/event',
     },
     {
       slug: 'film',
       name: 'فیلم آموزشی',
       icon: '/icons/04.png',
       desc: 'فیلم آموزش',
-      link: '/p/film',
     },
     {
       slug: 'experience',
       name: 'تجربه',
       icon: '/icons/17.png',
       desc: 'تجربه',
-      link: '/p/experience',
     },
     {
       slug: 'learn',
       name: 'کلاس',
       icon: '/icons/07.png',
       desc: 'کلاس درس',
-      link: '/p/learn',
     },
     {
       slug: 'dictionary',
       name: 'دیکشنری',
       icon: '/icons/18.png',
       desc: 'لغات کاربردی',
-      link: '/p/dictionary',
     },
     {
       slug: 'algorithm',
       name: 'الگوریتم',
       icon: '/icons/20.png',
       desc: 'سوالات الگوریتمی',
-      link: '/p/algorithm',
     },
     {
       slug: 'list',
       name: 'لایف لیست',
       icon: '/icons/22.png',
       desc: 'لایف لیست',
-      link: '/p/list',
     },
     {
       slug: 'prompt',
       name: 'پرامپ',
       icon: '/icons/23.png',
       desc: 'لیست پرامپت',
-      link: '/p/prompt',
     },
     {
       slug: 'date',
       name: 'تاریخ',
       icon: '/icons/24.png',
       desc: 'اتفاقات تاریخی',
-      link: '/p/date',
     },
     {
       slug: 'teach',
       name: 'آموزش',
       icon: '/icons/26.png',
       desc: 'محتوای آموزشی',
-      link: '/p/teach',
     },
     {
       slug: 'economy',
       name: 'اقتصاد',
       icon: '/icons/29.png',
       desc: 'اقتصاد به زبان ساده',
-      link: '/p/economy',
     },
     {
       slug: 'politic',
       name: 'سیاست',
       icon: '/icons/27.png',
       desc: 'سیاست به زبان ساده',
-      link: '/p/politic',
     },
     {
       slug: 'science',
       name: 'علمی',
       icon: '/icons/30.png',
       desc: 'علم به زبان ساده',
-      link: '/p/science',
     },
     {
       slug: 'person',
       name: 'روانشناسی',
       icon: '/icons/28.png',
       desc: 'مطالب حوزه انسانی',
-      link: '/p/person',
     },
   ];
 
@@ -576,7 +553,6 @@
       icon: entry.icon,
       desc: entry.desc,
       pitch: entry.pitch,
-      link: entry.link,
     };
   }
 
@@ -779,17 +755,17 @@
       ? 'بستن بنر معرفی سایت'
       : 'بستن بنر معرفی اپلیکیشن';
     var linkLabel = isSite
-      ? item.name + '؛ مشاهده صفحه وب‌سایت'
+      ? item.name + '؛ مشاهده در صفحه وب‌سایت‌ها'
       : item.name + '؛ مشاهده در صفحه اپلیکیشن‌ها';
     var href;
     if (isSite) {
       var sitePrefix = /^\/en(?:\/|$)/i.test(window.location.pathname || '')
-        ? '/en'
-        : '';
+        ? '/en/websites'
+        : '/websites';
       href =
         window.location.origin === assetOrigin
-          ? sitePrefix + item.link
-          : assetOrigin + item.link;
+          ? sitePrefix + '?site=' + encodeURIComponent(item.slug)
+          : WEBSITES_PAGE_URL + '?site=' + encodeURIComponent(item.slug);
     } else {
       var targetUrl = APPS_PAGE_URL + '?app=' + encodeURIComponent(item.slug);
       var appsPrefix = /^\/en(?:\/|$)/i.test(window.location.pathname || '')

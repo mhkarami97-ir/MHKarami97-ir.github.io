@@ -49,6 +49,12 @@ const WebsitesPage = ({
 }: Props) => {
   const { language, t } = useLanguage();
 
+  const highlightedSlug =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('site')?.trim() ||
+        undefined
+      : undefined;
+
   const catalog = useMemo(
     () => buildWebsiteCatalog(websites, language),
     [websites, language],
@@ -86,6 +92,7 @@ const WebsitesPage = ({
       matchesSearch={matchesWebsiteSearch}
       copy={copy}
       headerIcon={FaGlobe}
+      highlightedSlug={highlightedSlug}
       onNavigateHome={onNavigateHome}
       onNavigateItem={onNavigateItem}
     />
