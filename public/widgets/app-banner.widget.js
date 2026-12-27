@@ -23,9 +23,11 @@
   var APPS_PAGE_URL = assetOrigin + '/apps';
   var STORAGE_KEY = 'mhkarami97_app_banner_dismissed_until';
   var LAST_APP_KEY = 'mhkarami97_app_banner_last_app';
+  var LAST_SITE_KEY = 'mhkarami97_app_banner_last_site';
   var COOKIE_NAME = 'mhk_app_banner_off';
   var DISMISS_MS = 1 * 60 * 60 * 1000;
   var SHOW_DELAY_MS = 1000;
+  var AUTO_HIDE_MS = 60 * 1000;
   var CLOSE_COOLDOWN_MS = 3000;
   var RING_RADIUS = 16;
   var RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
@@ -289,11 +291,189 @@
     },
   ];
 
+  // Websites listed in gitprofile.config.ts -> projects.external.projects.
+  // `link` points at the site's own detail page on mhkarami97.ir (the same
+  // target the /websites page uses for each card).
+  var WEBSITES = [
+    {
+      slug: 'tarfand',
+      name: 'آی ترفند',
+      icon: '/icons/09.png',
+      desc: 'ترفندهای کاربردی حوضه تکنولوژی',
+      link: '/p/tarfand',
+    },
+    {
+      slug: 'blog',
+      name: 'وبلاگ',
+      icon: '/icons/12.png',
+      desc: 'وبلاگ روزمرگی‌های برنامه‌نویسی',
+      link: '/p/blog',
+    },
+    {
+      slug: 'book',
+      name: 'کتابخانه',
+      icon: '/icons/03.png',
+      desc: 'کتاب‌های خوانده شده',
+      link: '/p/book',
+    },
+    {
+      slug: 'video',
+      name: 'فیلم‌خانه',
+      icon: '/icons/05.png',
+      desc: 'فیلم‌های دیده شده',
+      link: '/p/video',
+    },
+    {
+      slug: 'travel',
+      name: 'سفرنامه',
+      icon: '/icons/06.png',
+      desc: 'سفرهای رفته',
+      link: '/p/travel',
+    },
+    {
+      slug: 'trip',
+      name: 'کلیپ',
+      icon: '/icons/31.png',
+      desc: 'کلیپ سفرهای رفته شده',
+      link: '/p/trip',
+    },
+    {
+      slug: 'poem',
+      name: 'شعر‌خانه',
+      icon: '/icons/11.png',
+      desc: 'شعرهای خوانده شده',
+      link: '/p/poem',
+    },
+    {
+      slug: 'trick',
+      name: 'فوت‌و‌فن',
+      icon: '/icons/16.png',
+      desc: 'نکات کاربردی',
+      link: '/p/trick',
+    },
+    {
+      slug: 'sentence',
+      name: 'جملات انگیزشی',
+      icon: '/icons/13.png',
+      desc: 'جملات انگیزشی بزرگان',
+      link: '/p/sentence',
+    },
+    {
+      slug: 'link',
+      name: 'لینکدونی',
+      icon: '/icons/02.png',
+      desc: 'لینک سایت‌های کاربردی',
+      link: '/p/link',
+    },
+    {
+      slug: 'event',
+      name: 'ایونت',
+      icon: '/icons/14.png',
+      desc: 'ایونت‌های طبیعت‌گردی',
+      link: '/p/event',
+    },
+    {
+      slug: 'film',
+      name: 'فیلم آموزشی',
+      icon: '/icons/04.png',
+      desc: 'فیلم آموزش',
+      link: '/p/film',
+    },
+    {
+      slug: 'experience',
+      name: 'تجربه',
+      icon: '/icons/17.png',
+      desc: 'تجربه',
+      link: '/p/experience',
+    },
+    {
+      slug: 'learn',
+      name: 'کلاس',
+      icon: '/icons/07.png',
+      desc: 'کلاس درس',
+      link: '/p/learn',
+    },
+    {
+      slug: 'dictionary',
+      name: 'دیکشنری',
+      icon: '/icons/18.png',
+      desc: 'لغات کاربردی',
+      link: '/p/dictionary',
+    },
+    {
+      slug: 'algorithm',
+      name: 'الگوریتم',
+      icon: '/icons/20.png',
+      desc: 'سوالات الگوریتمی',
+      link: '/p/algorithm',
+    },
+    {
+      slug: 'list',
+      name: 'لایف لیست',
+      icon: '/icons/22.png',
+      desc: 'لایف لیست',
+      link: '/p/list',
+    },
+    {
+      slug: 'prompt',
+      name: 'پرامپ',
+      icon: '/icons/23.png',
+      desc: 'لیست پرامپت',
+      link: '/p/prompt',
+    },
+    {
+      slug: 'date',
+      name: 'تاریخ',
+      icon: '/icons/24.png',
+      desc: 'اتفاقات تاریخی',
+      link: '/p/date',
+    },
+    {
+      slug: 'teach',
+      name: 'آموزش',
+      icon: '/icons/26.png',
+      desc: 'محتوای آموزشی',
+      link: '/p/teach',
+    },
+    {
+      slug: 'economy',
+      name: 'اقتصاد',
+      icon: '/icons/29.png',
+      desc: 'اقتصاد به زبان ساده',
+      link: '/p/economy',
+    },
+    {
+      slug: 'politic',
+      name: 'سیاست',
+      icon: '/icons/27.png',
+      desc: 'سیاست به زبان ساده',
+      link: '/p/politic',
+    },
+    {
+      slug: 'science',
+      name: 'علمی',
+      icon: '/icons/30.png',
+      desc: 'علم به زبان ساده',
+      link: '/p/science',
+    },
+    {
+      slug: 'person',
+      name: 'روانشناسی',
+      icon: '/icons/28.png',
+      desc: 'مطالب حوزه انسانی',
+      link: '/p/person',
+    },
+  ];
+
   var showTimer = 0;
   var pathTimer = 0;
+  var hideTimer = 0;
+  var countdownRaf = 0;
   var closeRaf = 0;
   var closeReady = false;
   var activeHost = null;
+  var darkMedia = null;
+  var darkObserver = null;
 
   function safeGet(key) {
     try {
@@ -375,22 +555,47 @@
     return Math.random();
   }
 
-  function chooseApp() {
-    var lastSlug = safeGet(LAST_APP_KEY);
-    var pool = APPS;
-    if (lastSlug && APPS.length > 1) {
-      pool = APPS.filter(function (app) {
-        return app.slug !== lastSlug;
+  function pickFrom(list, lastKey) {
+    var lastSlug = safeGet(lastKey);
+    var pool = list;
+    if (lastSlug && list.length > 1) {
+      pool = list.filter(function (entry) {
+        return entry.slug !== lastSlug;
       });
     }
-    var app = pool[Math.floor(random() * pool.length)] || APPS[0];
-    safeSet(LAST_APP_KEY, app.slug);
-    return app;
+    var entry = pool[Math.floor(random() * pool.length)] || list[0];
+    safeSet(lastKey, entry.slug);
+    return entry;
   }
 
-  function chooseText(app) {
-    var texts = [app.desc, app.pitch];
-    return texts[Math.floor(random() * texts.length)] || app.pitch;
+  function withKind(entry, kind) {
+    return {
+      kind: kind,
+      slug: entry.slug,
+      name: entry.name,
+      icon: entry.icon,
+      desc: entry.desc,
+      pitch: entry.pitch,
+      link: entry.link,
+    };
+  }
+
+  // Apps and websites share one banner: each visit randomly promotes an app or
+  // a website, and neither list repeats its own previous pick.
+  function chooseItem() {
+    var appEntry = APPS.length ? pickFrom(APPS, LAST_APP_KEY) : null;
+    var siteEntry = WEBSITES.length ? pickFrom(WEBSITES, LAST_SITE_KEY) : null;
+    if (!appEntry && !siteEntry) return null;
+    if (!appEntry) return withKind(siteEntry, 'site');
+    if (!siteEntry) return withKind(appEntry, 'app');
+    return random() < 0.5
+      ? withKind(appEntry, 'app')
+      : withKind(siteEntry, 'site');
+  }
+
+  function chooseText(item) {
+    var texts = [item.desc, item.pitch].filter(Boolean);
+    return texts[Math.floor(random() * texts.length)] || item.desc || '';
   }
 
   function now() {
@@ -410,6 +615,119 @@
     else window.clearTimeout(id);
   }
 
+  function toFa(value) {
+    var digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return String(value).replace(/[0-9]/g, function (d) {
+      return digits[Number(d)];
+    });
+  }
+
+  function prefersDark() {
+    try {
+      return !!(
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      );
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function parseRgb(value) {
+    var match = value && value.match(/rgba?\(([^)]+)\)/);
+    if (!match) return null;
+    var parts = match[1].split(',');
+    if (parts.length < 3) return null;
+    var rgb = [
+      parseFloat(parts[0]),
+      parseFloat(parts[1]),
+      parseFloat(parts[2]),
+    ];
+    var alpha = parts.length >= 4 ? parseFloat(parts[3]) : 1;
+    if (isNaN(rgb[0]) || isNaN(rgb[1]) || isNaN(rgb[2]) || alpha === 0) {
+      return null;
+    }
+    return rgb;
+  }
+
+  function luminance(rgb) {
+    function channel(value) {
+      var c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    return (
+      0.2126 * channel(rgb[0]) +
+      0.7152 * channel(rgb[1]) +
+      0.0722 * channel(rgb[2])
+    );
+  }
+
+  // The target site decides the theme: sample its real background first and
+  // fall back to the operating-system preference only when that is unreadable.
+  function isHostDark() {
+    var rgb = null;
+    try {
+      rgb = parseRgb(
+        window.getComputedStyle(document.body || document.documentElement)
+          .backgroundColor,
+      );
+      if (!rgb) {
+        rgb = parseRgb(
+          window.getComputedStyle(document.documentElement).backgroundColor,
+        );
+      }
+    } catch (error) {
+      rgb = null;
+    }
+    if (rgb) return luminance(rgb) < 0.45;
+    return prefersDark();
+  }
+
+  function refreshTheme() {
+    if (!activeHost || !activeHost.shadowRoot) return;
+    var dark = isHostDark();
+    var card = activeHost.shadowRoot.querySelector('.mhk-card');
+    if (card) card.classList.toggle('is-dark', dark);
+    activeHost.style.setProperty(
+      'color-scheme',
+      dark ? 'dark' : 'light',
+      'important',
+    );
+  }
+
+  function bindThemeWatchers() {
+    try {
+      if (window.matchMedia) {
+        darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        if (darkMedia.addEventListener) {
+          darkMedia.addEventListener('change', refreshTheme);
+        } else if (darkMedia.addListener) {
+          darkMedia.addListener(refreshTheme);
+        }
+      }
+    } catch (error) {
+      darkMedia = null;
+    }
+    try {
+      if (window.MutationObserver && document.documentElement) {
+        var filter = ['class', 'style', 'data-theme', 'data-color-mode'];
+        darkObserver = new MutationObserver(refreshTheme);
+        darkObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: filter,
+        });
+        if (document.body) {
+          darkObserver.observe(document.body, {
+            attributes: true,
+            attributeFilter: filter,
+          });
+        }
+      }
+    } catch (error) {
+      darkObserver = null;
+    }
+  }
+
   function removeBanner() {
     if (showTimer) {
       window.clearTimeout(showTimer);
@@ -419,11 +737,31 @@
       window.clearInterval(pathTimer);
       pathTimer = 0;
     }
+    if (hideTimer) {
+      window.clearTimeout(hideTimer);
+      hideTimer = 0;
+    }
+    if (countdownRaf) {
+      cancelFrame(countdownRaf);
+      countdownRaf = 0;
+    }
     if (closeRaf) {
       cancelFrame(closeRaf);
       closeRaf = 0;
     }
     closeReady = false;
+    if (darkObserver) {
+      darkObserver.disconnect();
+      darkObserver = null;
+    }
+    if (darkMedia) {
+      if (darkMedia.removeEventListener) {
+        darkMedia.removeEventListener('change', refreshTheme);
+      } else if (darkMedia.removeListener) {
+        darkMedia.removeListener(refreshTheme);
+      }
+      darkMedia = null;
+    }
     if (activeHost && activeHost.parentNode) {
       activeHost.parentNode.removeChild(activeHost);
     }
@@ -432,20 +770,41 @@
   }
 
   function mountBanner() {
-    var app = chooseApp();
-    var text = chooseText(app);
-    var targetUrl = APPS_PAGE_URL + '?app=' + encodeURIComponent(app.slug);
-    var sameOriginPrefix = /^\/en(?:\/|$)/i.test(window.location.pathname || '')
-      ? '/en/apps'
-      : '/apps';
-    var href =
-      window.location.origin === assetOrigin
-        ? sameOriginPrefix + '?app=' + encodeURIComponent(app.slug)
-        : targetUrl;
+    var item = chooseItem();
+    if (!item) return;
+    var isSite = item.kind === 'site';
+    var text = chooseText(item);
+    var cardLabel = isSite ? 'معرفی وب‌سایت' : 'معرفی اپلیکیشن';
+    var closeReadyLabel = isSite
+      ? 'بستن بنر معرفی سایت'
+      : 'بستن بنر معرفی اپلیکیشن';
+    var linkLabel = isSite
+      ? item.name + '؛ مشاهده صفحه وب‌سایت'
+      : item.name + '؛ مشاهده در صفحه اپلیکیشن‌ها';
+    var href;
+    if (isSite) {
+      var sitePrefix = /^\/en(?:\/|$)/i.test(window.location.pathname || '')
+        ? '/en'
+        : '';
+      href =
+        window.location.origin === assetOrigin
+          ? sitePrefix + item.link
+          : assetOrigin + item.link;
+    } else {
+      var targetUrl = APPS_PAGE_URL + '?app=' + encodeURIComponent(item.slug);
+      var appsPrefix = /^\/en(?:\/|$)/i.test(window.location.pathname || '')
+        ? '/en/apps'
+        : '/apps';
+      href =
+        window.location.origin === assetOrigin
+          ? appsPrefix + '?app=' + encodeURIComponent(item.slug)
+          : targetUrl;
+    }
 
     var host = document.createElement('div');
     host.id = 'mhkarami-app-banner-host';
-    host.setAttribute('data-app', app.slug);
+    host.setAttribute('data-kind', item.kind);
+    host.setAttribute('data-item', item.slug);
     host.setAttribute('aria-live', 'off');
 
     [
@@ -472,40 +831,60 @@
       '<style>' +
       ':host{all:initial;color-scheme:light}' +
       '.mhk-wrap{box-sizing:border-box;width:100%;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0;display:flex;justify-content:center;pointer-events:none;direction:rtl;font-family:Vazirmatn,Tahoma,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}' +
-      '.mhk-card{pointer-events:auto;position:relative;width:100%;max-width:448px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 8px;border-radius:22px;border:1px solid rgba(111,72,255,.26);background:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(247,244,255,.98) 100%);box-shadow:0 20px 46px rgba(31,22,74,.3),0 8px 20px rgba(31,22,74,.16),0 2px 6px rgba(31,22,74,.1);color:#201a3f;opacity:0;transform:translateY(-18px) scale(.98);transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1);overflow:hidden;text-align:right}' +
+      '.mhk-card{pointer-events:auto;position:relative;width:100%;max-width:448px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;padding:10px 10px 9px;border-radius:22px;border:1px solid rgba(111,72,255,.26);background:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(247,244,255,.98) 100%);box-shadow:0 20px 46px rgba(31,22,74,.3),0 8px 20px rgba(31,22,74,.16),0 2px 6px rgba(31,22,74,.1);color:#201a3f;opacity:0;transform:translateY(-18px) scale(.98);transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1);overflow:hidden;text-align:right}' +
       '.mhk-card::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#6F48FF,#A17BFF,#FF7EB6)}' +
       '.mhk-card.is-visible{opacity:1;transform:translateY(0) scale(1)}' +
+      '.mhk-card.is-dark{border-color:rgba(163,133,255,.34);background:linear-gradient(135deg,rgba(32,26,63,.98) 0%,rgba(24,19,46,.98) 100%);box-shadow:0 20px 46px rgba(0,0,0,.52),0 8px 20px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.22);color:#f4f1ff}' +
+      '.mhk-main{display:flex;align-items:center;gap:8px}' +
       '.mhk-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;outline:none;border-radius:16px;-webkit-tap-highlight-color:transparent}' +
       '.mhk-link:focus-visible{outline:2px solid #6F48FF;outline-offset:3px}' +
       '.mhk-icon-wrap{position:relative;width:54px;height:54px;flex:0 0 54px;border-radius:16px;overflow:hidden;background:#eeeaff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(76,46,180,.2),0 0 0 1px rgba(111,72,255,.12)}' +
+      '.mhk-card.is-dark .mhk-icon-wrap{background:#2a2247;box-shadow:0 4px 12px rgba(0,0,0,.38),0 0 0 1px rgba(163,133,255,.16)}' +
       '.mhk-icon-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6F48FF,#A27AFF)}' +
       '.mhk-icon{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:cover}' +
       '.mhk-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:right}' +
       '.mhk-kicker{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;line-height:1.4;color:#6F48FF}' +
+      '.mhk-card.is-dark .mhk-kicker{color:#b9a6ff}' +
       '.mhk-dot{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#FF5C9D;box-shadow:0 0 0 3px rgba(255,92,157,.14)}' +
       '.mhk-heading{display:flex;align-items:center;gap:6px;min-width:0}' +
       '.mhk-name{min-width:0;font-size:14px;font-weight:800;line-height:1.55;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.mhk-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.75;font-weight:400;color:#625b7d}' +
+      '.mhk-card.is-dark .mhk-desc{color:#b4aadd}' +
       '.mhk-close{position:relative;flex:0 0 36px;width:36px;height:36px;border:0;margin:0;padding:0;border-radius:50%;background:rgba(111,72,255,.08);color:#6F48FF;display:inline-flex;align-items:center;justify-content:center;cursor:default;-webkit-tap-highlight-color:transparent;opacity:.72;transition:background-color .2s ease,opacity .2s ease,transform .15s ease}' +
       '.mhk-close:not(:disabled){cursor:pointer;opacity:1}' +
+      '.mhk-card.is-dark .mhk-close{background:rgba(163,133,255,.14);color:#c9b8ff}' +
       '.mhk-close:not(:disabled):hover{background:rgba(111,72,255,.16)}' +
+      '.mhk-card.is-dark .mhk-close:not(:disabled):hover{background:rgba(163,133,255,.24)}' +
       '.mhk-close:not(:disabled):active{transform:scale(.92)}' +
       '.mhk-close:focus-visible{outline:2px solid #6F48FF;outline-offset:2px}' +
       '.mhk-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}' +
       '.mhk-ring-track{fill:none;stroke:rgba(111,72,255,.16);stroke-width:2.4}' +
+      '.mhk-card.is-dark .mhk-ring-track{stroke:rgba(163,133,255,.22)}' +
       '.mhk-ring-progress{fill:none;stroke:#6F48FF;stroke-width:2.4;stroke-linecap:round}' +
+      '.mhk-card.is-dark .mhk-ring-progress{stroke:#c9b8ff}' +
       '.mhk-x{width:13px;height:13px;display:block;pointer-events:none}' +
+      '.mhk-foot{display:flex;align-items:center;gap:9px;padding:0 4px}' +
+      '.mhk-foot-text{flex:0 0 auto;font-size:10.5px;font-weight:600;line-height:1.4;color:#6F48FF;white-space:nowrap}' +
+      '.mhk-card.is-dark .mhk-foot-text{color:#b9a6ff}' +
+      '.mhk-bar{position:relative;flex:1;min-width:24px;height:3px;border-radius:3px;background:rgba(111,72,255,.16);overflow:hidden}' +
+      '.mhk-card.is-dark .mhk-bar{background:rgba(163,133,255,.2)}' +
+      '.mhk-bar-fill{position:absolute;top:0;bottom:0;right:0;left:auto;border-radius:3px;background:linear-gradient(90deg,#6F48FF,#A17BFF,#FF7EB6)}' +
       '@media (prefers-reduced-motion:reduce){.mhk-card{transition:none;transform:none}.mhk-close{transition:none}}' +
       '</style>' +
       '<div class="mhk-wrap">' +
-      '<aside class="mhk-card" role="region" aria-label="معرفی اپلیکیشن">' +
+      '<aside class="mhk-card" role="region" aria-label="' +
+      cardLabel +
+      '">' +
+      '<div class="mhk-main">' +
       '<a class="mhk-link" href="#">' +
       '<span class="mhk-icon-wrap">' +
       '<span class="mhk-icon-fallback" aria-hidden="true"></span>' +
       '<img class="mhk-icon" alt="" width="54" height="54" decoding="async">' +
       '</span>' +
       '<span class="mhk-copy">' +
-      '<span class="mhk-kicker"><span class="mhk-dot" aria-hidden="true"></span>معرفی اپلیکیشن</span>' +
+      '<span class="mhk-kicker"><span class="mhk-dot" aria-hidden="true"></span>' +
+      cardLabel +
+      '</span>' +
       '<span class="mhk-heading"><strong class="mhk-name"></strong>' +
       '</span>' +
       '<span class="mhk-desc"></span>' +
@@ -518,6 +897,8 @@
       '</svg>' +
       '<svg class="mhk-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' +
       '</button>' +
+      '</div>' +
+      '<div class="mhk-foot"><span class="mhk-foot-text"></span><span class="mhk-bar"><span class="mhk-bar-fill"></span></span></div>' +
       '</aside>' +
       '</div>';
 
@@ -530,19 +911,22 @@
     var descEl = shadow.querySelector('.mhk-desc');
     var closeButton = shadow.querySelector('.mhk-close');
     var progressRing = shadow.querySelector('.mhk-ring-progress');
+    var barFill = shadow.querySelector('.mhk-bar-fill');
+    var footText = shadow.querySelector('.mhk-foot-text');
 
-    fallback.textContent = app.name.trim().charAt(0) || 'ا';
-    nameEl.textContent = app.name;
+    fallback.textContent = item.name.trim().charAt(0) || 'ا';
+    nameEl.textContent = item.name;
     descEl.textContent = text;
-    image.src = assetOrigin + app.icon;
+    image.src = assetOrigin + item.icon;
     image.addEventListener('error', function () {
       image.style.display = 'none';
     });
     link.href = href;
-    link.setAttribute('aria-label', app.name + '؛ مشاهده در صفحه اپلیکیشن‌ها');
+    link.setAttribute('aria-label', linkLabel);
 
     if (wrap) wrap.style.pointerEvents = 'none';
 
+    barFill.style.width = '100%';
     progressRing.style.strokeDasharray =
       RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
     progressRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
@@ -574,29 +958,57 @@
     window.__mhkaramiAppBannerActive = true;
     (document.body || document.documentElement).appendChild(host);
 
+    refreshTheme();
+    bindThemeWatchers();
+
     requestFrame(function () {
       if (card) card.classList.add('is-visible');
     });
 
-    // The close control stays locked while the ring fills; it unlocks at 100%.
+    // Auto-hide: the banner hides itself after AUTO_HIDE_MS with no click needed,
+    // while the footer counts the remaining seconds down.
     var countdownStarted = now();
+    var lastSeconds = -1;
     function tickCountdown() {
       if (!activeHost) return;
       var elapsed = Math.max(0, now() - countdownStarted);
+      var remaining = Math.max(0, AUTO_HIDE_MS - elapsed);
+      var secondsLeft = Math.ceil(remaining / 1000);
+      if (secondsLeft !== lastSeconds) {
+        lastSeconds = secondsLeft;
+        footText.textContent = toFa(secondsLeft) + ' ثانیه تا پنهان شدن خودکار';
+      }
+      barFill.style.width = (remaining / AUTO_HIDE_MS) * 100 + '%';
+      countdownRaf = remaining > 0 ? requestFrame(tickCountdown) : 0;
+    }
+    countdownRaf = requestFrame(tickCountdown);
+
+    // The close control stays locked while the ring fills; it unlocks at 100%.
+    var closeStarted = now();
+    function tickCloseRing() {
+      if (!activeHost) return;
+      var elapsed = Math.max(0, now() - closeStarted);
       var progress = Math.min(1, elapsed / CLOSE_COOLDOWN_MS);
       progressRing.style.strokeDashoffset = String(
         RING_CIRCUMFERENCE * (1 - progress),
       );
       if (progress < 1) {
-        closeRaf = requestFrame(tickCountdown);
+        closeRaf = requestFrame(tickCloseRing);
       } else {
         closeRaf = 0;
         closeReady = true;
         closeButton.disabled = false;
-        closeButton.setAttribute('aria-label', 'بستن بنر معرفی اپلیکیشن');
+        closeButton.setAttribute('aria-label', closeReadyLabel);
       }
     }
-    closeRaf = requestFrame(tickCountdown);
+    closeRaf = requestFrame(tickCloseRing);
+
+    hideTimer = window.setTimeout(function () {
+      hideTimer = 0;
+      if (!activeHost) return;
+      storeDismissal(Date.now() + DISMISS_MS);
+      removeBanner();
+    }, AUTO_HIDE_MS);
 
     pathTimer = window.setInterval(function () {
       if (isAppsPage()) removeBanner();

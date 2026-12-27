@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .openclaw
+
+# Operator brain (local only, not published)
+.operator/
