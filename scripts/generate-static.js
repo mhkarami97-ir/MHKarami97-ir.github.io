@@ -937,6 +937,7 @@ function renderProductPage(product, language) {
         }
       })();
     </script>
+    <script src="/script.js" defer></script>
   </body>
 </html>`;
 }

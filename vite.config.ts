@@ -367,6 +367,30 @@ export default defineConfig({
             registerType: 'autoUpdate',
             workbox: {
               navigateFallback: undefined,
+              // Keep HTML out of the precache so pages are fetched fresh from the
+              // network (and cached at runtime) instead of freezing at deploy time.
+              globPatterns: ['**/*.{js,css}'],
+              runtimeCaching: [
+                {
+                  // Match trailing-slash and explicit .html navigations only.
+                  // Extensionless URLs (e.g. /p/foo) hit a GitHub Pages 301 to
+                  // /p/foo/; matching those would return a redirected response.
+                  urlPattern: ({ request, url }) =>
+                    request.mode === 'navigate' &&
+                    (url.pathname.endsWith('/') ||
+                      url.pathname.endsWith('.html')),
+                  handler: 'NetworkFirst',
+                  options: {
+                    cacheName: 'pages',
+                    networkTimeoutSeconds: 3,
+                    expiration: {
+                      maxEntries: 100,
+                      maxAgeSeconds: 7 * 24 * 60 * 60,
+                    },
+                    cacheableResponse: { statuses: [200] },
+                  },
+                },
+              ],
             },
             includeAssets: ['logo.png'],
             manifest: {

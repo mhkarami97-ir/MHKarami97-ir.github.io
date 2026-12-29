@@ -12,6 +12,8 @@ if ('serviceWorker' in navigator) {
     let newWorker;
 
     window.addEventListener('load', () => {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+
         navigator.serviceWorker.register('/sw.js')
             .then(registration => {
                 console.log('SW registered:', registration);
@@ -44,8 +46,12 @@ if ('serviceWorker' in navigator) {
             }
         });
 
-        // Handle controller change
+        // Handle controller change for updates only; first-install clientsClaim
+        // also fires this event, and reloading there is unnecessary.
+        let refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!hadController || refreshing) return;
+            refreshing = true;
             window.location.reload();
         });
     });
