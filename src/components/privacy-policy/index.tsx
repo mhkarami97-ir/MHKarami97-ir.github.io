@@ -71,7 +71,7 @@ const PrivacyPolicy = () => {
   const numberFormatter = new Intl.NumberFormat(
     language === 'en' ? 'en-US' : 'fa-IR',
   );
-  const pageUrl = `${SITE_URL}${language === 'en' ? '/en' : ''}/privacy`;
+  const pageUrl = `${SITE_URL}${language === 'en' ? '/en' : ''}/privacy/`;
   const metaTitle = t('privacy.metaTitle');
   const metaDescription = t('privacy.metaDescription');
   const footerArrow = language === 'en' ? '→' : '←';
@@ -192,12 +192,16 @@ const PrivacyPolicy = () => {
           <title>{metaTitle}</title>
           <meta name="description" content={metaDescription} />
           <link rel="canonical" href={pageUrl} />
-          <link rel="alternate" hrefLang="fa" href={`${SITE_URL}/privacy`} />
-          <link rel="alternate" hrefLang="en" href={`${SITE_URL}/en/privacy`} />
+          <link rel="alternate" hrefLang="fa" href={`${SITE_URL}/privacy/`} />
+          <link
+            rel="alternate"
+            hrefLang="en"
+            href={`${SITE_URL}/en/privacy/`}
+          />
           <link
             rel="alternate"
             hrefLang="x-default"
-            href={`${SITE_URL}/privacy`}
+            href={`${SITE_URL}/privacy/`}
           />
           <meta property="og:title" content={metaTitle} />
           <meta property="og:description" content={metaDescription} />

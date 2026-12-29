@@ -206,7 +206,7 @@ const GitProfile = ({
     (language === 'en'
       ? 'Mohammad Hossein Karami — senior software engineer, full-stack .NET developer, and builder of practical web apps, open-source packages, and developer tools.'
       : 'محمد حسین کرمی (Mohammad Hossein Karami) | برنامه‌نویس ارشد و توسعه‌دهنده نرم‌افزار');
-  const seoUrl = `https://mhkarami97.ir${language === 'en' ? '/en' : '/'}`;
+  const seoUrl = `https://mhkarami97.ir${language === 'en' ? '/en/' : '/'}`;
 
   return (
     <HelmetProvider>
@@ -235,7 +235,7 @@ const GitProfile = ({
               <link
                 rel="alternate"
                 hrefLang="en"
-                href="https://mhkarami97.ir/en"
+                href="https://mhkarami97.ir/en/"
               />
               <link
                 rel="alternate"

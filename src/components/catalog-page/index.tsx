@@ -226,9 +226,9 @@ function CatalogPage<T extends CatalogPageItem>({
   };
 
   const pagePath = language === 'en' ? `/en${basePath}` : basePath;
-  const canonicalUrl = `${SITE_URL}${pagePath}`;
-  const faUrl = `${SITE_URL}${basePath}`;
-  const enUrl = `${SITE_URL}/en${basePath}`;
+  const canonicalUrl = `${SITE_URL}${pagePath}/`;
+  const faUrl = `${SITE_URL}${basePath}/`;
+  const enUrl = `${SITE_URL}/en${basePath}/`;
   const ownerName =
     language === 'en' ? 'Mohammad Hossein Karami' : 'محمد حسین کرمی';
 
@@ -248,7 +248,7 @@ function CatalogPage<T extends CatalogPageItem>({
         name: item.name,
         url:
           item.url ||
-          `${SITE_URL}${language === 'en' ? '/en' : ''}/p/${item.slug}`,
+          `${SITE_URL}${language === 'en' ? '/en' : ''}/p/${item.slug}/`,
       })),
     },
   };

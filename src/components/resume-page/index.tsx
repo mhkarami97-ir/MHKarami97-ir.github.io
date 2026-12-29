@@ -210,28 +210,28 @@ const ResumePage = ({ config, onNavigateHome }: ResumePageProps) => {
           <meta name="description" content={t('resume.metaDescription')} />
           <link
             rel="canonical"
-            href={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/resume`}
+            href={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/resume/`}
           />
           <link
             rel="alternate"
             hrefLang="fa"
-            href="https://mhkarami97.ir/resume"
+            href="https://mhkarami97.ir/resume/"
           />
           <link
             rel="alternate"
             hrefLang="en"
-            href="https://mhkarami97.ir/en/resume"
+            href="https://mhkarami97.ir/en/resume/"
           />
           <link
             rel="alternate"
             hrefLang="x-default"
-            href="https://mhkarami97.ir/resume"
+            href="https://mhkarami97.ir/resume/"
           />
           <meta property="og:title" content={t('resume.title')} />
           <meta property="og:description" content={t('resume.ogDescription')} />
           <meta
             property="og:url"
-            content={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/resume`}
+            content={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/resume/`}
           />
           <meta property="og:type" content="profile" />
           <meta

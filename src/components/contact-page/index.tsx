@@ -754,22 +754,22 @@ const ContactPage: React.FC<ContactPageProps> = ({
           <meta name="description" content={t('contact.metaDescription')} />
           <link
             rel="canonical"
-            href={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/contact`}
+            href={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/contact/`}
           />
           <link
             rel="alternate"
             hrefLang="fa"
-            href="https://mhkarami97.ir/contact"
+            href="https://mhkarami97.ir/contact/"
           />
           <link
             rel="alternate"
             hrefLang="en"
-            href="https://mhkarami97.ir/en/contact"
+            href="https://mhkarami97.ir/en/contact/"
           />
           <link
             rel="alternate"
             hrefLang="x-default"
-            href="https://mhkarami97.ir/contact"
+            href="https://mhkarami97.ir/contact/"
           />
           <meta property="og:title" content={t('contact.title')} />
           <meta
@@ -778,7 +778,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
           />
           <meta
             property="og:url"
-            content={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/contact`}
+            content={`https://mhkarami97.ir${language === 'en' ? '/en' : ''}/contact/`}
           />
           <meta property="og:type" content="website" />
           <meta

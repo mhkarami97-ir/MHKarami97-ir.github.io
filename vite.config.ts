@@ -124,7 +124,7 @@ function replaceHead(
 
   const enUrl =
     faUrl === `${SITE_URL}/`
-      ? `${SITE_URL}/en`
+      ? `${SITE_URL}/en/`
       : faUrl.replace(SITE_URL, `${SITE_URL}/en`);
 
   const schemaData = {
@@ -238,7 +238,7 @@ function staticPagesPlugin(): Plugin {
         for (const language of ['fa', 'en'] as Language[]) {
           const content = page[language];
           const prefix = language === 'en' ? '/en' : '';
-          const url = `${SITE_URL}${prefix}${page.path}`;
+          const url = `${SITE_URL}${prefix}${page.path}/`;
           const dir = language === 'fa' ? 'rtl' : 'ltr';
           const rootFallback = `<div id="root"><main dir="${dir}" style="max-width:760px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><h1>${content.title}</h1><p>${content.description}</p><p><a href="${prefix || '/'}">${content.back}</a></p></main></div>`;
 
@@ -279,9 +279,9 @@ function englishHomePagePlugin(): Plugin {
       const title = 'Mohammad Hossein Karami | Senior Software Engineer';
       const description =
         'Mohammad Hossein Karami — senior software engineer, full-stack .NET developer, and builder of practical web apps, open-source packages, and developer tools.';
-      const url = `${SITE_URL}/en`;
+      const url = `${SITE_URL}/en/`;
 
-      const fallback = `<div id="root"><main dir="ltr" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><header><h1>Mohammad Hossein Karami</h1><p>Senior software engineer (.NET / C#, SQL, Angular, Vue.js) building web apps, PWAs, free tools, and open-source packages.</p></header><section><h2>Projects and web apps</h2><ul><li><a href="/en/p/mhk.webtools">Web Toolbox (ai.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.sport">Fitness (sport.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.calender">Smart Solar Calendar (calender.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.shirdalmarket">Shirdal Market (shirdalmarket.ir)</a></li><li><a href="/en/p/mhk.finance">Finance Manager (finance.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.task">Task Manager (task.mhkarami97.ir)</a></li></ul></section><nav><a href="/en/contact">Contact me</a> | <a href="/en/privacy">Privacy</a></nav></main></div>`;
+      const fallback = `<div id="root"><main dir="ltr" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Vazirmatn,sans-serif"><header><h1>Mohammad Hossein Karami</h1><p>Senior software engineer (.NET / C#, SQL, Angular, Vue.js) building web apps, PWAs, free tools, and open-source packages.</p></header><section><h2>Projects and web apps</h2><ul><li><a href="/en/p/mhk.webtools/">Web Toolbox (ai.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.sport/">Fitness (sport.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.calender/">Smart Solar Calendar (calender.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.shirdalmarket/">Shirdal Market (shirdalmarket.ir)</a></li><li><a href="/en/p/mhk.finance/">Finance Manager (finance.mhkarami97.ir)</a></li><li><a href="/en/p/mhk.task/">Task Manager (task.mhkarami97.ir)</a></li></ul></section><nav><a href="/en/contact/">Contact me</a> | <a href="/en/privacy/">Privacy</a></nav></main></div>`;
 
       const html = replaceHead(baseHtml, {
         title,
@@ -294,7 +294,7 @@ function englishHomePagePlugin(): Plugin {
         .replace(/"inLanguage":\s*"fa"/g, '"inLanguage": "en"')
         .replace(
           /"url":\s*"https:\/\/mhkarami97\.ir\/"/g,
-          '"url": "https://mhkarami97.ir/en"',
+          '"url": "https://mhkarami97.ir/en/"',
         );
 
       const enDir = path.join(outDir, 'en');

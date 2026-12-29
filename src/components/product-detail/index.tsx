@@ -293,9 +293,9 @@ const ProductDetail = ({
     )
     .slice(0, 4);
 
-  const canonicalUrl = `https://mhkarami97.ir${language === 'en' ? '/en' : ''}/p/${product.id}`;
-  const faUrl = `https://mhkarami97.ir/p/${product.id}`;
-  const enUrl = `https://mhkarami97.ir/en/p/${product.id}`;
+  const canonicalUrl = `https://mhkarami97.ir${language === 'en' ? '/en' : ''}/p/${product.id}/`;
+  const faUrl = `https://mhkarami97.ir/p/${product.id}/`;
+  const enUrl = `https://mhkarami97.ir/en/p/${product.id}/`;
   const ogImage = `https://mhkarami97.ir/og/${product.id}.png`;
 
   const jsonLd = {

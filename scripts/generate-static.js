@@ -1,12 +1,27 @@
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { Resvg } from '@resvg/resvg-js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
+const SITE_URL = 'https://mhkarami97.ir';
+
+function normalizeSitePath(routePath) {
+  const withLeadingSlash = routePath.startsWith('/')
+    ? routePath
+    : `/${routePath}`;
+  return withLeadingSlash === '/'
+    ? '/'
+    : `${withLeadingSlash.replace(/\/+$/, '')}/`;
+}
+
+function toSiteUrl(routePath) {
+  return `${SITE_URL}${normalizeSitePath(routePath)}`;
+}
 
 const productsTsPath = path.join(rootDir, 'src', 'data', 'products.ts');
 const productsTs = fs.readFileSync(productsTsPath, 'utf-8');
@@ -116,7 +131,22 @@ function localizeProduct(product, language) {
   };
 }
 
-const lastModDate = process.env.SITEMAP_LASTMOD || '2026-11-30';
+function resolveLastModDate() {
+  if (process.env.SITEMAP_LASTMOD) return process.env.SITEMAP_LASTMOD;
+  try {
+    const commitDate = execFileSync('git', ['log', '-1', '--format=%cs'], {
+      cwd: rootDir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(commitDate)) return commitDate;
+  } catch {
+    // Fall back to the build date when git history is unavailable.
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
+const lastModDate = resolveLastModDate();
 
 const LABELS = {
   fa: {
@@ -426,17 +456,19 @@ function renderProductPage(product, language) {
   const labels = LABELS[language];
   const isEnglish = language === 'en';
   const prefix = isEnglish ? '/en' : '';
-  const canonicalUrl = `https://mhkarami97.ir${prefix}/p/${product.id}`;
-  const faUrl = `https://mhkarami97.ir/p/${product.id}`;
-  const enUrl = `https://mhkarami97.ir/en/p/${product.id}`;
-  const ogImage = `https://mhkarami97.ir/og/${product.id}.png`;
+  const canonicalUrl = toSiteUrl(`${prefix}/p/${product.id}`);
+  const faUrl = toSiteUrl(`/p/${product.id}`);
+  const enUrl = toSiteUrl(`/en/p/${product.id}`);
+  const ogImage = `${SITE_URL}/og/${product.id}.png`;
 
   const metaDesc = escapeHtml(product.shortDescription || product.title);
   const escapedTitle = escapeHtml(`${product.title} | ${labels.authorName}`);
   const escapedName = escapeHtml(product.name);
   const escapedCategory = escapeHtml(product.category);
-  const switchHref = isEnglish ? `/p/${product.id}` : `/en/p/${product.id}`;
-  const reportHref = `${prefix}/contact?category=bug&app=${encodeURIComponent(product.name)}&title=${encodeURIComponent(labels.reportIssueQuery(product.name))}`;
+  const switchHref = isEnglish
+    ? `/p/${product.id}/`
+    : `/en/p/${product.id}/`;
+  const reportHref = `${prefix}/contact/?category=bug&app=${encodeURIComponent(product.name)}&title=${encodeURIComponent(labels.reportIssueQuery(product.name))}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -976,99 +1008,63 @@ ${alternateTags}
   </url>`);
 }
 
-const pageAlternates = (faPath) => [
-  ['fa', `https://mhkarami97.ir${faPath}`],
-  ['en', `https://mhkarami97.ir${faPath === '/' ? '/en' : `/en${faPath}`}`],
-  ['x-default', `https://mhkarami97.ir${faPath}`],
-];
+const pageAlternates = (faPath) => {
+  const faUrl = toSiteUrl(faPath);
+  return [
+    ['fa', faUrl],
+    ['en', toSiteUrl(faPath === '/' ? '/en' : `/en${faPath}`)],
+    ['x-default', faUrl],
+  ];
+};
 
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/',
-  changefreq: 'daily',
-  priority: '1.0',
-  alternates: pageAlternates('/', '/'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/en',
-  changefreq: 'daily',
-  priority: '1.0',
-  alternates: pageAlternates('/', '/'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/privacy',
-  changefreq: 'monthly',
-  priority: '0.3',
-  alternates: pageAlternates('/privacy', '/privacy'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/en/privacy',
-  changefreq: 'monthly',
-  priority: '0.3',
-  alternates: pageAlternates('/privacy', '/privacy'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/apps',
+function addBilingualPage({ path: pagePath, changefreq, priority }) {
+  const alternates = pageAlternates(pagePath);
+  addSitemapEntry({
+    loc: toSiteUrl(pagePath),
+    changefreq,
+    priority,
+    alternates,
+  });
+  addSitemapEntry({
+    loc: toSiteUrl(pagePath === '/' ? '/en' : `/en${pagePath}`),
+    changefreq,
+    priority,
+    alternates,
+  });
+}
+
+addBilingualPage({ path: '/', changefreq: 'daily', priority: '1.0' });
+addBilingualPage({ path: '/privacy', changefreq: 'monthly', priority: '0.3' });
+addBilingualPage({ path: '/apps', changefreq: 'monthly', priority: '0.8' });
+addBilingualPage({
+  path: '/websites',
   changefreq: 'monthly',
   priority: '0.8',
-  alternates: pageAlternates('/apps', '/apps'),
 });
+addBilingualPage({ path: '/contact', changefreq: 'monthly', priority: '0.7' });
+addBilingualPage({ path: '/resume', changefreq: 'monthly', priority: '0.8' });
 addSitemapEntry({
-  loc: 'https://mhkarami97.ir/en/apps',
+  loc: toSiteUrl('/share'),
   changefreq: 'monthly',
-  priority: '0.8',
-  alternates: pageAlternates('/apps', '/apps'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/websites',
-  changefreq: 'monthly',
-  priority: '0.8',
-  alternates: pageAlternates('/websites', '/websites'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/en/websites',
-  changefreq: 'monthly',
-  priority: '0.8',
-  alternates: pageAlternates('/websites', '/websites'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/contact',
-  changefreq: 'monthly',
-  priority: '0.7',
-  alternates: pageAlternates('/contact', '/contact'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/en/contact',
-  changefreq: 'monthly',
-  priority: '0.7',
-  alternates: pageAlternates('/contact', '/contact'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/resume',
-  changefreq: 'monthly',
-  priority: '0.8',
-  alternates: pageAlternates('/resume', '/resume'),
-});
-addSitemapEntry({
-  loc: 'https://mhkarami97.ir/en/resume',
-  changefreq: 'monthly',
-  priority: '0.8',
-  alternates: pageAlternates('/resume', '/resume'),
+  priority: '0.5',
 });
 
 for (const product of products) {
+  const faUrl = toSiteUrl(`/p/${product.id}`);
+  const enUrl = toSiteUrl(`/en/p/${product.id}`);
   const alternates = [
-    ['fa', `https://mhkarami97.ir/p/${product.id}`],
-    ['en', `https://mhkarami97.ir/en/p/${product.id}`],
-    ['x-default', `https://mhkarami97.ir/p/${product.id}`],
+    ['fa', faUrl],
+    ['en', enUrl],
+    ['x-default', faUrl],
   ];
   addSitemapEntry({
-    loc: `https://mhkarami97.ir/p/${product.id}`,
+    loc: faUrl,
     changefreq: 'weekly',
     priority: '0.8',
     alternates,
   });
   addSitemapEntry({
-    loc: `https://mhkarami97.ir/en/p/${product.id}`,
+    loc: enUrl,
     changefreq: 'weekly',
     priority: '0.8',
     alternates,
@@ -1093,6 +1089,7 @@ const subdomainSitemaps = [
   'https://calender.mhkarami97.ir/sitemap.xml',
   'https://checklist.mhkarami97.ir/sitemap.xml',
   'https://chista.mhkarami97.ir/sitemap.xml',
+  'https://date.mhkarami97.ir/sitemap.xml',
   'https://dictionary.mhkarami97.ir/sitemap.xml',
   'https://economy.mhkarami97.ir/sitemap.xml',
   'https://english.mhkarami97.ir/sitemap.xml',
@@ -1111,12 +1108,13 @@ const subdomainSitemaps = [
   'https://magic.mhkarami97.ir/sitemap.xml',
   'https://memory.mhkarami97.ir/sitemap.xml',
   'https://motogp.mhkarami97.ir/sitemap.xml',
+  'https://movie-db.mhkarami97.ir/sitemap.xml',
   'https://music.mhkarami97.ir/sitemap.xml',
   'https://nerkh.mhkarami97.ir/sitemap.xml',
   'https://period.mhkarami97.ir/sitemap.xml',
-  'https://person.mhkarami97.ir/sitemap.xml',
   'https://poem.mhkarami97.ir/sitemap.xml',
   'https://politic.mhkarami97.ir/sitemap.xml',
+  'https://prompt.mhkarami97.ir/sitemap.xml',
   'https://safar.mhkarami97.ir/sitemap.xml',
   'https://school.mhkarami97.ir/sitemap.xml',
   'https://science.mhkarami97.ir/sitemap.xml',
@@ -1126,7 +1124,6 @@ const subdomainSitemaps = [
   'https://sport.mhkarami97.ir/sitemap.xml',
   'https://tarfand.mhkarami97.ir/sitemap.xml',
   'https://task.mhkarami97.ir/sitemap.xml',
-  'https://teach.mhkarami97.ir/sitemap.xml',
   'https://tour.mhkarami97.ir/sitemap.xml',
   'https://travel.mhkarami97.ir/sitemap.xml',
   'https://trick.mhkarami97.ir/sitemap.xml',
