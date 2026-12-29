@@ -16,7 +16,6 @@ import {
   FaThLarge,
   FaTimes,
 } from 'react-icons/fa';
-import { BG_COLOR } from '../../constants';
 import type { Theme } from '../../theme';
 import { useLanguage, type Language } from '../../i18n';
 import { skeleton } from '../../utils';
@@ -707,9 +706,7 @@ function CatalogPage<T extends CatalogPageItem>({
           </main>
 
           {footerContent && theme && onToggleTheme ? (
-            <footer
-              className={`border-t border-base-content/10 px-3 py-4 text-base-content sm:px-4 lg:px-10 lg:py-5 ${BG_COLOR}`}
-            >
+            <footer className="border-t border-base-content/10 px-3 py-4 text-base-content sm:px-4 lg:px-10 lg:py-5">
               <Footer
                 content={footerContent}
                 loading={false}
