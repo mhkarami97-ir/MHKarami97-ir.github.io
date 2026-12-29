@@ -862,7 +862,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                     </p>
                   </div>
 
-                  <div className="max-w-lg mx-auto text-start rounded-2xl bg-white/70 border border-base-300 p-4 sm:p-5 space-y-2.5 text-sm">
+                  <div className="max-w-lg mx-auto text-start rounded-2xl bg-base-200/50 border border-base-300 p-4 sm:p-5 space-y-2.5 text-sm">
                     <div className="flex items-center justify-between gap-3 border-b border-base-300/70 pb-2">
                       <span className="text-base-content/65">
                         {t('contact.summaryCategory')}
@@ -939,7 +939,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           onNavigateHome();
                         }
                       }}
-                      className="btn btn-ghost bg-white/60 border border-base-300 rounded-2xl w-full sm:w-auto px-6 min-h-[48px]"
+                      className="btn btn-ghost bg-base-200/60 border border-base-300 rounded-2xl w-full sm:w-auto px-6 min-h-[48px]"
                     >
                       {t('contact.backHome')}
                     </a>
@@ -987,7 +987,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             className={`flex items-center justify-center sm:flex-col gap-2 px-3 py-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-all duration-200 min-h-[52px] sm:min-h-[76px] text-center cursor-pointer ${spanLastOnMobile} ${
                               isSelected
                                 ? 'bg-primary text-primary-content border-primary shadow-md scale-[1.01]'
-                                : 'bg-white/65 hover:bg-white text-base-content/85 border-base-content/15'
+                                : 'bg-base-200/60 hover:bg-base-200 text-base-content/85 border-base-content/15'
                             }`}
                           >
                             <span
@@ -1068,7 +1068,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         onFocus={() => setIsAppListOpen(true)}
                         onKeyDown={handleAppKeyDown}
                         placeholder={t('contact.appPlaceholder')}
-                        className="input input-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base min-h-[48px] pl-4 pr-11"
+                        className="input input-bordered w-full rounded-2xl bg-base-200/50 focus:bg-base-200 border-base-content/20 focus:border-primary text-base min-h-[48px] pl-4 pr-11"
                       />
                       <FaSearch className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
 
@@ -1148,7 +1148,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder={activeCategory.titlePlaceholder}
-                      className="input input-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base min-h-[48px] px-4"
+                      className="input input-bordered w-full rounded-2xl bg-base-200/50 focus:bg-base-200 border-base-content/20 focus:border-primary text-base min-h-[48px] px-4"
                     />
                   </div>
 
@@ -1177,7 +1177,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder={activeCategory.descriptionHint}
-                      className="textarea textarea-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base leading-relaxed p-4 min-h-[140px]"
+                      className="textarea textarea-bordered w-full rounded-2xl bg-base-200/50 focus:bg-base-200 border-base-content/20 focus:border-primary text-base leading-relaxed p-4 min-h-[140px]"
                     />
                   </div>
 
@@ -1191,7 +1191,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         </span>
                       </label>
 
-                      <div className="inline-flex rounded-xl bg-white/60 border border-base-content/15 p-1 self-start sm:self-auto">
+                      <div className="inline-flex rounded-xl bg-base-200/60 border border-base-content/15 p-1 self-start sm:self-auto">
                         <button
                           type="button"
                           onClick={() => setImageMode('upload')}
@@ -1233,7 +1233,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         />
 
                         {isProcessingImage ? (
-                          <div className="rounded-2xl border-2 border-dashed border-primary/40 bg-white/70 p-6 flex flex-col items-center justify-center gap-2 min-h-[124px]">
+                          <div className="rounded-2xl border-2 border-dashed border-primary/40 bg-base-200/50 p-6 flex flex-col items-center justify-center gap-2 min-h-[124px]">
                             <FaSpinner className="w-6 h-6 text-primary animate-spin" />
                             <p className="text-sm font-semibold text-base-content">
                               {t('contact.processing')}
@@ -1265,7 +1265,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             className={`rounded-2xl border-2 border-dashed p-5 sm:p-6 text-center transition-all cursor-pointer select-none flex flex-col items-center justify-center gap-2.5 min-h-[124px] ${
                               isDragging
                                 ? 'border-primary bg-primary/10 scale-[1.01]'
-                                : 'border-base-content/20 bg-white/60 hover:border-primary/60 hover:bg-white/85'
+                                : 'border-base-content/20 bg-base-200/60 hover:border-primary/60 hover:bg-base-200/80'
                             }`}
                           >
                             <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
@@ -1281,7 +1281,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             </div>
                           </div>
                         ) : (
-                          <div className="rounded-2xl border border-base-content/15 bg-white/75 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center gap-4">
+                          <div className="rounded-2xl border border-base-content/15 bg-base-200/50 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center gap-4">
                             <div className="w-full sm:w-28 h-40 sm:h-24 rounded-xl overflow-hidden bg-base-200 border border-base-300 flex-shrink-0">
                               <img
                                 src={processedImage.base64DataUrl}
@@ -1311,7 +1311,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                               <button
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
-                                className="btn btn-sm btn-ghost bg-white border border-base-300 rounded-xl min-h-[40px] flex-1 sm:flex-initial"
+                                className="btn btn-sm btn-ghost bg-base-100 border border-base-300 rounded-xl min-h-[40px] flex-1 sm:flex-initial"
                               >
                                 {t('contact.changeImage')}
                               </button>
@@ -1328,7 +1328,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                         )}
                       </>
                     ) : (
-                      <div className="rounded-2xl border border-base-content/15 bg-white/65 p-4 space-y-2.5">
+                      <div className="rounded-2xl border border-base-content/15 bg-base-200/50 p-4 space-y-2.5">
                         <div className="relative">
                           <input
                             id="contact-image-url"
@@ -1337,7 +1337,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             value={imageUrlInput}
                             onChange={(e) => setImageUrlInput(e.target.value)}
                             placeholder="https://example.com/screenshot.png"
-                            className="input input-bordered w-full rounded-2xl bg-white border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
+                            className="input input-bordered w-full rounded-2xl bg-base-200/50 border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
                           />
                           <FaLink className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
@@ -1371,7 +1371,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@example.com"
-                          className="input input-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
+                          className="input input-bordered w-full rounded-2xl bg-base-200/50 focus:bg-base-200 border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
                         />
                         <FaEnvelope className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
@@ -1402,7 +1402,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                           value={mobile}
                           onChange={(e) => setMobile(e.target.value)}
                           placeholder="09xxxxxxxxx"
-                          className="input input-bordered w-full rounded-2xl bg-white/75 focus:bg-white border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
+                          className="input input-bordered w-full rounded-2xl bg-base-200/50 focus:bg-base-200 border-base-content/20 focus:border-primary text-base text-left min-h-[48px] pl-4 pr-11"
                         />
                         <FaMobileAlt className="w-4 h-4 text-base-content/45 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
@@ -1456,7 +1456,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             className={`flex items-center justify-center gap-1.5 rounded-2xl border px-2.5 py-2.5 text-xs sm:text-sm font-semibold min-h-[48px] transition-all cursor-pointer ${
                               active
                                 ? 'bg-primary text-primary-content border-primary shadow-sm'
-                                : 'bg-white/65 hover:bg-white text-base-content/85 border-base-content/15'
+                                : 'bg-base-200/60 hover:bg-base-200 text-base-content/85 border-base-content/15'
                             }`}
                           >
                             {option.icon}
@@ -1491,17 +1491,17 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             value={telegramId}
                             onChange={(e) => setTelegramId(e.target.value)}
                             placeholder="@username"
-                            className="input input-bordered w-full rounded-2xl bg-white border-sky-500/30 focus:border-sky-500 text-base text-left min-h-[48px] pl-4 pr-11"
+                            className="input input-bordered w-full rounded-2xl bg-base-200/50 border-sky-500/30 focus:border-sky-500 text-base text-left min-h-[48px] pl-4 pr-11"
                           />
                           <FaTelegram className="w-5 h-5 text-sky-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                         <p className="text-xs text-base-content/70">
                           {t('contact.telegramHintPrefix')}{' '}
-                          <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
+                          <code className="font-mono bg-base-200/70 px-1.5 py-0.5 rounded">
                             @
                           </code>{' '}
                           {t('contact.telegramHintMiddle')}{' '}
-                          <code className="font-mono bg-white/80 px-1.5 py-0.5 rounded">
+                          <code className="font-mono bg-base-200/70 px-1.5 py-0.5 rounded">
                             t.me/username
                           </code>{' '}
                           {t('contact.telegramHintSuffix')}
@@ -1528,7 +1528,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                             value={instagramId}
                             onChange={(e) => setInstagramId(e.target.value)}
                             placeholder="@username"
-                            className="input input-bordered w-full rounded-2xl bg-white border-pink-500/30 focus:border-pink-500 text-base text-left min-h-[48px] pl-4 pr-11"
+                            className="input input-bordered w-full rounded-2xl bg-base-200/50 border-pink-500/30 focus:border-pink-500 text-base text-left min-h-[48px] pl-4 pr-11"
                           />
                           <FaInstagram className="w-5 h-5 text-pink-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
@@ -1563,7 +1563,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                               value={whatsappId}
                               onChange={(e) => setWhatsappId(e.target.value)}
                               placeholder="+98 912 123 4567"
-                              className="input input-bordered w-full rounded-2xl bg-white border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
+                              className="input input-bordered w-full rounded-2xl bg-base-200/50 border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
                             />
                           </div>
 
@@ -1585,7 +1585,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                                 setWhatsappUsername(e.target.value)
                               }
                               placeholder="username"
-                              className="input input-bordered w-full rounded-2xl bg-white border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
+                              className="input input-bordered w-full rounded-2xl bg-base-200/50 border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
                             />
                           </div>
                         </div>
@@ -1610,7 +1610,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                                 setWhatsappUsernameKey(e.target.value)
                               }
                               placeholder="123456"
-                              className="input input-bordered w-full max-w-[220px] rounded-2xl bg-white border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
+                              className="input input-bordered w-full max-w-[220px] rounded-2xl bg-base-200/50 border-emerald-500/30 focus:border-emerald-500 text-base text-left min-h-[48px] px-4"
                             />
                             <p className="text-xs text-base-content/70">
                               {t('contact.whatsappUsernameKeyHint')}
