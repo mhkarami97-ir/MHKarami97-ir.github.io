@@ -16,8 +16,11 @@ import {
   FaThLarge,
   FaTimes,
 } from 'react-icons/fa';
+import { BG_COLOR } from '../../constants';
+import type { Theme } from '../../theme';
 import { useLanguage, type Language } from '../../i18n';
 import { skeleton } from '../../utils';
+import Footer from '../footer';
 import LanguageSwitcher from '../language-switcher';
 import LazyImage from '../lazy-image';
 
@@ -86,6 +89,10 @@ type Props<T extends CatalogPageItem> = {
   highlightedSlug?: string;
   onNavigateHome?: () => void;
   onNavigateItem?: (link: string) => void;
+  /** Localized site footer HTML; when present, the home-page footer style is used. */
+  footerContent?: string | null;
+  theme?: Theme;
+  onToggleTheme?: () => void;
 };
 
 const CHIP_BASE =
@@ -140,6 +147,9 @@ function CatalogPage<T extends CatalogPageItem>({
   highlightedSlug,
   onNavigateHome,
   onNavigateItem,
+  footerContent,
+  theme,
+  onToggleTheme,
 }: Props<T>) {
   const { language, dir, localizePath, t } = useLanguage();
   const [query, setQuery] = useState('');
@@ -696,12 +706,25 @@ function CatalogPage<T extends CatalogPageItem>({
             )}
           </main>
 
-          <footer className="card flex flex-col items-center justify-between gap-3 rounded-2xl border border-base-300 bg-base-100/80 px-4 py-3.5 shadow-sm sm:flex-row sm:px-5">
-            <p className="text-center text-[11px] leading-5 text-base-content/60 sm:text-start sm:text-xs">
-              {copy.footerNote}
-            </p>
-            <LanguageSwitcher />
-          </footer>
+          {footerContent && theme && onToggleTheme ? (
+            <footer
+              className={`border-t border-base-content/10 px-3 py-4 text-base-content sm:px-4 lg:px-10 lg:py-5 ${BG_COLOR}`}
+            >
+              <Footer
+                content={footerContent}
+                loading={false}
+                theme={theme}
+                onToggleTheme={onToggleTheme}
+              />
+            </footer>
+          ) : (
+            <footer className="card flex flex-col items-center justify-between gap-3 rounded-2xl border border-base-300 bg-base-100/80 px-4 py-3.5 shadow-sm sm:flex-row sm:px-5">
+              <p className="text-center text-[11px] leading-5 text-base-content/60 sm:text-start sm:text-xs">
+                {copy.footerNote}
+              </p>
+              <LanguageSwitcher />
+            </footer>
+          )}
         </div>
       </div>
     </HelmetProvider>

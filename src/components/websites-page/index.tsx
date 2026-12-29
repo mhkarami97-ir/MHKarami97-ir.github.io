@@ -16,6 +16,7 @@ import {
   type WebsiteCategoryId,
 } from '../../data/websites-catalog';
 import { useLanguage } from '../../i18n';
+import type { Theme } from '../../theme';
 import CatalogPage, { type CatalogPageCopy } from '../catalog-page';
 
 const CATEGORY_ICONS: Record<WebsiteCategoryId, IconType> = {
@@ -40,12 +41,18 @@ type Props = {
   websites?: WebsiteLinkItem[];
   onNavigateHome?: () => void;
   onNavigateItem?: (link: string) => void;
+  footer?: string;
+  theme: Theme;
+  onToggleTheme: () => void;
 };
 
 const WebsitesPage = ({
   websites = [],
   onNavigateHome,
   onNavigateItem,
+  footer,
+  theme,
+  onToggleTheme,
 }: Props) => {
   const { language, t } = useLanguage();
 
@@ -95,6 +102,9 @@ const WebsitesPage = ({
       highlightedSlug={highlightedSlug}
       onNavigateHome={onNavigateHome}
       onNavigateItem={onNavigateItem}
+      footerContent={footer}
+      theme={theme}
+      onToggleTheme={onToggleTheme}
     />
   );
 };

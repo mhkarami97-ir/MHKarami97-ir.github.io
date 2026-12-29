@@ -19,6 +19,7 @@ import {
   type AppCategoryId,
 } from '../../data/apps-catalog';
 import { useLanguage } from '../../i18n';
+import type { Theme } from '../../theme';
 import CatalogPage, { type CatalogPageCopy } from '../catalog-page';
 
 const CATEGORY_ICONS: Record<AppCategoryId, IconType> = {
@@ -44,9 +45,19 @@ type Props = {
   apps?: AppLinkItem[];
   onNavigateHome?: () => void;
   onNavigateApp?: (link: string) => void;
+  footer?: string;
+  theme: Theme;
+  onToggleTheme: () => void;
 };
 
-const AppsPage = ({ apps = [], onNavigateHome, onNavigateApp }: Props) => {
+const AppsPage = ({
+  apps = [],
+  onNavigateHome,
+  onNavigateApp,
+  footer,
+  theme,
+  onToggleTheme,
+}: Props) => {
   const { language, t } = useLanguage();
   const highlightedSlug =
     typeof window !== 'undefined'
@@ -96,6 +107,9 @@ const AppsPage = ({ apps = [], onNavigateHome, onNavigateApp }: Props) => {
       highlightedSlug={highlightedSlug}
       onNavigateHome={onNavigateHome}
       onNavigateItem={onNavigateApp}
+      footerContent={footer}
+      theme={theme}
+      onToggleTheme={onToggleTheme}
     />
   );
 };

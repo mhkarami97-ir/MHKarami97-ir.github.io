@@ -295,12 +295,18 @@ export function App({ config }: { config: Config }) {
           websites={localizedConfig.projects?.external?.projects || []}
           onNavigateHome={() => navigate('/')}
           onNavigateItem={(link) => navigate(link)}
+          footer={localizedConfig.footer}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
       ) : route.view === 'apps' ? (
         <AppsPage
           apps={localizedConfig.apps?.items || []}
           onNavigateHome={() => navigate('/')}
           onNavigateApp={(link) => navigate(link)}
+          footer={localizedConfig.footer}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
       ) : route.view === 'extensions' ||
         route.view === 'software' ||
@@ -311,6 +317,9 @@ export function App({ config }: { config: Config }) {
           items={linkCatalogItems[route.view]}
           onNavigateHome={() => navigate('/')}
           onNavigateItem={(link) => navigate(link)}
+          footer={localizedConfig.footer}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
       ) : route.view === 'contact' ? (
         <ContactPage

@@ -25,6 +25,7 @@ import {
   type LinkCatalogSourceItem,
 } from '../../data/link-catalogs';
 import { useLanguage } from '../../i18n';
+import type { Theme } from '../../theme';
 import CatalogPage, { type CatalogPageCopy } from '../catalog-page';
 
 const CATEGORY_ICONS: Record<LinkCatalogKind, Record<string, IconType>> = {
@@ -64,6 +65,9 @@ type Props = {
   items?: LinkCatalogSourceItem[];
   onNavigateHome?: () => void;
   onNavigateItem?: (link: string) => void;
+  footer?: string;
+  theme: Theme;
+  onToggleTheme: () => void;
 };
 
 const LinkCatalogPage = ({
@@ -71,6 +75,9 @@ const LinkCatalogPage = ({
   items = [],
   onNavigateHome,
   onNavigateItem,
+  footer,
+  theme,
+  onToggleTheme,
 }: Props) => {
   const { language, t } = useLanguage();
   const config = LINK_CATALOGS[kind];
@@ -123,6 +130,9 @@ const LinkCatalogPage = ({
       highlightedSlug={highlightedSlug}
       onNavigateHome={onNavigateHome}
       onNavigateItem={onNavigateItem}
+      footerContent={footer}
+      theme={theme}
+      onToggleTheme={onToggleTheme}
     />
   );
 };
