@@ -4,6 +4,8 @@ import PrivacyPolicy from './components/privacy-policy';
 import ProductDetail from './components/product-detail';
 import AppsPage from './components/apps-page';
 import WebsitesPage from './components/websites-page';
+import LinkCatalogPage from './components/link-catalog-page';
+import { LINK_CATALOG_KINDS, type LinkCatalogKind } from './data/link-catalogs';
 import ContactPage from './components/contact-page';
 import ResumePage from './components/resume-page';
 import {
@@ -21,7 +23,14 @@ import { applyTheme, getStoredTheme, storeTheme, type Theme } from './theme';
 
 type Route = {
   view:
-    'home' | 'apps' | 'websites' | 'privacy' | 'contact' | 'product' | 'resume';
+    | 'home'
+    | 'apps'
+    | 'websites'
+    | 'privacy'
+    | 'contact'
+    | 'product'
+    | 'resume'
+    | LinkCatalogKind;
   slug?: string;
 };
 
@@ -47,6 +56,12 @@ function parseRoute(): Route {
     if (normalizedP === 'websites') {
       return { view: 'websites' };
     }
+    const linkCatalogView = LINK_CATALOG_KINDS.find(
+      (kind) => normalizedP === kind,
+    );
+    if (linkCatalogView) {
+      return { view: linkCatalogView };
+    }
     if (normalizedP === 'contact') {
       return { view: 'contact' };
     }
@@ -67,6 +82,14 @@ function parseRoute(): Route {
   // Check websites
   if (pathname === '/websites' || pathname === '/websites.html') {
     return { view: 'websites' };
+  }
+
+  // Check browser extensions, software, JetBrains, and NuGet catalogs
+  const linkCatalogPath = LINK_CATALOG_KINDS.find(
+    (kind) => pathname === `/${kind}` || pathname === `/${kind}.html`,
+  );
+  if (linkCatalogPath) {
+    return { view: linkCatalogPath };
   }
 
   // Check contact
@@ -120,6 +143,16 @@ export function App({ config }: { config: Config }) {
   const localizedConfig = useMemo(
     () => localizeConfig(config, language),
     [config, language],
+  );
+
+  const linkCatalogItems = useMemo(
+    () => ({
+      extensions: localizedConfig.browserExtensions?.items || [],
+      software: localizedConfig.software?.items || [],
+      jetbrains: localizedConfig.jetbrains?.items || [],
+      nuget: localizedConfig.nuget?.items || [],
+    }),
+    [localizedConfig],
   );
 
   // Apply the persisted/URL language on first load and normalize legacy URLs.
@@ -233,7 +266,8 @@ export function App({ config }: { config: Config }) {
       if (!href || href.startsWith('#') || !href.startsWith('/')) return;
       if (href.startsWith('//')) return;
 
-      const cleanPath = stripLanguagePrefix(href.split(/[?#]/)[0]);
+      const cleanPath =
+        stripLanguagePrefix(href.split(/[?#]/)[0]).replace(/\/+$/, '') || '/';
       const isInternalRoute =
         cleanPath === '/' ||
         cleanPath === '/apps' ||
@@ -241,6 +275,7 @@ export function App({ config }: { config: Config }) {
         cleanPath === '/contact' ||
         cleanPath === '/resume' ||
         cleanPath === '/privacy' ||
+        LINK_CATALOG_KINDS.some((kind) => cleanPath === `/${kind}`) ||
         /^\/(?:p|product|app|project)\//.test(cleanPath);
 
       if (!isInternalRoute) return;
@@ -266,6 +301,16 @@ export function App({ config }: { config: Config }) {
           apps={localizedConfig.apps?.items || []}
           onNavigateHome={() => navigate('/')}
           onNavigateApp={(link) => navigate(link)}
+        />
+      ) : route.view === 'extensions' ||
+        route.view === 'software' ||
+        route.view === 'jetbrains' ||
+        route.view === 'nuget' ? (
+        <LinkCatalogPage
+          kind={route.view}
+          items={linkCatalogItems[route.view]}
+          onNavigateHome={() => navigate('/')}
+          onNavigateItem={(link) => navigate(link)}
         />
       ) : route.view === 'contact' ? (
         <ContactPage

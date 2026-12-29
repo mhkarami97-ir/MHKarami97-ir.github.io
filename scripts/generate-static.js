@@ -1041,6 +1041,22 @@ addBilingualPage({
   changefreq: 'monthly',
   priority: '0.8',
 });
+addBilingualPage({
+  path: '/extensions',
+  changefreq: 'monthly',
+  priority: '0.8',
+});
+addBilingualPage({
+  path: '/software',
+  changefreq: 'monthly',
+  priority: '0.7',
+});
+addBilingualPage({
+  path: '/jetbrains',
+  changefreq: 'monthly',
+  priority: '0.7',
+});
+addBilingualPage({ path: '/nuget', changefreq: 'monthly', priority: '0.7' });
 addBilingualPage({ path: '/contact', changefreq: 'monthly', priority: '0.7' });
 addBilingualPage({ path: '/resume', changefreq: 'monthly', priority: '0.8' });
 addSitemapEntry({

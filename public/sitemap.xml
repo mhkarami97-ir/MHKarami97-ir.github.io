@@ -73,6 +73,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/websites/" />
   </url>
   <url>
+    <loc>https://mhkarami97.ir/extensions/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/extensions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/extensions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/extensions/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/extensions/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/extensions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/extensions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/extensions/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/software/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/software/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/software/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/software/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/software/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/software/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/software/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/jetbrains/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/jetbrains/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/jetbrains/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/jetbrains/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/jetbrains/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/jetbrains/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/jetbrains/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/jetbrains/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/nuget/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/nuget/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/nuget/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/nuget/" />
+  </url>
+  <url>
+    <loc>https://mhkarami97.ir/en/nuget/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/nuget/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/nuget/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/nuget/" />
+  </url>
+  <url>
     <loc>https://mhkarami97.ir/contact/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>

@@ -53,6 +53,70 @@ const STATIC_PAGES: StaticPage[] = [
     },
   },
   {
+    path: '/extensions',
+    schemaType: 'CollectionPage',
+    fa: {
+      title: 'افزونه‌های مرورگر | محمد حسین کرمی',
+      description:
+        'فهرست افزونه‌های مرورگر محمد حسین کرمی برای Chrome و Edge با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک نصب روی هر افزونه کلیک کنید.',
+      back: 'بازگشت',
+    },
+    en: {
+      title: 'Browser Extensions | Mohammad Hossein Karami',
+      description:
+        'Browse browser extensions by Mohammad Hossein Karami for Chrome and Edge with search and category filters; open any extension for details, screenshots, and install link.',
+      back: 'Back to home',
+    },
+  },
+  {
+    path: '/software',
+    schemaType: 'CollectionPage',
+    fa: {
+      title: 'نرم‌افزارها | محمد حسین کرمی',
+      description:
+        'فهرست نرم‌افزارهای ویندوزی محمد حسین کرمی با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک دریافت روی هر نرم‌افزار کلیک کنید.',
+      back: 'بازگشت',
+    },
+    en: {
+      title: 'Software | Mohammad Hossein Karami',
+      description:
+        'Browse Windows software by Mohammad Hossein Karami with search and category filters; open any app to see details, screenshots, and download link.',
+      back: 'Back to home',
+    },
+  },
+  {
+    path: '/jetbrains',
+    schemaType: 'CollectionPage',
+    fa: {
+      title: 'افزونه‌های Rider و JetBrains | محمد حسین کرمی',
+      description:
+        'فهرست افزونه‌های JetBrains و Rider محمد حسین کرمی با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک نصب روی هر افزونه کلیک کنید.',
+      back: 'بازگشت',
+    },
+    en: {
+      title: 'Rider & JetBrains Extensions | Mohammad Hossein Karami',
+      description:
+        'Browse JetBrains and Rider extensions by Mohammad Hossein Karami with search and category filters; open any extension for details, screenshots, and install link.',
+      back: 'Back to home',
+    },
+  },
+  {
+    path: '/nuget',
+    schemaType: 'CollectionPage',
+    fa: {
+      title: 'پکیج‌های NuGet | محمد حسین کرمی',
+      description:
+        'فهرست پکیج‌های NuGet محمد حسین کرمی برای .NET و C# با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک نصب روی هر پکیج کلیک کنید.',
+      back: 'بازگشت',
+    },
+    en: {
+      title: 'NuGet Packages | Mohammad Hossein Karami',
+      description:
+        'Browse NuGet packages by Mohammad Hossein Karami for .NET and C# with search and category filters; open any package for details, screenshots, and install link.',
+      back: 'Back to home',
+    },
+  },
+  {
     path: '/contact',
     schemaType: 'ContactPage',
     fa: {

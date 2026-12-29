@@ -4,9 +4,13 @@ import type { IconType } from 'react-icons';
 import {
   FaArrowLeft,
   FaArrowRight,
+  FaCube,
   FaDownload,
   FaGlobe,
+  FaLaptop,
   FaMobileAlt,
+  FaPlug,
+  FaPuzzlePiece,
   FaSearch,
   FaStar,
   FaThLarge,
@@ -64,12 +68,15 @@ export interface CatalogPageCopy {
   footerNote: string;
 }
 
-type CatalogKind = 'apps' | 'websites';
+type CatalogKind =
+  'apps' | 'websites' | 'extensions' | 'software' | 'jetbrains' | 'nuget';
+type CatalogBasePath =
+  '/apps' | '/websites' | '/extensions' | '/software' | '/jetbrains' | '/nuget';
 type CategoryFilter = string | 'all';
 
 type Props<T extends CatalogPageItem> = {
   kind: CatalogKind;
-  basePath: '/apps' | '/websites';
+  basePath: CatalogBasePath;
   items: T[];
   categories: CatalogPageCategory[];
   categoryIcons: Record<string, IconType>;
@@ -253,18 +260,47 @@ function CatalogPage<T extends CatalogPageItem>({
     },
   };
 
-  const tabs = [
+  const tabs: Array<{
+    id: CatalogKind;
+    href: string;
+    label: string;
+    icon: IconType;
+  }> = [
     {
-      id: 'apps' as const,
+      id: 'apps',
       href: localizePath('/apps'),
       label: t('apps.breadcrumb'),
       icon: FaMobileAlt,
     },
     {
-      id: 'websites' as const,
+      id: 'websites',
       href: localizePath('/websites'),
       label: t('websites.breadcrumb'),
       icon: FaGlobe,
+    },
+    {
+      id: 'extensions',
+      href: localizePath('/extensions'),
+      label: t('extensions.breadcrumb'),
+      icon: FaPuzzlePiece,
+    },
+    {
+      id: 'software',
+      href: localizePath('/software'),
+      label: t('software.breadcrumb'),
+      icon: FaLaptop,
+    },
+    {
+      id: 'jetbrains',
+      href: localizePath('/jetbrains'),
+      label: t('jetbrains.breadcrumb'),
+      icon: FaPlug,
+    },
+    {
+      id: 'nuget',
+      href: localizePath('/nuget'),
+      label: t('nuget.breadcrumb'),
+      icon: FaCube,
     },
   ];
 

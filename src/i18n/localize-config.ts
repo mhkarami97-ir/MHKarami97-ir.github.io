@@ -46,6 +46,10 @@ function localizeInternalPath(value: string): string {
     /^\/(?:p|product|app|project)\//.test(value) ||
     value === '/apps' ||
     value === '/websites' ||
+    value === '/extensions' ||
+    value === '/software' ||
+    value === '/jetbrains' ||
+    value === '/nuget' ||
     value === '/contact' ||
     value === '/resume' ||
     value === '/privacy'

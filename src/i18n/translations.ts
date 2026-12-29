@@ -159,6 +159,114 @@ const fa: Dictionary = {
   'websites.footerNote':
     'برای دیدن تصاویر، امکانات و لینک مشاهده، روی هر وب‌سایت کلیک کنید.',
 
+  // Browser extensions page
+  'extensions.title': 'افزونه‌های مرورگر | محمد حسین کرمی',
+  'extensions.metaDescription':
+    'فهرست افزونه‌های مرورگر محمد حسین کرمی برای Chrome و Edge با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک نصب روی هر افزونه کلیک کنید.',
+  'extensions.badge': 'کتابخانه افزونه‌های مرورگر',
+  'extensions.breadcrumb': 'افزونه‌های مرورگر',
+  'extensions.heroTitle': 'افزونه‌های مرورگر',
+  'extensions.heroDescription':
+    'افزونه‌های مرورگر را بر اساس دسته‌بندی مرور کنید یا با جستجو سریع پیدا کنید. روی هر افزونه کلیک کنید تا جزئیات، تصاویر و لینک نصب آن را ببینید.',
+  'extensions.statsItems': 'افزونه',
+  'extensions.statsCategories': 'دسته‌بندی',
+  'extensions.searchLabel': 'جستجو در افزونه‌های مرورگر',
+  'extensions.searchPlaceholder':
+    'نام افزونه، قابلیت یا مرورگر را جستجو کنید...',
+  'extensions.clearSearch': 'پاک کردن عبارت جستجو',
+  'extensions.filterAria': 'فیلتر بر اساس دسته‌بندی',
+  'extensions.all': 'همه',
+  'extensions.resultsCount': '{count} افزونه',
+  'extensions.clearFilters': 'پاک کردن فیلترها',
+  'extensions.emptyTitle': 'افزونه‌ای پیدا نشد',
+  'extensions.emptyDescription':
+    'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
+  'extensions.viewItem': 'مشاهده جزئیات',
+  'extensions.quickDownload': 'نصب سریع',
+  'extensions.featured': 'پیشنهاد ویژه برای شما',
+  'extensions.footerNote':
+    'برای دیدن تصاویر، امکانات و لینک نصب، روی هر افزونه‌ی مرورگر کلیک کنید.',
+
+  // Software page
+  'software.title': 'نرم‌افزارها | محمد حسین کرمی',
+  'software.metaDescription':
+    'فهرست نرم‌افزارهای ویندوزی محمد حسین کرمی با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک دریافت روی هر نرم‌افزار کلیک کنید.',
+  'software.badge': 'کتابخانه نرم‌افزارها',
+  'software.breadcrumb': 'نرم‌افزارها',
+  'software.heroTitle': 'نرم‌افزارها',
+  'software.heroDescription':
+    'نرم‌افزارها را بر اساس دسته‌بندی مرور کنید یا با جستجو سریع پیدا کنید. روی هر نرم‌افزار کلیک کنید تا جزئیات، تصاویر و لینک دریافت آن را ببینید.',
+  'software.statsItems': 'نرم‌افزار',
+  'software.statsCategories': 'دسته‌بندی',
+  'software.searchLabel': 'جستجو در نرم‌افزارها',
+  'software.searchPlaceholder':
+    'نام نرم‌افزار، قابلیت یا موضوع را جستجو کنید...',
+  'software.clearSearch': 'پاک کردن عبارت جستجو',
+  'software.filterAria': 'فیلتر بر اساس دسته‌بندی',
+  'software.all': 'همه',
+  'software.resultsCount': '{count} نرم‌افزار',
+  'software.clearFilters': 'پاک کردن فیلترها',
+  'software.emptyTitle': 'نرم‌افزاری پیدا نشد',
+  'software.emptyDescription': 'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
+  'software.viewItem': 'مشاهده جزئیات',
+  'software.quickDownload': 'دانلود سریع',
+  'software.featured': 'پیشنهاد ویژه برای شما',
+  'software.footerNote':
+    'برای دیدن تصاویر، امکانات و لینک دریافت، روی هر نرم‌افزار کلیک کنید.',
+
+  // JetBrains extensions page
+  'jetbrains.title': 'افزونه‌های Rider و JetBrains | محمد حسین کرمی',
+  'jetbrains.metaDescription':
+    'فهرست افزونه‌های JetBrains و Rider محمد حسین کرمی با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک نصب روی هر افزونه کلیک کنید.',
+  'jetbrains.badge': 'کتابخانه افزونه‌های JetBrains',
+  'jetbrains.breadcrumb': 'افزونه‌های Rider',
+  'jetbrains.heroTitle': 'افزونه‌های Rider و JetBrains',
+  'jetbrains.heroDescription':
+    'افزونه‌های Rider و JetBrains را بر اساس دسته‌بندی مرور کنید یا با جستجو سریع پیدا کنید. روی هر افزونه کلیک کنید تا جزئیات، تصاویر و لینک نصب آن را ببینید.',
+  'jetbrains.statsItems': 'افزونه',
+  'jetbrains.statsCategories': 'دسته‌بندی',
+  'jetbrains.searchLabel': 'جستجو در افزونه‌های JetBrains',
+  'jetbrains.searchPlaceholder': 'نام افزونه، IDE یا قابلیت را جستجو کنید...',
+  'jetbrains.clearSearch': 'پاک کردن عبارت جستجو',
+  'jetbrains.filterAria': 'فیلتر بر اساس دسته‌بندی',
+  'jetbrains.all': 'همه',
+  'jetbrains.resultsCount': '{count} افزونه',
+  'jetbrains.clearFilters': 'پاک کردن فیلترها',
+  'jetbrains.emptyTitle': 'افزونه‌ای پیدا نشد',
+  'jetbrains.emptyDescription':
+    'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
+  'jetbrains.viewItem': 'مشاهده جزئیات',
+  'jetbrains.quickDownload': 'نصب سریع',
+  'jetbrains.featured': 'پیشنهاد ویژه برای شما',
+  'jetbrains.footerNote':
+    'برای دیدن تصاویر، امکانات و لینک نصب، روی هر افزونه‌ی JetBrains کلیک کنید.',
+
+  // NuGet packages page
+  'nuget.title': 'پکیج‌های NuGet | محمد حسین کرمی',
+  'nuget.metaDescription':
+    'فهرست پکیج‌های NuGet محمد حسین کرمی برای .NET و C# با امکان جستجو و فیلتر دسته‌بندی؛ برای مشاهده جزئیات، تصاویر و لینک نصب روی هر پکیج کلیک کنید.',
+  'nuget.badge': 'کتابخانه پکیج‌های NuGet',
+  'nuget.breadcrumb': 'پکیج‌های NuGet',
+  'nuget.heroTitle': 'پکیج‌های NuGet',
+  'nuget.heroDescription':
+    'پکیج‌های NuGet را بر اساس دسته‌بندی مرور کنید یا با جستجو سریع پیدا کنید. روی هر پکیج کلیک کنید تا جزئیات، تصاویر و لینک نصب آن را ببینید.',
+  'nuget.statsItems': 'پکیج',
+  'nuget.statsCategories': 'دسته‌بندی',
+  'nuget.searchLabel': 'جستجو در پکیج‌های NuGet',
+  'nuget.searchPlaceholder': 'نام پکیج، قابلیت یا موضوع را جستجو کنید...',
+  'nuget.clearSearch': 'پاک کردن عبارت جستجو',
+  'nuget.filterAria': 'فیلتر بر اساس دسته‌بندی',
+  'nuget.all': 'همه',
+  'nuget.resultsCount': '{count} پکیج',
+  'nuget.clearFilters': 'پاک کردن فیلترها',
+  'nuget.emptyTitle': 'پکیجی پیدا نشد',
+  'nuget.emptyDescription': 'عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.',
+  'nuget.viewItem': 'مشاهده جزئیات',
+  'nuget.quickDownload': 'دریافت از NuGet',
+  'nuget.featured': 'پیشنهاد ویژه برای شما',
+  'nuget.footerNote':
+    'برای دیدن تصاویر، امکانات و لینک نصب، روی هر پکیج NuGet کلیک کنید.',
+
   // Contact page
   'contact.title': 'تماس با من و گزارش مشکل | محمد حسین کرمی',
   'contact.metaDescription':
@@ -591,6 +699,111 @@ const en: Dictionary = {
   'websites.viewItem': 'View details',
   'websites.footerNote':
     'Click any website to see screenshots, features, and its link.',
+
+  // Browser extensions page
+  'extensions.title': 'Browser Extensions | Mohammad Hossein Karami',
+  'extensions.metaDescription':
+    'Browse browser extensions by Mohammad Hossein Karami for Chrome and Edge with search and category filters; open any extension for details, screenshots, and install link.',
+  'extensions.badge': 'Browser Extension Library',
+  'extensions.breadcrumb': 'Browser Extensions',
+  'extensions.heroTitle': 'Browser Extensions',
+  'extensions.heroDescription':
+    'Browse browser extensions by category or find one quickly with search. Open any extension to see its details, screenshots, and install link.',
+  'extensions.statsItems': 'Extensions',
+  'extensions.statsCategories': 'Categories',
+  'extensions.searchLabel': 'Search browser extensions',
+  'extensions.searchPlaceholder':
+    'Search by extension name, feature, or browser...',
+  'extensions.clearSearch': 'Clear search',
+  'extensions.filterAria': 'Filter by category',
+  'extensions.all': 'All',
+  'extensions.resultsCount': '{count} extensions',
+  'extensions.clearFilters': 'Clear filters',
+  'extensions.emptyTitle': 'No extensions found',
+  'extensions.emptyDescription': 'Try a different search term or category.',
+  'extensions.viewItem': 'View details',
+  'extensions.quickDownload': 'Quick install',
+  'extensions.featured': 'Featured for you',
+  'extensions.footerNote':
+    'Click any browser extension to see screenshots, features, and its install link.',
+
+  // Software page
+  'software.title': 'Software | Mohammad Hossein Karami',
+  'software.metaDescription':
+    'Browse Windows software by Mohammad Hossein Karami with search and category filters; open any app to see details, screenshots, and download link.',
+  'software.badge': 'Software Library',
+  'software.breadcrumb': 'Software',
+  'software.heroTitle': 'Software',
+  'software.heroDescription':
+    'Browse software by category or find one quickly with search. Open any app to see its details, screenshots, and download link.',
+  'software.statsItems': 'Software',
+  'software.statsCategories': 'Categories',
+  'software.searchLabel': 'Search software',
+  'software.searchPlaceholder': 'Search by software name, feature, or topic...',
+  'software.clearSearch': 'Clear search',
+  'software.filterAria': 'Filter by category',
+  'software.all': 'All',
+  'software.resultsCount': '{count} software',
+  'software.clearFilters': 'Clear filters',
+  'software.emptyTitle': 'No software found',
+  'software.emptyDescription': 'Try a different search term or category.',
+  'software.viewItem': 'View details',
+  'software.quickDownload': 'Quick download',
+  'software.featured': 'Featured for you',
+  'software.footerNote':
+    'Click any software title to see screenshots, features, and its download link.',
+
+  // JetBrains extensions page
+  'jetbrains.title': 'Rider & JetBrains Extensions | Mohammad Hossein Karami',
+  'jetbrains.metaDescription':
+    'Browse JetBrains and Rider extensions by Mohammad Hossein Karami with search and category filters; open any extension for details, screenshots, and install link.',
+  'jetbrains.badge': 'JetBrains Extension Library',
+  'jetbrains.breadcrumb': 'Rider Extensions',
+  'jetbrains.heroTitle': 'Rider & JetBrains Extensions',
+  'jetbrains.heroDescription':
+    'Browse Rider and JetBrains extensions by category or find one quickly with search. Open any extension to see its details, screenshots, and install link.',
+  'jetbrains.statsItems': 'Extensions',
+  'jetbrains.statsCategories': 'Categories',
+  'jetbrains.searchLabel': 'Search JetBrains extensions',
+  'jetbrains.searchPlaceholder': 'Search by extension name, IDE, or feature...',
+  'jetbrains.clearSearch': 'Clear search',
+  'jetbrains.filterAria': 'Filter by category',
+  'jetbrains.all': 'All',
+  'jetbrains.resultsCount': '{count} extensions',
+  'jetbrains.clearFilters': 'Clear filters',
+  'jetbrains.emptyTitle': 'No extensions found',
+  'jetbrains.emptyDescription': 'Try a different search term or category.',
+  'jetbrains.viewItem': 'View details',
+  'jetbrains.quickDownload': 'Quick install',
+  'jetbrains.featured': 'Featured for you',
+  'jetbrains.footerNote':
+    'Click any JetBrains extension to see screenshots, features, and its install link.',
+
+  // NuGet packages page
+  'nuget.title': 'NuGet Packages | Mohammad Hossein Karami',
+  'nuget.metaDescription':
+    'Browse NuGet packages by Mohammad Hossein Karami for .NET and C# with search and category filters; open any package for details, screenshots, and install link.',
+  'nuget.badge': 'NuGet Package Library',
+  'nuget.breadcrumb': 'NuGet Packages',
+  'nuget.heroTitle': 'NuGet Packages',
+  'nuget.heroDescription':
+    'Browse NuGet packages by category or find one quickly with search. Open any package to see its details, screenshots, and install link.',
+  'nuget.statsItems': 'Packages',
+  'nuget.statsCategories': 'Categories',
+  'nuget.searchLabel': 'Search NuGet packages',
+  'nuget.searchPlaceholder': 'Search by package name, feature, or topic...',
+  'nuget.clearSearch': 'Clear search',
+  'nuget.filterAria': 'Filter by category',
+  'nuget.all': 'All',
+  'nuget.resultsCount': '{count} packages',
+  'nuget.clearFilters': 'Clear filters',
+  'nuget.emptyTitle': 'No packages found',
+  'nuget.emptyDescription': 'Try a different search term or category.',
+  'nuget.viewItem': 'View details',
+  'nuget.quickDownload': 'Get from NuGet',
+  'nuget.featured': 'Featured for you',
+  'nuget.footerNote':
+    'Click any NuGet package to see screenshots, features, and its install link.',
 
   // Contact page
   'contact.title': 'Contact me and report an issue | Mohammad Hossein Karami',

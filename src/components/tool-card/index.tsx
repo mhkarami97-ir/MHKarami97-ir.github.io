@@ -27,7 +27,11 @@ import {
   FaBookReader,
   FaVideo,
   FaArrowLeft,
+  FaCube,
   FaGlobe,
+  FaLaptop,
+  FaPlug,
+  FaPuzzlePiece,
   FaThLarge,
 } from 'react-icons/fa';
 import { Profile } from '../../interfaces/profile';
@@ -297,28 +301,51 @@ const ToolsCard = ({ profile, loading, tool }: Props) => {
               {tool && Object.keys(tool).length > 0 && (
                 <div className="my-1 border-t border-base-300/60" />
               )}
-              <ListItem
-                icon={<FaThLarge />}
-                title={t('apps.breadcrumb')}
-                value={
-                  <FaArrowLeft
-                    aria-hidden="true"
-                    className={`h-3 w-3 ${language === 'en' ? 'rotate-180' : ''}`}
-                  />
-                }
-                link={localizePath('/apps')}
-              />
-              <ListItem
-                icon={<FaGlobe />}
-                title={t('websites.breadcrumb')}
-                value={
-                  <FaArrowLeft
-                    aria-hidden="true"
-                    className={`h-3 w-3 ${language === 'en' ? 'rotate-180' : ''}`}
-                  />
-                }
-                link={localizePath('/websites')}
-              />
+              {[
+                {
+                  href: '/apps',
+                  icon: <FaThLarge />,
+                  title: t('apps.breadcrumb'),
+                },
+                {
+                  href: '/websites',
+                  icon: <FaGlobe />,
+                  title: t('websites.breadcrumb'),
+                },
+                {
+                  href: '/extensions',
+                  icon: <FaPuzzlePiece />,
+                  title: t('extensions.breadcrumb'),
+                },
+                {
+                  href: '/software',
+                  icon: <FaLaptop />,
+                  title: t('software.breadcrumb'),
+                },
+                {
+                  href: '/jetbrains',
+                  icon: <FaPlug />,
+                  title: t('jetbrains.breadcrumb'),
+                },
+                {
+                  href: '/nuget',
+                  icon: <FaCube />,
+                  title: t('nuget.breadcrumb'),
+                },
+              ].map((catalogLink) => (
+                <ListItem
+                  key={catalogLink.href}
+                  icon={catalogLink.icon}
+                  title={catalogLink.title}
+                  value={
+                    <FaArrowLeft
+                      aria-hidden="true"
+                      className={`h-3 w-3 ${language === 'en' ? 'rotate-180' : ''}`}
+                    />
+                  }
+                  link={localizePath(catalogLink.href)}
+                />
+              ))}
             </Fragment>
           )}
         </div>
