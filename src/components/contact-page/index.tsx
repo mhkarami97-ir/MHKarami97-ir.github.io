@@ -25,6 +25,8 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa';
 import { useLanguage, type TFunction } from '../../i18n';
+import type { Theme } from '../../theme';
+import Footer from '../footer';
 import LanguageSwitcher from '../language-switcher';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvkanyvw';
@@ -87,6 +89,10 @@ interface ContactPageProps {
   ownerEmail?: string;
   ownerTelegram?: string;
   apps?: Array<{ name: string }>;
+  /** Localized site footer HTML; when present, the home-page footer style is used. */
+  footer?: string | null;
+  theme?: Theme;
+  onToggleTheme?: () => void;
 }
 
 interface ProcessedImage {
@@ -317,6 +323,9 @@ async function uploadToCloudinary(file: File, t: TFunction): Promise<string> {
 const ContactPage: React.FC<ContactPageProps> = ({
   onNavigateHome,
   apps = [],
+  footer,
+  theme,
+  onToggleTheme,
 }) => {
   const { language, dir, t, localizePath } = useLanguage();
   const categories = useMemo<CategoryOption[]>(
@@ -1672,28 +1681,39 @@ const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </main>
 
-          <footer className="text-center text-xs text-base-content/65 pb-6 space-y-3 flex flex-col items-center">
-            <p>
-              {language === 'en'
-                ? 'Designed and developed by'
-                : 'طراحی و توسعه توسط'}{' '}
-              <a
-                href={localizePath('/')}
-                onClick={(e) => {
-                  if (onNavigateHome) {
-                    e.preventDefault();
-                    onNavigateHome();
-                  }
-                }}
-                className="text-primary hover:underline font-bold"
-              >
+          {footer && theme && onToggleTheme ? (
+            <footer className="border-t border-base-content/10 px-3 py-4 text-base-content sm:px-4 lg:px-10 lg:py-5">
+              <Footer
+                content={footer}
+                loading={false}
+                theme={theme}
+                onToggleTheme={onToggleTheme}
+              />
+            </footer>
+          ) : (
+            <footer className="text-center text-xs text-base-content/65 pb-6 space-y-3 flex flex-col items-center">
+              <p>
                 {language === 'en'
-                  ? 'Mohammad Hossein Karami'
-                  : 'محمد حسین کرمی'}
-              </a>
-            </p>
-            <LanguageSwitcher />
-          </footer>
+                  ? 'Designed and developed by'
+                  : 'طراحی و توسعه توسط'}{' '}
+                <a
+                  href={localizePath('/')}
+                  onClick={(e) => {
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome();
+                    }
+                  }}
+                  className="text-primary hover:underline font-bold"
+                >
+                  {language === 'en'
+                    ? 'Mohammad Hossein Karami'
+                    : 'محمد حسین کرمی'}
+                </a>
+              </p>
+              <LanguageSwitcher />
+            </footer>
+          )}
         </div>
       </div>
     </HelmetProvider>

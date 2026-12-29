@@ -327,6 +327,9 @@ export function App({ config }: { config: Config }) {
           ownerEmail={config.social?.email}
           ownerTelegram={config.social?.telegram}
           apps={localizedConfig.apps?.items || []}
+          footer={localizedConfig.footer}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
       ) : route.view === 'privacy' ? (
         <PrivacyPolicy />
