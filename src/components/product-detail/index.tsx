@@ -201,7 +201,7 @@ const ProductDetail = ({
         label: t('product.getJetbrains'),
         sublabel: t('product.getJetbrainsSub'),
         icon: <SiJetbrains className="w-5 h-5 text-amber-400" />,
-        btnClass: 'btn-neutral text-white',
+        btnClass: 'btn-primary text-white',
       };
     }
 
@@ -548,7 +548,7 @@ const ProductDetail = ({
                       })()}
 
                     {/* Chrome Web Store Button for extensions */}
-                    {product.type === 'extension' &&
+                    {product.browserExtension &&
                       (product.links.chrome ? (
                         <a
                           href={product.links.chrome}
@@ -1131,7 +1131,7 @@ const ProductDetail = ({
               >
                 <span>{t('product.reportIssue')}</span>
               </a>
-              {product.type === 'extension' && (
+              {product.browserExtension && (
                 <a
                   href={localizePath(`/privacy/${product.id}`)}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-base-100 border border-base-300 hover:border-primary/40 hover:text-primary font-semibold transition-colors shadow-sm"

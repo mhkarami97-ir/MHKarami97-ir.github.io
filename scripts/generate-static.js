@@ -365,7 +365,7 @@ function buildActionButtons(product, language) {
         <span class="btn-main">${mainLabel}</span>
       </a>`;
 
-  if (product.type === 'extension') {
+  if (product.browserExtension) {
     const chromeUrl = product.links.chrome || '';
     if (chromeUrl) {
       html += `
@@ -1250,7 +1250,7 @@ function renderProductPage(product, language) {
           <div class="footer-report-row">
             <a href="${reportHref}" class="footer-report">${labels.reportIssue}</a>
             ${
-              product.type === 'extension'
+              product.browserExtension
                 ? `<a href="${privacyHref}" class="footer-report">${labels.privacyPolicy}</a>`
                 : ''
             }

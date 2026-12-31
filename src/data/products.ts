@@ -4,6 +4,8 @@
 export interface ProductConfig {
   id: string;
   type: 'app' | 'extension' | 'bot' | 'package' | 'website';
+  /** True only for real browser extensions (Edge/Chrome), not desktop tools or IDE plugins. */
+  browserExtension?: boolean;
   name: string;
   title: string;
   category: string;
@@ -1568,6 +1570,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'my-persian-dashboard',
     type: 'extension',
+    browserExtension: true,
     name: 'New Tab',
     title: 'داشبورد فارسی من | افزونه تب جدید (New Tab) مرورگر',
     category: 'افزونه مرورگر',
@@ -1608,6 +1611,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'font-changer',
     type: 'extension',
+    browserExtension: true,
     name: 'Font Changer',
     title:
       'Font Changer | افزونه تغییر فونت صفحات وب به فونت‌های استاندارد گوگل',
@@ -1649,6 +1653,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'easy-translate',
     type: 'extension',
+    browserExtension: true,
     name: 'Easy Translate',
     title: 'Easy Translate | افزونه مترجم متن دوزبانه در مایکروسافت اج',
     category: 'افزونه مرورگر',
@@ -1689,6 +1694,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'ai-meet',
     type: 'extension',
+    browserExtension: true,
     name: 'Ai Meet',
     title: 'AI Meet | افزونه هوشمند ضبط، رونوشت و خلاصه‌سازی Google Meet',
     category: 'افزونه مرورگر',
