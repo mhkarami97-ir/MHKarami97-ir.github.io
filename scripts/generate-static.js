@@ -369,13 +369,13 @@ function buildActionButtons(product, language) {
     const chromeUrl = product.links.chrome || '';
     if (chromeUrl) {
       html += `
-      <a href="${escapeHtml(chromeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-neutral-action">
+      <a href="${escapeHtml(chromeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-action">
         <span class="btn-sub">${labels.chromeSub}</span>
         <span class="btn-main">${labels.chromeMain}</span>
       </a>`;
     } else {
       html += `
-      <span class="btn-action btn-neutral-action is-disabled" aria-disabled="true" title="${labels.chromeComingSoon}">
+      <span class="btn-action btn-primary-action is-disabled" aria-disabled="true" title="${labels.chromeComingSoon}">
         <span class="btn-sub">${labels.chromeComingSoon}</span>
         <span class="btn-main">${labels.chromeMain}</span>
       </span>`;
@@ -481,8 +481,6 @@ function buildDescription(product, language) {
           <h2 class="section-title">${labels.about(name)}</h2>
           <div class="header-badges">
             <span>${labels.security}</span>
-            <span>•</span>
-            <span>${labels.author}</span>
           </div>
         </div>
         <div class="description-body">${paragraphs}</div>

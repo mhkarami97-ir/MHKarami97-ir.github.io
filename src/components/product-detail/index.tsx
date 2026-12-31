@@ -554,7 +554,7 @@ const ProductDetail = ({
                           href={product.links.chrome}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn btn-neutral text-white rounded-2xl gap-3 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-5 py-2.5 h-auto"
+                          className="btn btn-primary text-white rounded-2xl gap-3 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-5 py-2.5 h-auto"
                         >
                           <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
                             <FaChrome className="w-5 h-5 text-white" />
@@ -575,7 +575,7 @@ const ProductDetail = ({
                           disabled
                           aria-disabled="true"
                           title={t('product.chromeComingSoon')}
-                          className="btn btn-neutral text-white rounded-2xl gap-3 opacity-50 cursor-not-allowed px-5 py-2.5 h-auto"
+                          className="btn btn-primary text-white rounded-2xl gap-3 opacity-50 cursor-not-allowed px-5 py-2.5 h-auto"
                         >
                           <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
                             <FaChrome className="w-5 h-5 text-white" />
