@@ -182,6 +182,8 @@
       .btn-primary-action { background: var(--primary-fill); color: #fff; }
       .btn-secondary-action { background: var(--btn-secondary-bg); color: #fff; }
       .btn-neutral-action { background: var(--btn-neutral-bg); color: #fff; }
+      .btn-action.is-disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+      .btn-action.is-disabled:hover { transform: none; box-shadow: none; }
       .btn-info-action { background: #0284c7; color: #fff; }
       .section-card {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
@@ -348,8 +350,12 @@
             <div class="actions">
               
       <a href="https://microsoftedge.microsoft.com/addons/detail/ai-meet/pefpckmlepnddenamifpbcandndglloj" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-action">
-        <span class="btn-sub">Free install from the extension store</span>
-        <span class="btn-main">Install the browser extension (Edge / Chrome)</span>
+        <span class="btn-sub">Browser extension for Edge</span>
+        <span class="btn-main">Get it from Microsoft Edge Add-ons</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/ai-meet/ddncnihhbjkdfoalfioneldmekkgmpil" target="_blank" rel="noopener noreferrer" class="btn-action btn-neutral-action">
+        <span class="btn-sub">Browser extension for Chrome</span>
+        <span class="btn-main">Get it from Chrome Web Store</span>
       </a>
             </div>
           </div>

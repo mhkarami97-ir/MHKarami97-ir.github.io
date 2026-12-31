@@ -182,6 +182,8 @@
       .btn-primary-action { background: var(--primary-fill); color: #fff; }
       .btn-secondary-action { background: var(--btn-secondary-bg); color: #fff; }
       .btn-neutral-action { background: var(--btn-neutral-bg); color: #fff; }
+      .btn-action.is-disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+      .btn-action.is-disabled:hover { transform: none; box-shadow: none; }
       .btn-info-action { background: #0284c7; color: #fff; }
       .section-card {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
@@ -348,9 +350,13 @@
             <div class="actions">
               
       <a href="https://microsoftedge.microsoft.com/addons/detail/easy-translate/njddckflieienddodhibkddobipgaghg" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary-action">
-        <span class="btn-sub">نصب رایگان از فروشگاه افزونه‌ها</span>
-        <span class="btn-main">نصب افزونه در مرورگر (اج / کروم)</span>
+        <span class="btn-sub">افزونه مرورگر برای Edge</span>
+        <span class="btn-main">دریافت از Microsoft Edge Add-ons</span>
       </a>
+      <span class="btn-action btn-neutral-action is-disabled" aria-disabled="true" title="به‌زودی">
+        <span class="btn-sub">به‌زودی</span>
+        <span class="btn-main">دریافت از Chrome Web Store</span>
+      </span>
             </div>
           </div>
         </article>

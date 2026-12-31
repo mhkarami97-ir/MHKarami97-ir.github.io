@@ -182,6 +182,8 @@
       .btn-primary-action { background: var(--primary-fill); color: #fff; }
       .btn-secondary-action { background: var(--btn-secondary-bg); color: #fff; }
       .btn-neutral-action { background: var(--btn-neutral-bg); color: #fff; }
+      .btn-action.is-disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+      .btn-action.is-disabled:hover { transform: none; box-shadow: none; }
       .btn-info-action { background: #0284c7; color: #fff; }
       .section-card {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
@@ -351,6 +353,10 @@
         <span class="btn-sub">Official plugin for Rider and IntelliJ</span>
         <span class="btn-main">Get it on JetBrains Marketplace</span>
       </a>
+      <span class="btn-action btn-neutral-action is-disabled" aria-disabled="true" title="Coming soon">
+        <span class="btn-sub">Coming soon</span>
+        <span class="btn-main">Get it from Chrome Web Store</span>
+      </span>
             </div>
           </div>
         </article>

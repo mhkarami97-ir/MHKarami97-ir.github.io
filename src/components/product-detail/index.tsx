@@ -10,9 +10,10 @@ import {
   FaChevronLeft,
   FaGlobe,
   FaTelegram,
-  FaPuzzlePiece,
   FaWindows,
   FaNpm,
+  FaChrome,
+  FaEdge,
   FaInfoCircle,
   FaCheck,
   FaExpand,
@@ -242,9 +243,9 @@ const ProductDetail = ({
       direct.includes('chrome.google.com')
     ) {
       return {
-        label: t('product.installBrowser'),
-        sublabel: t('product.installBrowserSub'),
-        icon: <FaPuzzlePiece className="w-5 h-5 text-teal-400" />,
+        label: t('product.installEdge'),
+        sublabel: t('product.installEdgeSub'),
+        icon: <FaEdge className="w-5 h-5 text-white" />,
         btnClass: 'btn-primary text-white',
       };
     }
@@ -545,6 +546,50 @@ const ProductDetail = ({
                           </a>
                         );
                       })()}
+
+                    {/* Chrome Web Store Button for extensions */}
+                    {product.type === 'extension' &&
+                      (product.links.chrome ? (
+                        <a
+                          href={product.links.chrome}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-neutral text-white rounded-2xl gap-3 shadow-md hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 px-5 py-2.5 h-auto"
+                        >
+                          <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                            <FaChrome className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="text-start">
+                            <div className="text-[11px] opacity-80 font-normal">
+                              {t('product.installChromeSub')}
+                            </div>
+                            <div className="text-sm font-bold">
+                              {t('product.installChrome')}
+                            </div>
+                          </div>
+                          <FaExternalLinkAlt className="w-3.5 h-3.5 opacity-60 mr-1" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          aria-disabled="true"
+                          title={t('product.chromeComingSoon')}
+                          className="btn btn-neutral text-white rounded-2xl gap-3 opacity-50 cursor-not-allowed px-5 py-2.5 h-auto"
+                        >
+                          <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                            <FaChrome className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="text-start">
+                            <div className="text-[11px] opacity-80 font-normal">
+                              {t('product.chromeComingSoon')}
+                            </div>
+                            <div className="text-sm font-bold">
+                              {t('product.installChrome')}
+                            </div>
+                          </div>
+                        </button>
+                      ))}
                   </div>
                 </div>
               </div>

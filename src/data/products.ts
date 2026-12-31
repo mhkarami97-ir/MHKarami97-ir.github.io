@@ -16,6 +16,7 @@ export interface ProductConfig {
     android?: string;
     ios?: string;
     direct?: string;
+    chrome?: string;
     github?: string;
   };
   tags?: string[];
@@ -1589,6 +1590,8 @@ export const PRODUCTS: ProductConfig[] = [
     links: {
       direct:
         'https://microsoftedge.microsoft.com/addons/detail/my-persian-dashboard/mdnmgigpikijbhjenbjknhcnldebobpa',
+      chrome:
+        'https://chromewebstore.google.com/detail/%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-%D9%85%D9%86/plhnnjmjnfpniecikkbhodogepefmaao',
       github: 'https://github.com/MHKarami97/newtab',
     },
     tags: [
@@ -1628,6 +1631,7 @@ export const PRODUCTS: ProductConfig[] = [
     links: {
       direct:
         'https://microsoftedge.microsoft.com/addons/detail/font-changer/hhalocjgpdnjfoimnaaphihomijagcmo',
+      chrome: '',
       github: 'https://github.com/MHKarami97/font-changer',
     },
     tags: [
@@ -1667,6 +1671,7 @@ export const PRODUCTS: ProductConfig[] = [
     links: {
       direct:
         'https://microsoftedge.microsoft.com/addons/detail/easy-translate/njddckflieienddodhibkddobipgaghg',
+      chrome: '',
       github: 'https://github.com/MHKarami97/translate-extention',
     },
     tags: [
@@ -1706,6 +1711,8 @@ export const PRODUCTS: ProductConfig[] = [
     links: {
       direct:
         'https://microsoftedge.microsoft.com/addons/detail/ai-meet/pefpckmlepnddenamifpbcandndglloj',
+      chrome:
+        'https://chromewebstore.google.com/detail/ai-meet/ddncnihhbjkdfoalfioneldmekkgmpil',
       github: 'https://github.com/MHKarami97/ai-meet',
     },
     tags: [

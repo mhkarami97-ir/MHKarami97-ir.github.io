@@ -198,8 +198,11 @@ const LABELS = {
     nugetSub: 'نصب با دستور dotnet add package',
     npmMain: 'مشاهده در مخزن npm Registry',
     npmSub: 'نصب با دستور npm i',
-    browserMain: 'نصب افزونه در مرورگر (اج / کروم)',
-    browserSub: 'نصب رایگان از فروشگاه افزونه‌ها',
+    edgeMain: 'دریافت از Microsoft Edge Add-ons',
+    edgeSub: 'افزونه مرورگر برای Edge',
+    chromeMain: 'دریافت از Chrome Web Store',
+    chromeSub: 'افزونه مرورگر برای Chrome',
+    chromeComingSoon: 'به‌زودی',
     botMain: 'ورود به ربات در تلگرام',
     botSub: 'اجرا و استفاده رایگان در تلگرام',
     websiteMain: 'ورود به وب‌سایت رسمی',
@@ -256,8 +259,11 @@ const LABELS = {
     nugetSub: 'Install with dotnet add package',
     npmMain: 'View on npm Registry',
     npmSub: 'Install with npm i',
-    browserMain: 'Install the browser extension (Edge / Chrome)',
-    browserSub: 'Free install from the extension store',
+    edgeMain: 'Get it from Microsoft Edge Add-ons',
+    edgeSub: 'Browser extension for Edge',
+    chromeMain: 'Get it from Chrome Web Store',
+    chromeSub: 'Browser extension for Chrome',
+    chromeComingSoon: 'Coming soon',
     botMain: 'Open the Telegram bot',
     botSub: 'Free to use on Telegram',
     websiteMain: 'Visit the official website',
@@ -331,8 +337,8 @@ function buildActionButtons(product, language) {
     direct.includes('microsoftedge.com') ||
     direct.includes('chrome.google.com')
   ) {
-    mainLabel = labels.browserMain;
-    subLabel = labels.browserSub;
+    mainLabel = labels.edgeMain;
+    subLabel = labels.edgeSub;
     btnStyleClass = 'btn-primary-action';
   } else if (
     product.type === 'bot' ||
@@ -358,6 +364,23 @@ function buildActionButtons(product, language) {
         <span class="btn-sub">${subLabel}</span>
         <span class="btn-main">${mainLabel}</span>
       </a>`;
+
+  if (product.type === 'extension') {
+    const chromeUrl = product.links.chrome || '';
+    if (chromeUrl) {
+      html += `
+      <a href="${escapeHtml(chromeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-action btn-neutral-action">
+        <span class="btn-sub">${labels.chromeSub}</span>
+        <span class="btn-main">${labels.chromeMain}</span>
+      </a>`;
+    } else {
+      html += `
+      <span class="btn-action btn-neutral-action is-disabled" aria-disabled="true" title="${labels.chromeComingSoon}">
+        <span class="btn-sub">${labels.chromeComingSoon}</span>
+        <span class="btn-main">${labels.chromeMain}</span>
+      </span>`;
+    }
+  }
   return html;
 }
 
@@ -1050,6 +1073,8 @@ function renderProductPage(product, language) {
       .btn-primary-action { background: var(--primary-fill); color: #fff; }
       .btn-secondary-action { background: var(--btn-secondary-bg); color: #fff; }
       .btn-neutral-action { background: var(--btn-neutral-bg); color: #fff; }
+      .btn-action.is-disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+      .btn-action.is-disabled:hover { transform: none; box-shadow: none; }
       .btn-info-action { background: #0284c7; color: #fff; }
       .section-card {
         background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
