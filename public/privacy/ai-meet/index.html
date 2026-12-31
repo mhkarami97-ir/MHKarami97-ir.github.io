@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('gitprofile-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            storedTheme === 'dark' ? 'dark' : 'light',
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <title>سیاست حفظ حریم خصوصی افزونه AI Meet | محمد حسین کرمی</title>
+    <meta name="description" content="سیاست حفظ حریم خصوصی افزونه AI Meet؛ جلسات، رونوشت‌ها و تنظیمات به‌صورت محلی در مرورگر شما ذخیره می‌شوند و هیچ سروری از طرف توسعه‌دهنده در پردازش دخیل نیست." />
+    <meta name="author" content="محمد حسین کرمی | Mohammad Hossein Karami" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mhkarami97.ir/privacy/ai-meet/" />
+    <link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/privacy/ai-meet/" />
+    <link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/privacy/ai-meet/" />
+    <link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/privacy/ai-meet/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mhkarami97.ir/privacy/ai-meet/" />
+    <meta property="og:title" content="سیاست حفظ حریم خصوصی افزونه AI Meet" />
+    <meta property="og:description" content="سیاست حفظ حریم خصوصی افزونه AI Meet؛ جلسات، رونوشت‌ها و تنظیمات به‌صورت محلی در مرورگر شما ذخیره می‌شوند و هیچ سروری از طرف توسعه‌دهنده در پردازش دخیل نیست." />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/fonts/Vazirmatn-font-face.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"سیاست حفظ حریم خصوصی افزونه AI Meet","description":"سیاست حفظ حریم خصوصی افزونه AI Meet؛ جلسات، رونوشت‌ها و تنظیمات به‌صورت محلی در مرورگر شما ذخیره می‌شوند و هیچ سروری از طرف توسعه‌دهنده در پردازش دخیل نیست.","url":"https://mhkarami97.ir/privacy/ai-meet/","inLanguage":"fa"}
+    </script>
+    <style>
+      :root {
+        --primary: #6f48ff;
+        --primary-fill: #6f48ff;
+        --bg-page: #f2f3f8;
+        --bg-card: #ffffff;
+        --text: #2a2730;
+        --border: #e2e4ed;
+        --muted: #555;
+        --muted-2: #666;
+        --muted-3: #777;
+        --surface: #f8f9fc;
+        --surface-2: #f0f1f5;
+        --primary-soft: rgba(111, 72, 255, 0.08);
+        --primary-border: rgba(111, 72, 255, 0.2);
+        --primary-soft-3: rgba(111, 72, 255, 0.12);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.05);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #a595ff;
+        --bg-page: #15191e;
+        --bg-card: #1d232a;
+        --text: #e6eaf0;
+        --border: #2f3a46;
+        --muted: #b3bcc9;
+        --muted-2: #a6adbb;
+        --muted-3: #9aa3b2;
+        --surface: #232b34;
+        --surface-2: #2a323c;
+        --primary-soft: rgba(165, 149, 255, 0.14);
+        --primary-border: rgba(165, 149, 255, 0.28);
+        --primary-soft-3: rgba(165, 149, 255, 0.2);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text);
+        line-height: 1.8;
+        text-align: start;
+      }
+      a { color: var(--primary); }
+      .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 32px; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 12px 18px; margin-bottom: 24px; flex-wrap: wrap;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+        background: var(--primary-soft); border: 1px solid var(--primary-border);
+        border-radius: 12px; color: var(--primary); text-decoration: none;
+        font-size: 13px; font-weight: 700; transition: all 0.2s;
+      }
+      .back-link:hover { background: var(--primary-fill); color: #fff; }
+      .url-label { font-size: 12px; color: var(--muted-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .policy-card {
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
+        overflow: hidden; box-shadow: var(--card-shadow);
+      }
+      .policy-header {
+        background: var(--primary-soft); border-bottom: 1px solid var(--border);
+        padding: 30px 24px;
+      }
+      @media (min-width: 640px) { .policy-header { padding: 36px 40px; } }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px;
+        font-weight: 700; background: var(--primary-fill); color: #fff; margin-bottom: 12px;
+      }
+      h1 { font-size: 28px; font-weight: 800; line-height: 1.5; }
+      @media (min-width: 640px) { h1 { font-size: 34px; } }
+      .updated { margin-top: 8px; font-size: 13px; color: var(--muted-2); }
+      .updated strong { color: var(--text); font-weight: 600; }
+      .product-name { margin-top: 4px; font-size: 13px; color: var(--muted-2); }
+      .policy-content { padding: 28px 24px; display: flex; flex-direction: column; gap: 28px; }
+      @media (min-width: 640px) { .policy-content { padding: 34px 40px; } }
+      .intro-box {
+        padding: 16px 20px; border-radius: 18px; background: var(--surface);
+        border: 1px solid var(--border); font-size: 15px;
+      }
+      .policy-section { display: flex; flex-direction: column; gap: 8px; }
+      .section-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; line-height: 1.6; }
+      .section-number {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+        background: var(--primary-soft-3); color: var(--primary);
+        font-size: 14px; font-weight: 800;
+      }
+      .section-body { padding-inline-start: 40px; font-size: 15px; color: var(--muted); }
+      .section-body p { margin-bottom: 10px; }
+      .section-body p:last-child { margin-bottom: 0; }
+      .section-body ul { margin: 10px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+      .section-body a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .section-body a:hover { text-decoration: underline; }
+      .policy-footer {
+        display: flex; flex-direction: column; gap: 12px; align-items: center;
+        justify-content: space-between; padding: 18px 24px; border-top: 1px solid var(--border);
+        background: var(--surface); font-size: 12px; color: var(--muted-3);
+      }
+      @media (min-width: 640px) { .policy-footer { flex-direction: row; padding: 18px 40px; } }
+      .footer-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .footer-links a:hover { text-decoration: underline; }
+      .theme-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; padding: 0; cursor: pointer;
+        border-radius: 9999px; border: 1px solid var(--border);
+        background: var(--bg-card); color: var(--muted-2);
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      .theme-toggle .icon-sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      .lang-switcher {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--bg-card);
+      }
+      .lang-option {
+        display: inline-flex; align-items: center; border-radius: 9999px;
+        padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 1.5;
+        color: var(--muted-2); text-decoration: none;
+      }
+      .lang-option:hover { background: var(--surface-2); color: var(--text); }
+      .lang-option.is-active { background: var(--primary-fill); color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="topbar">
+        <a href="/p/ai-meet/" class="back-link">&larr; بازگشت به صفحه افزونه</a>
+        <span class="url-label">mhkarami97.ir/privacy/ai-meet</span>
+      </nav>
+
+      <article class="policy-card">
+        <header class="policy-header">
+          <span class="badge">سیاست حفظ حریم خصوصی افزونه</span>
+          <h1>سیاست حفظ حریم خصوصی افزونه AI Meet</h1>
+          <p class="updated">آخرین به‌روزرسانی: <strong>۱۰ دی ۱۴۰۵</strong></p>
+          <p class="product-name">Ai Meet</p>
+        </header>
+
+        <div class="policy-content">
+          <div class="intro-box"><p>این سیاست حفظ حریم خصوصی توضیح می‌دهد افزونه مرورگر AI Meet (منتشرشده برای Chrome و Edge) چه داده‌هایی را پردازش می‌کند، چگونه آن‌ها را نگهداری می‌کند و چه زمانی اطلاعات به سرویس‌های شخص ثالث ارسال می‌شوند.</p></div>
+          
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">1</span><span>معرفی و مسئول این سیاست</span></h2>
+          <div class="section-body"><p>AI Meet توسط محمد حسین کرمی توسعه و منتشر شده است. با نصب یا استفاده از این افزونه، با شیوه‌های پردازش داده که در این سند توضیح داده شده موافقت می‌کنید.</p><p>برای هر پرسش یا درخواست مربوط به حریم خصوصی می‌توانید از طریق <a href="mailto:mhkarami97@gmail.com">mhkarami97@gmail.com</a> یا وب‌سایت <a href="https://mhkarami97.ir" target="_blank" rel="noreferrer">https://mhkarami97.ir</a> با ما در تماس باشید.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">2</span><span>داده‌هایی که افزونه پردازش می‌کند</span></h2>
+          <div class="section-body"><p>هنگامی که ضبط یا رونوشت‌برداری یک جلسه Google Meet را آغاز می‌کنید، افزونه محتوای زیر را از صفحه جلسه می‌خواند و پردازش می‌کند:</p><ul><li>متن زیرنویس‌ها (Captions) و رونوشت گفتگوها در جلسه Google Meet</li><li>عنوان جلسه، برچسب گویندگان و زمان‌بندی جملات</li><li>خلاصه‌ها، گزارش‌ها، مصوبات و وظایف تولیدشده بر اساس رونوشت جلسه</li><li>تنظیمات افزونه، پیکربندی ارائه‌دهنده هوش مصنوعی و در صورت فعال‌سازی، تنظیمات همگام‌سازی با مخزن کد</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">3</span><span>اطلاعاتی که به‌طور خودکار جمع‌آوری نمی‌شوند</span></h2>
+          <div class="section-body"><p>افزونه تاریخچه مرور شما، تب‌های نامرتبط، رمزهای عبور، اطلاعات فرم‌ها یا مخاطبان شما را جمع‌آوری نمی‌کند و هیچ ابزار تحلیلی، ردیاب یا تبلیغاتی در آن وجود ندارد.</p><p>کلیدهای API، شناسه حساب، شناسه Gateway و توکن همگام‌سازی که خودتان وارد می‌کنید پیش از ذخیره در حافظه محلی مرورگر با الگوریتم AES-GCM رمزنگاری می‌شوند و فقط روی دستگاه شما باقی می‌مانند.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">4</span><span>محل ذخیره‌سازی و مدت نگهداری</span></h2>
+          <div class="section-body"><p>جلسات، رونوشت‌ها، خلاصه‌ها و گزارش‌ها در پایگاه‌داده IndexedDB مرورگر شما و تنظیمات در حافظه محلی افزونه (chrome.storage.local) ذخیره می‌شوند. توسعه‌دهنده هیچ سروری برای نگهداری این داده‌ها اجرا نمی‌کند و نسخه پشتیبان آن‌ها را در اختیار ندارد.</p><p>این داده‌ها تا زمانی که خودتان در افزونه آن‌ها را حذف کنید، داده‌های افزونه را پاک کنید یا افزونه را حذف نمایید روی دستگاه شما باقی می‌مانند.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">5</span><span>پردازش با هوش مصنوعی و سرویس‌های شخص ثالث</span></h2>
+          <div class="section-body"><p>به‌صورت پیش‌فرض افزونه در حالت «دستی» کار می‌کند و هیچ داده‌ای به سرویس خارجی ارسال نمی‌شود. اگر خودتان یک ارائه‌دهنده هوش مصنوعی (مانند Google Gemini، Cloudflare AI Gateway یا یک سرویس سازگار با OpenAI شامل سرورهای محلی) را پیکربندی و فعال کنید و درخواست خلاصه‌سازی یا تحلیل بدهید، متن رونوشت و دستور (Prompt) مستقیماً از مرورگر شما به API همان ارائه‌دهنده ارسال می‌شود.</p><p>ارسال داده مستقیماً بین مرورگر شما و ارائه‌دهنده انتخابی انجام می‌شود و از هیچ سروری که توسعه‌دهنده اداره کند عبور نمی‌کند. پردازش و نگهداری این درخواست‌ها تابع سیاست حریم خصوصی همان ارائه‌دهنده است.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">6</span><span>همگام‌سازی اختیاری با GitHub، GitLab یا Azure DevOps</span></h2>
+          <div class="section-body"><p>اگر قابلیت همگام‌سازی را فعال کنید و توکن و مخزن مقصد را وارد نمایید، فایل‌های گزارش، رونوشت و داده جلسه مستقیماً از مرورگر شما در مخزن انتخابی خودتان (مانند GitHub، GitLab یا Azure DevOps) ذخیره می‌شوند. این قابلیت به‌صورت پیش‌فرض غیرفعال است، توسعه‌دهنده به مخزن یا توکن شما دسترسی ندارد و نگهداری آن فایل‌ها تابع سیاست حریم خصوصی میزبان مخزن است.</p><ul><li>خروجی گرفتن به‌صورت فایل PDF، Word، TXT یا Markdown فقط با درخواست شما در دستگاه شما ساخته می‌شود.</li><li>کپی متن در کلیپ‌بورد فقط زمانی انجام می‌شود که خودتان دکمه کپی را بزنید.</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">7</span><span>اشتراک‌گذاری و فروش اطلاعات</span></h2>
+          <div class="section-body"><p>توسعه‌دهنده داده‌های شما را نمی‌فروشد، اجاره نمی‌دهد، با اشخاص ثالث به اشتراک نمی‌گذارد و برای تبلیغات، پروفایل‌سازی یا تحلیل رفتاری استفاده نمی‌کند. تنها انتقال داده به خارج از دستگاه، ارسال مستقیم و تحت کنترل شما به ارائه‌دهنده هوش مصنوعی یا مخزن همگام‌سازی است که خودتان پیکربندی کرده‌اید.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">8</span><span>دسترسی‌ها و مجوزهای درخواستی</span></h2>
+          <div class="section-body"><ul><li>storage و unlimitedStorage: ذخیره محلی جلسات، رونوشت‌ها، گزارش‌ها و تنظیمات</li><li>sidePanel: نمایش پنل کناری افزونه برای مدیریت جلسات و گزارش‌ها</li><li>downloads و clipboardWrite: خروجی گرفتن و کپی گزارش‌ها فقط با درخواست شما</li><li>meet.google.com: خواندن زیرنویس‌ها و افزودن کنترل‌های ضبط در صفحه Google Meet</li><li>دسترسی میزبان به APIهای ارائه‌دهندگان هوش مصنوعی (Google Gemini، Cloudflare، OpenAI) و GitHub برای قابلیت‌های اختیاری خلاصه‌سازی و همگام‌سازی</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">9</span><span>امنیت</span></h2>
+          <div class="section-body"><p>ما تدابیر متعارفی مانند رمزنگاری کلیدهای حساس در حافظه محلی و انتقال HTTPS به ارائه‌دهندگان را به کار می‌بریم. با این حال هیچ روش ذخیره‌سازی یا انتقالی کاملاً امن نیست و حفاظت از دستگاه، حساب مرورگر و کلیدهای API شما بر عهده خودتان است.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">10</span><span>کودکان</span></h2>
+          <div class="section-body"><p>این افزونه برای کودکان زیر ۱۳ سال طراحی نشده است و توسعه‌دهنده آگاهانه هیچ داده‌ای از کودکان جمع‌آوری نمی‌کند.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">11</span><span>تغییرات این سیاست</span></h2>
+          <div class="section-body"><p>ممکن است این سیاست را در آینده به‌روزرسانی کنیم. تاریخ «آخرین به‌روزرسانی» در بالای صفحه نشان‌دهنده نسخه جاری است و ادامه استفاده از افزونه پس از تغییرات به معنای پذیرش نسخه جدید است.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">12</span><span>تماس و حذف داده‌ها</span></h2>
+          <div class="section-body"><p>برای حذف داده‌های محلی می‌توانید جلسات را در افزونه پاک کنید، داده‌های افزونه را در مرورگر حذف نمایید یا افزونه را حذف نصب کنید. برای پرسش یا درخواست کمک با محمد حسین کرمی از طریق <a href="mailto:mhkarami97@gmail.com">mhkarami97@gmail.com</a> یا <a href="https://mhkarami97.ir" target="_blank" rel="noreferrer">https://mhkarami97.ir</a> تماس بگیرید.</p></div>
+        </section>
+        </div>
+
+        <footer class="policy-footer">
+          <span>© ۱۴۰۵ محمد حسین کرمی. همه حقوق محفوظ است.</span>
+          <div class="footer-links">
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="حالت تیره" title="حالت تیره" aria-pressed="false">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <div class="lang-switcher" role="group" aria-label="زبان">
+              <span class="lang-option is-active" lang="fa" aria-current="true">فارسی</span>
+              <a href="/en/privacy/ai-meet/" class="lang-option" hreflang="en" lang="en" data-lang="en">English</a>
+            </div>
+            <a href="/p/ai-meet/">Ai Meet &rarr;</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById('theme-toggle');
+
+        function getTheme() {
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          if (!themeToggle) return;
+          var isDark = theme === 'dark';
+          var label = isDark
+            ? "حالت روشن"
+            : "حالت تیره";
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+
+        applyTheme(getTheme());
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('gitprofile-theme', nextTheme);
+            } catch (error) {
+              // Ignore storage errors.
+            }
+            applyTheme(nextTheme);
+          });
+        }
+
+        var languageLinks = document.querySelectorAll('.lang-option[data-lang]');
+        for (var i = 0; i < languageLinks.length; i += 1) {
+          languageLinks[i].addEventListener('click', function () {
+            try {
+              localStorage.setItem(
+                'mhkarami97-language',
+                this.getAttribute('data-lang'),
+              );
+            } catch (error) {
+              // Ignore storage errors.
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

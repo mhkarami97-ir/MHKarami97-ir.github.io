@@ -82,6 +82,7 @@ const fa: Dictionary = {
   'product.viewAll': 'مشاهده همه موارد',
   'product.reportIssue': 'گزارش مشکل یا پیشنهاد قابلیت جدید برای این محصول',
   'product.reportIssueQuery': 'گزارش مشکل یا پیشنهاد درباره {name}',
+  'product.privacyPolicy': 'سیاست حفظ حریم خصوصی',
   'product.designedBy': 'طراحی و توسعه توسط',
   'product.imageAlt': '{name} - تصویر {index}',
   'product.fullscreenAlt': '{name} - تمام‌صفحه {index}',
@@ -540,6 +541,13 @@ const fa: Dictionary = {
   'privacy.section12.website': 'وب‌سایت:',
   'privacy.footerRights': '© ۱۴۰۵ محمد حسین کرمی. همه حقوق محفوظ است.',
   'privacy.footerBack': 'بازگشت به mhkarami97.ir',
+
+  // Extension Privacy Policy
+  'extensionPrivacy.badge': 'سیاست حفظ حریم خصوصی افزونه',
+  'extensionPrivacy.backToProduct': 'بازگشت به صفحه افزونه',
+  'extensionPrivacy.notFoundTitle': 'سیاست حفظ حریم خصوصی یافت نشد',
+  'extensionPrivacy.notFoundDesc':
+    'برای افزونه «{slug}» سیاست حفظ حریم خصوصی ثبت نشده است.',
 };
 
 const en: Dictionary = {
@@ -623,6 +631,7 @@ const en: Dictionary = {
   'product.reportIssue':
     'Report an issue or suggest a new feature for this product',
   'product.reportIssueQuery': 'Report an issue or suggestion about {name}',
+  'product.privacyPolicy': 'Privacy Policy',
   'product.designedBy': 'Designed by',
   'product.imageAlt': '{name} - image {index}',
   'product.fullscreenAlt': '{name} - fullscreen {index}',
@@ -1078,6 +1087,13 @@ const en: Dictionary = {
   'privacy.footerRights':
     '© 2026 Mohammad Hossein Karami. All rights reserved.',
   'privacy.footerBack': 'Back to mhkarami97.ir',
+
+  // Extension Privacy Policy
+  'extensionPrivacy.badge': 'Extension Privacy Policy',
+  'extensionPrivacy.backToProduct': 'Back to extension page',
+  'extensionPrivacy.notFoundTitle': 'Privacy Policy Not Found',
+  'extensionPrivacy.notFoundDesc':
+    'No privacy policy is registered for the extension "{slug}".',
 };
 
 export const translations: Record<'fa' | 'en', Dictionary> = { fa, en };

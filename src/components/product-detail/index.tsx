@@ -1073,7 +1073,7 @@ const ProductDetail = ({
 
           {/* Footer Bar - Address URL Removed */}
           <footer className="text-center text-xs text-base-content/60 pt-1 pb-1 space-y-2.5">
-            <div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <a
                 href={localizePath(
                   `/contact?category=bug&app=${encodeURIComponent(
@@ -1086,6 +1086,14 @@ const ProductDetail = ({
               >
                 <span>{t('product.reportIssue')}</span>
               </a>
+              {product.type === 'extension' && (
+                <a
+                  href={localizePath(`/privacy/${product.id}`)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-base-100 border border-base-300 hover:border-primary/40 hover:text-primary font-semibold transition-colors shadow-sm"
+                >
+                  <span>{t('product.privacyPolicy')}</span>
+                </a>
+              )}
             </div>
             <div className="flex items-center justify-between gap-2 text-[11px] leading-normal">
               <p className="min-w-0 flex-1 truncate text-start">

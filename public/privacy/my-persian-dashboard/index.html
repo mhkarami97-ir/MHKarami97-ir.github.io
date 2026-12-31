@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('gitprofile-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            storedTheme === 'dark' ? 'dark' : 'light',
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <title>سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من) | محمد حسین کرمی</title>
+    <meta name="description" content="سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)؛ یادداشت‌ها، کارها، میانبرها و تنظیمات فقط روی دستگاه شما ذخیره می‌شوند و موقعیت مکانی فقط برای آب‌وهوا و اوقات شرعی استفاده می‌شود." />
+    <meta name="author" content="محمد حسین کرمی | Mohammad Hossein Karami" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mhkarami97.ir/privacy/my-persian-dashboard/" />
+    <link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/privacy/my-persian-dashboard/" />
+    <link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/privacy/my-persian-dashboard/" />
+    <link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/privacy/my-persian-dashboard/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mhkarami97.ir/privacy/my-persian-dashboard/" />
+    <meta property="og:title" content="سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)" />
+    <meta property="og:description" content="سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)؛ یادداشت‌ها، کارها، میانبرها و تنظیمات فقط روی دستگاه شما ذخیره می‌شوند و موقعیت مکانی فقط برای آب‌وهوا و اوقات شرعی استفاده می‌شود." />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/fonts/Vazirmatn-font-face.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)","description":"سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)؛ یادداشت‌ها، کارها، میانبرها و تنظیمات فقط روی دستگاه شما ذخیره می‌شوند و موقعیت مکانی فقط برای آب‌وهوا و اوقات شرعی استفاده می‌شود.","url":"https://mhkarami97.ir/privacy/my-persian-dashboard/","inLanguage":"fa"}
+    </script>
+    <style>
+      :root {
+        --primary: #6f48ff;
+        --primary-fill: #6f48ff;
+        --bg-page: #f2f3f8;
+        --bg-card: #ffffff;
+        --text: #2a2730;
+        --border: #e2e4ed;
+        --muted: #555;
+        --muted-2: #666;
+        --muted-3: #777;
+        --surface: #f8f9fc;
+        --surface-2: #f0f1f5;
+        --primary-soft: rgba(111, 72, 255, 0.08);
+        --primary-border: rgba(111, 72, 255, 0.2);
+        --primary-soft-3: rgba(111, 72, 255, 0.12);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.05);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #a595ff;
+        --bg-page: #15191e;
+        --bg-card: #1d232a;
+        --text: #e6eaf0;
+        --border: #2f3a46;
+        --muted: #b3bcc9;
+        --muted-2: #a6adbb;
+        --muted-3: #9aa3b2;
+        --surface: #232b34;
+        --surface-2: #2a323c;
+        --primary-soft: rgba(165, 149, 255, 0.14);
+        --primary-border: rgba(165, 149, 255, 0.28);
+        --primary-soft-3: rgba(165, 149, 255, 0.2);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text);
+        line-height: 1.8;
+        text-align: start;
+      }
+      a { color: var(--primary); }
+      .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 32px; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 12px 18px; margin-bottom: 24px; flex-wrap: wrap;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+        background: var(--primary-soft); border: 1px solid var(--primary-border);
+        border-radius: 12px; color: var(--primary); text-decoration: none;
+        font-size: 13px; font-weight: 700; transition: all 0.2s;
+      }
+      .back-link:hover { background: var(--primary-fill); color: #fff; }
+      .url-label { font-size: 12px; color: var(--muted-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .policy-card {
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
+        overflow: hidden; box-shadow: var(--card-shadow);
+      }
+      .policy-header {
+        background: var(--primary-soft); border-bottom: 1px solid var(--border);
+        padding: 30px 24px;
+      }
+      @media (min-width: 640px) { .policy-header { padding: 36px 40px; } }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px;
+        font-weight: 700; background: var(--primary-fill); color: #fff; margin-bottom: 12px;
+      }
+      h1 { font-size: 28px; font-weight: 800; line-height: 1.5; }
+      @media (min-width: 640px) { h1 { font-size: 34px; } }
+      .updated { margin-top: 8px; font-size: 13px; color: var(--muted-2); }
+      .updated strong { color: var(--text); font-weight: 600; }
+      .product-name { margin-top: 4px; font-size: 13px; color: var(--muted-2); }
+      .policy-content { padding: 28px 24px; display: flex; flex-direction: column; gap: 28px; }
+      @media (min-width: 640px) { .policy-content { padding: 34px 40px; } }
+      .intro-box {
+        padding: 16px 20px; border-radius: 18px; background: var(--surface);
+        border: 1px solid var(--border); font-size: 15px;
+      }
+      .policy-section { display: flex; flex-direction: column; gap: 8px; }
+      .section-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; line-height: 1.6; }
+      .section-number {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+        background: var(--primary-soft-3); color: var(--primary);
+        font-size: 14px; font-weight: 800;
+      }
+      .section-body { padding-inline-start: 40px; font-size: 15px; color: var(--muted); }
+      .section-body p { margin-bottom: 10px; }
+      .section-body p:last-child { margin-bottom: 0; }
+      .section-body ul { margin: 10px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+      .section-body a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .section-body a:hover { text-decoration: underline; }
+      .policy-footer {
+        display: flex; flex-direction: column; gap: 12px; align-items: center;
+        justify-content: space-between; padding: 18px 24px; border-top: 1px solid var(--border);
+        background: var(--surface); font-size: 12px; color: var(--muted-3);
+      }
+      @media (min-width: 640px) { .policy-footer { flex-direction: row; padding: 18px 40px; } }
+      .footer-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .footer-links a:hover { text-decoration: underline; }
+      .theme-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; padding: 0; cursor: pointer;
+        border-radius: 9999px; border: 1px solid var(--border);
+        background: var(--bg-card); color: var(--muted-2);
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      .theme-toggle .icon-sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      .lang-switcher {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--bg-card);
+      }
+      .lang-option {
+        display: inline-flex; align-items: center; border-radius: 9999px;
+        padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 1.5;
+        color: var(--muted-2); text-decoration: none;
+      }
+      .lang-option:hover { background: var(--surface-2); color: var(--text); }
+      .lang-option.is-active { background: var(--primary-fill); color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="topbar">
+        <a href="/p/my-persian-dashboard/" class="back-link">&larr; بازگشت به صفحه افزونه</a>
+        <span class="url-label">mhkarami97.ir/privacy/my-persian-dashboard</span>
+      </nav>
+
+      <article class="policy-card">
+        <header class="policy-header">
+          <span class="badge">سیاست حفظ حریم خصوصی افزونه</span>
+          <h1>سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)</h1>
+          <p class="updated">آخرین به‌روزرسانی: <strong>۱۰ دی ۱۴۰۵</strong></p>
+          <p class="product-name">New Tab</p>
+        </header>
+
+        <div class="policy-content">
+          <div class="intro-box"><p>این سیاست حفظ حریم خصوصی توضیح می‌دهد افزونه مرورگر New Tab (داشبورد فارسی من) چه داده‌هایی را پردازش می‌کند، کجا ذخیره می‌شوند و چه اطلاعاتی به سرویس‌های خارجی ارسال می‌شود.</p></div>
+          
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">1</span><span>معرفی و مسئول این سیاست</span></h2>
+          <div class="section-body"><p>افزونه New Tab (داشبورد فارسی من) توسط محمد حسین کرمی توسعه و منتشر شده است. با نصب یا استفاده از این افزونه، با شیوه‌های توضیح‌داده‌شده در این سند موافقت می‌کنید.</p><p>برای هر پرسش مربوط به حریم خصوصی می‌توانید از طریق <a href="mailto:mhkarami97@gmail.com">mhkarami97@gmail.com</a> یا وب‌سایت <a href="https://mhkarami97.ir" target="_blank" rel="noreferrer">https://mhkarami97.ir</a> تماس بگیرید.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">2</span><span>داده‌های شما که محلی ذخیره می‌شوند</span></h2>
+          <div class="section-body"><p>محتوایی که خودتان در صفحه تب جدید ایجاد یا تنظیم می‌کنید فقط در حافظه محلی مرورگر شما (chrome.storage.local و در صورت نبود دسترسی، localStorage) نگهداری می‌شود:</p><ul><li>یادداشت‌ها و فهرست کارها (To-Do)</li><li>میانبرهای سریع شامل عنوان و نشانی وب</li><li>تنظیمات ظاهری و ابزارک‌ها مانند پوسته، چیدمان، اوقات شرعی و وضعیت نمایش</li><li>آخرین داده‌های آب‌وهوا برای نمایش بدون نیاز به درخواست مجدد</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">3</span><span>موقعیت مکانی، آب‌وهوا و اوقات شرعی</span></h2>
+          <div class="section-body"><p>افزونه فقط زمانی که مرورگر اجازه دسترسی به موقعیت مکانی را به شما بدهد و ابزارک‌های مربوطه فعال باشند، موقعیت تقریبی شما را دریافت می‌کند. مختصات جغرافیایی برای محاسبه اوقات شرعی به‌صورت محلی روی دستگاه شما پردازش می‌شود و برای دریافت پیش‌بینی آب‌وهوا مستقیماً به سرویس Open-Meteo (api.open-meteo.com) ارسال می‌گردد. این درخواست تابع سیاست حریم خصوصی Open-Meteo است و توسعه‌دهنده به مختصات شما دسترسی ندارد.</p><p>اگر دسترسی به موقعیت مکانی رد شود، افزونه از موقعیت پیش‌فرض یا امکانات قابل استفاده بدون موقعیت استفاده می‌کند.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">4</span><span>سایر درخواست‌های شبکه</span></h2>
+          <div class="section-body"><ul><li>نشانک‌های تصویری (Favicon) میانبرهای شما از سرویس favicon گوگل (google.com/s2/favicons) بارگذاری می‌شوند که در آن دامنه میزبان میانبر به گوگل ارسال می‌شود.</li><li>عبارت جست‌وجو فقط زمانی که خودتان در کادر جست‌وجو جست‌وجو کنید مستقیماً به Google Search ارسال می‌شود.</li><li>هیچ‌یک از یادداشت‌ها، کارها، متن‌ها یا محتوای شخصی شما به سرویس‌های خارجی یا توسعه‌دهنده ارسال نمی‌شود.</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">5</span><span>عدم جمع‌آوری اطلاعات توسط توسعه‌دهنده</span></h2>
+          <div class="section-body"><p>توسعه‌دهنده هیچ داده شخصی از شما جمع‌آوری، ذخیره، می‌فروشد، اجاره نمی‌دهد یا با اشخاص ثالث به اشتراک نمی‌گذارد. افزونه هیچ سرور توسعه‌دهنده، تبلیغ، ردیاب، تحلیل رفتاری یا ابزار پروفایل‌سازی ندارد.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">6</span><span>نگهداری و حذف داده‌ها</span></h2>
+          <div class="section-body"><p>یادداشت‌ها، کارها، میانبرها و تنظیمات تا زمانی که خودتان آن‌ها را حذف کنید، داده‌های افزونه را در مرورگر پاک کنید یا افزونه را حذف نصب نمایید روی دستگاه شما می‌مانند. داده‌ای در سرور توسعه‌دهنده وجود ندارد که نیاز به حذف داشته باشد.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">7</span><span>دسترسی‌ها و مجوزهای درخواستی</span></h2>
+          <div class="section-body"><ul><li>storage: ذخیره محلی یادداشت‌ها، کارها، میانبرها، تنظیمات و کش آب‌وهوا</li><li>geolocation: دریافت موقعیت تقریبی برای نمایش آب‌وهوا و محاسبه محلی اوقات شرعی</li><li>دسترسی میزبان به api.open-meteo.com و geocoding-api.open-meteo.com فقط برای دریافت داده‌های آب‌وهوا</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">8</span><span>امنیت</span></h2>
+          <div class="section-body"><p>داده‌های شما به حافظه محلی مرورگر محدود است و ارتباط با سرویس‌های آب‌وهوا از طریق HTTPS انجام می‌شود. حفاظت از دستگاه و حساب مرورگر شما بر عهده خودتان است.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">9</span><span>کودکان</span></h2>
+          <div class="section-body"><p>این افزونه برای کودکان زیر ۱۳ سال طراحی نشده و توسعه‌دهنده آگاهانه داده‌ای از آنان جمع‌آوری نمی‌کند.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">10</span><span>تغییرات این سیاست</span></h2>
+          <div class="section-body"><p>ممکن است این سیاست را به‌روزرسانی کنیم. تاریخ «آخرین به‌روزرسانی» در بالای این صفحه نسخه جاری را نشان می‌دهد.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">11</span><span>تماس</span></h2>
+          <div class="section-body"><p>برای هر پرسش درباره حریم خصوصی با محمد حسین کرمی از طریق <a href="mailto:mhkarami97@gmail.com">mhkarami97@gmail.com</a> یا <a href="https://mhkarami97.ir" target="_blank" rel="noreferrer">https://mhkarami97.ir</a> تماس بگیرید.</p></div>
+        </section>
+        </div>
+
+        <footer class="policy-footer">
+          <span>© ۱۴۰۵ محمد حسین کرمی. همه حقوق محفوظ است.</span>
+          <div class="footer-links">
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="حالت تیره" title="حالت تیره" aria-pressed="false">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <div class="lang-switcher" role="group" aria-label="زبان">
+              <span class="lang-option is-active" lang="fa" aria-current="true">فارسی</span>
+              <a href="/en/privacy/my-persian-dashboard/" class="lang-option" hreflang="en" lang="en" data-lang="en">English</a>
+            </div>
+            <a href="/p/my-persian-dashboard/">New Tab &rarr;</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById('theme-toggle');
+
+        function getTheme() {
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          if (!themeToggle) return;
+          var isDark = theme === 'dark';
+          var label = isDark
+            ? "حالت روشن"
+            : "حالت تیره";
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+
+        applyTheme(getTheme());
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('gitprofile-theme', nextTheme);
+            } catch (error) {
+              // Ignore storage errors.
+            }
+            applyTheme(nextTheme);
+          });
+        }
+
+        var languageLinks = document.querySelectorAll('.lang-option[data-lang]');
+        for (var i = 0; i < languageLinks.length; i += 1) {
+          languageLinks[i].addEventListener('click', function () {
+            try {
+              localStorage.setItem(
+                'mhkarami97-language',
+                this.getAttribute('data-lang'),
+              );
+            } catch (error) {
+              // Ignore storage errors.
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

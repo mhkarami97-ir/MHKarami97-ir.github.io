@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('gitprofile-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            storedTheme === 'dark' ? 'dark' : 'light',
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <title>Easy Translate Browser Extension Privacy Policy | Mohammad Hossein Karami</title>
+    <meta name="description" content="Privacy Policy for the Easy Translate browser extension. Selected text is sent only to the translation providers you enable, and settings and history are stored locally." />
+    <meta name="author" content="Mohammad Hossein Karami" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mhkarami97.ir/en/privacy/easy-translate/" />
+    <link rel="alternate" hreflang="fa" href="https://mhkarami97.ir/privacy/easy-translate/" />
+    <link rel="alternate" hreflang="en" href="https://mhkarami97.ir/en/privacy/easy-translate/" />
+    <link rel="alternate" hreflang="x-default" href="https://mhkarami97.ir/privacy/easy-translate/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mhkarami97.ir/en/privacy/easy-translate/" />
+    <meta property="og:title" content="Easy Translate Browser Extension Privacy Policy" />
+    <meta property="og:description" content="Privacy Policy for the Easy Translate browser extension. Selected text is sent only to the translation providers you enable, and settings and history are stored locally." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/fonts/Vazirmatn-font-face.css" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"Easy Translate Browser Extension Privacy Policy","description":"Privacy Policy for the Easy Translate browser extension. Selected text is sent only to the translation providers you enable, and settings and history are stored locally.","url":"https://mhkarami97.ir/en/privacy/easy-translate/","inLanguage":"en"}
+    </script>
+    <style>
+      :root {
+        --primary: #6f48ff;
+        --primary-fill: #6f48ff;
+        --bg-page: #f2f3f8;
+        --bg-card: #ffffff;
+        --text: #2a2730;
+        --border: #e2e4ed;
+        --muted: #555;
+        --muted-2: #666;
+        --muted-3: #777;
+        --surface: #f8f9fc;
+        --surface-2: #f0f1f5;
+        --primary-soft: rgba(111, 72, 255, 0.08);
+        --primary-border: rgba(111, 72, 255, 0.2);
+        --primary-soft-3: rgba(111, 72, 255, 0.12);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.05);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #a595ff;
+        --bg-page: #15191e;
+        --bg-card: #1d232a;
+        --text: #e6eaf0;
+        --border: #2f3a46;
+        --muted: #b3bcc9;
+        --muted-2: #a6adbb;
+        --muted-3: #9aa3b2;
+        --surface: #232b34;
+        --surface-2: #2a323c;
+        --primary-soft: rgba(165, 149, 255, 0.14);
+        --primary-border: rgba(165, 149, 255, 0.28);
+        --primary-soft-3: rgba(165, 149, 255, 0.2);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text);
+        line-height: 1.8;
+        text-align: start;
+      }
+      a { color: var(--primary); }
+      .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 32px; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 12px 18px; margin-bottom: 24px; flex-wrap: wrap;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+        background: var(--primary-soft); border: 1px solid var(--primary-border);
+        border-radius: 12px; color: var(--primary); text-decoration: none;
+        font-size: 13px; font-weight: 700; transition: all 0.2s;
+      }
+      .back-link:hover { background: var(--primary-fill); color: #fff; }
+      .url-label { font-size: 12px; color: var(--muted-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .policy-card {
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
+        overflow: hidden; box-shadow: var(--card-shadow);
+      }
+      .policy-header {
+        background: var(--primary-soft); border-bottom: 1px solid var(--border);
+        padding: 30px 24px;
+      }
+      @media (min-width: 640px) { .policy-header { padding: 36px 40px; } }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px;
+        font-weight: 700; background: var(--primary-fill); color: #fff; margin-bottom: 12px;
+      }
+      h1 { font-size: 28px; font-weight: 800; line-height: 1.5; }
+      @media (min-width: 640px) { h1 { font-size: 34px; } }
+      .updated { margin-top: 8px; font-size: 13px; color: var(--muted-2); }
+      .updated strong { color: var(--text); font-weight: 600; }
+      .product-name { margin-top: 4px; font-size: 13px; color: var(--muted-2); }
+      .policy-content { padding: 28px 24px; display: flex; flex-direction: column; gap: 28px; }
+      @media (min-width: 640px) { .policy-content { padding: 34px 40px; } }
+      .intro-box {
+        padding: 16px 20px; border-radius: 18px; background: var(--surface);
+        border: 1px solid var(--border); font-size: 15px;
+      }
+      .policy-section { display: flex; flex-direction: column; gap: 8px; }
+      .section-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; line-height: 1.6; }
+      .section-number {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+        background: var(--primary-soft-3); color: var(--primary);
+        font-size: 14px; font-weight: 800;
+      }
+      .section-body { padding-inline-start: 40px; font-size: 15px; color: var(--muted); }
+      .section-body p { margin-bottom: 10px; }
+      .section-body p:last-child { margin-bottom: 0; }
+      .section-body ul { margin: 10px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+      .section-body a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .section-body a:hover { text-decoration: underline; }
+      .policy-footer {
+        display: flex; flex-direction: column; gap: 12px; align-items: center;
+        justify-content: space-between; padding: 18px 24px; border-top: 1px solid var(--border);
+        background: var(--surface); font-size: 12px; color: var(--muted-3);
+      }
+      @media (min-width: 640px) { .policy-footer { flex-direction: row; padding: 18px 40px; } }
+      .footer-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .footer-links a:hover { text-decoration: underline; }
+      .theme-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; padding: 0; cursor: pointer;
+        border-radius: 9999px; border: 1px solid var(--border);
+        background: var(--bg-card); color: var(--muted-2);
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      .theme-toggle .icon-sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      .lang-switcher {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--bg-card);
+      }
+      .lang-option {
+        display: inline-flex; align-items: center; border-radius: 9999px;
+        padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 1.5;
+        color: var(--muted-2); text-decoration: none;
+      }
+      .lang-option:hover { background: var(--surface-2); color: var(--text); }
+      .lang-option.is-active { background: var(--primary-fill); color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="topbar">
+        <a href="/en/p/easy-translate/" class="back-link">&larr; Back to extension page</a>
+        <span class="url-label">mhkarami97.ir/en/privacy/easy-translate</span>
+      </nav>
+
+      <article class="policy-card">
+        <header class="policy-header">
+          <span class="badge">Extension Privacy Policy</span>
+          <h1>Easy Translate Browser Extension Privacy Policy</h1>
+          <p class="updated">Last updated: <strong>December 31, 2026</strong></p>
+          <p class="product-name">Easy Translate</p>
+        </header>
+
+        <div class="policy-content">
+          <div class="intro-box"><p>This Privacy Policy explains what data the Easy Translate (MHK Translate) browser extension processes, which services it sends data to, and how data is kept on your device.</p></div>
+          
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">1</span><span>About this policy and who is responsible</span></h2>
+          <div class="section-body"><p>Easy Translate is developed and published by Mohammad Hossein Karami. By installing or using the extension, you agree to the practices described in this policy.</p><p>For any privacy question, contact us at <a href="mailto:mhkarami97@gmail.com">mhkarami97@gmail.com</a> or through <a href="https://mhkarami97.ir" target="_blank" rel="noreferrer">https://mhkarami97.ir</a>.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">2</span><span>Data the extension processes</span></h2>
+          <div class="section-body"><p>When you select text or choose translation from the right-click menu, the extension processes only that selected text, the source and target languages, and the translation result. It does not access your browsing history, other tabs, passwords, or form data.</p><p>Extension settings (UI language, source and target languages, enabled providers, pronunciation, reverse translation, and examples) and, if enabled, translation history (the latest 1,000 items) are stored in local browser storage (chrome.storage.local and chrome.storage.sync).</p><p>If you configure a custom AI service, the endpoint URL, model name, API key, and custom headers you enter are stored only in local browser storage and are sent only to the service you configured.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">3</span><span>Sending text to translation providers</span></h2>
+          <div class="section-body"><p>To translate, the selected text is sent directly from your browser to the translation providers enabled in your settings. Supported providers are:</p><ul><li>Google Translate via the translate.googleapis.com endpoint (an unofficial Google endpoint)</li><li>MyMemory via api.mymemory.translated.net</li><li>LibreTranslate via libretranslate.de</li><li>Argos Open Tech via translate.argosopentech.com</li><li>The English dictionary api.dictionaryapi.dev for pronunciation and word information</li><li>Your custom OpenAI-compatible AI service, if you enable and configure it</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">4</span><span>Third-party privacy</span></h2>
+          <div class="section-body"><p>Requests travel directly between your browser and the provider you selected and never pass through a developer-operated server. The developer does not receive, store, or view your selected text; each provider&#39;s processing and retention is governed by its own privacy policy.</p><p>You can disable each provider individually in settings. If you are concerned about sensitive text, disable the public providers and use only your own custom service before translating.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">5</span><span>Retention and deletion</span></h2>
+          <div class="section-body"><p>Translation history and settings are stored only on your device. You can clear history from the history page, clear the extension&#39;s data in your browser, or uninstall the extension. The developer operates no server that stores this data.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">6</span><span>Sharing and sale of information</span></h2>
+          <div class="section-body"><p>The developer does not sell, rent, share, or disclose your data to third parties and does not use it for advertising, behavioral analytics, or profiling. The extension contains no trackers or analytics tools.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">7</span><span>Permissions requested</span></h2>
+          <div class="section-body"><ul><li>storage: store settings and translation history locally</li><li>contextMenus: add the translation option to the right-click menu</li><li>&lt;all_urls&gt;: show the translation popup on pages where you select text and read the selected text only when you request a translation</li><li>Host access to the translation and dictionary services listed above for direct communication with them</li></ul></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">8</span><span>Security</span></h2>
+          <div class="section-body"><p>Communication with providers uses HTTPS. However, no method of transmission or storage is completely secure, and protecting your device, browser account, and custom service API key remains your responsibility.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">9</span><span>Children</span></h2>
+          <div class="section-body"><p>This extension is not directed to children under 13, and the developer does not knowingly collect data from them.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">10</span><span>Changes to this policy</span></h2>
+          <div class="section-body"><p>We may update this policy. The &quot;Last updated&quot; date at the top of this page indicates the current version.</p></div>
+        </section>
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">11</span><span>Contact</span></h2>
+          <div class="section-body"><p>For any privacy question, contact Mohammad Hossein Karami at <a href="mailto:mhkarami97@gmail.com">mhkarami97@gmail.com</a> or <a href="https://mhkarami97.ir" target="_blank" rel="noreferrer">https://mhkarami97.ir</a>.</p></div>
+        </section>
+        </div>
+
+        <footer class="policy-footer">
+          <span>© 2026 Mohammad Hossein Karami. All rights reserved.</span>
+          <div class="footer-links">
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <div class="lang-switcher" role="group" aria-label="Language">
+              <a href="/privacy/easy-translate/" class="lang-option" hreflang="fa" lang="fa" data-lang="fa">فارسی</a>
+              <span class="lang-option is-active" lang="en" aria-current="true">English</span>
+            </div>
+            <a href="/en/p/easy-translate/">Easy Translate &rarr;</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById('theme-toggle');
+
+        function getTheme() {
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          if (!themeToggle) return;
+          var isDark = theme === 'dark';
+          var label = isDark
+            ? "Light mode"
+            : "Dark mode";
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+
+        applyTheme(getTheme());
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('gitprofile-theme', nextTheme);
+            } catch (error) {
+              // Ignore storage errors.
+            }
+            applyTheme(nextTheme);
+          });
+        }
+
+        var languageLinks = document.querySelectorAll('.lang-option[data-lang]');
+        for (var i = 0; i < languageLinks.length; i += 1) {
+          languageLinks[i].addEventListener('click', function () {
+            try {
+              localStorage.setItem(
+                'mhkarami97-language',
+                this.getAttribute('data-lang'),
+              );
+            } catch (error) {
+              // Ignore storage errors.
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

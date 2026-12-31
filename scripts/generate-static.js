@@ -42,6 +42,12 @@ const productsEn = JSON.parse(
     'utf-8',
   ),
 );
+const extensionPrivacy = JSON.parse(
+  fs.readFileSync(
+    path.join(rootDir, 'src', 'data', 'extension-privacy.json'),
+    'utf-8',
+  ),
+);
 console.log(
   `[generate-static] Loaded ${products.length} products (fa) and ${
     Object.keys(productsEn).length
@@ -200,6 +206,12 @@ const LABELS = {
     websiteSub: 'مشاهده آنلاین در مرورگر',
     defaultMain: 'مشاهده و استفاده از محصول',
     defaultSub: 'لینک مستقیم به صفحه محصول',
+    privacyPolicy: 'سیاست حفظ حریم خصوصی',
+    privacyBadge: 'سیاست حفظ حریم خصوصی افزونه',
+    privacyLastUpdated: 'آخرین به‌روزرسانی:',
+    privacyBackToProduct: 'بازگشت به صفحه افزونه',
+    privacyFooterRights: '© ۱۴۰۵ محمد حسین کرمی. همه حقوق محفوظ است.',
+    privacyAuthorName: 'محمد حسین کرمی',
   },
   en: {
     home: 'Home',
@@ -252,6 +264,13 @@ const LABELS = {
     websiteSub: 'View it online in your browser',
     defaultMain: 'View and use the product',
     defaultSub: 'Direct link to the product page',
+    privacyPolicy: 'Privacy Policy',
+    privacyBadge: 'Extension Privacy Policy',
+    privacyLastUpdated: 'Last updated:',
+    privacyBackToProduct: 'Back to extension page',
+    privacyFooterRights:
+      '© 2026 Mohammad Hossein Karami. All rights reserved.',
+    privacyAuthorName: 'Mohammad Hossein Karami',
   },
 };
 
@@ -452,6 +471,329 @@ function buildDescription(product, language) {
       </section>`;
 }
 
+const PRIVACY_EMAIL = 'mhkarami97@gmail.com';
+
+function formatPrivacyInline(text) {
+  return escapeHtml(text)
+    .replace(
+      /\{email\}/g,
+      `<a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>`,
+    )
+    .replace(
+      /\{site\}/g,
+      `<a href="${SITE_URL}" target="_blank" rel="noreferrer">${SITE_URL}</a>`,
+    );
+}
+
+function renderExtensionPrivacyPage(slug, language) {
+  const record = extensionPrivacy[slug];
+  const content = record[language];
+  const labels = LABELS[language];
+  const isEnglish = language === 'en';
+  const prefix = isEnglish ? '/en' : '';
+  const canonicalUrl = toSiteUrl(`${prefix}/privacy/${slug}`);
+  const faUrl = toSiteUrl(`/privacy/${slug}`);
+  const enUrl = toSiteUrl(`/en/privacy/${slug}`);
+  const product = products.find((item) => item.id === slug);
+  const productName = product ? localizeProduct(product, language).name : slug;
+  const backHref = `${prefix}/p/${slug}/`;
+  const switchHref = isEnglish ? `/privacy/${slug}/` : `/en/privacy/${slug}/`;
+  const escapedTitle = escapeHtml(content.title);
+  const metaDesc = escapeHtml(content.metaDescription);
+  const fullTitle = `${escapedTitle} | ${labels.authorName}`;
+
+  const sectionsHtml = content.sections
+    .map((section, index) => {
+      const paragraphs = (section.paragraphs || [])
+        .map((paragraph) => `<p>${formatPrivacyInline(paragraph)}</p>`)
+        .join('');
+      const bullets =
+        section.bullets && section.bullets.length > 0
+          ? `<ul>${section.bullets
+              .map((bullet) => `<li>${formatPrivacyInline(bullet)}</li>`)
+              .join('')}</ul>`
+          : '';
+      return `
+        <section class="policy-section">
+          <h2 class="section-title"><span class="section-number">${index + 1}</span><span>${escapeHtml(section.title)}</span></h2>
+          <div class="section-body">${paragraphs}${bullets}</div>
+        </section>`;
+    })
+    .join('');
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: content.title,
+    description: content.metaDescription,
+    url: canonicalUrl,
+    inLanguage: language,
+  };
+
+  return `<!doctype html>
+<html lang="${labels.htmlLang}" dir="${labels.dir}" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('gitprofile-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            storedTheme === 'dark' ? 'dark' : 'light',
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <title>${fullTitle}</title>
+    <meta name="description" content="${metaDesc}" />
+    <meta name="author" content="${labels.metaAuthor}" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="alternate" hreflang="fa" href="${faUrl}" />
+    <link rel="alternate" hreflang="en" href="${enUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${faUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${canonicalUrl}" />
+    <meta property="og:title" content="${escapedTitle}" />
+    <meta property="og:description" content="${metaDesc}" />
+    <meta property="og:locale" content="${labels.locale}" />
+    <meta property="og:locale:alternate" content="${labels.alternateLocale}" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/fonts/Vazirmatn-font-face.css" />
+    <script type="application/ld+json">
+      ${JSON.stringify(jsonLd)}
+    </script>
+    <style>
+      :root {
+        --primary: #6f48ff;
+        --primary-fill: #6f48ff;
+        --bg-page: #f2f3f8;
+        --bg-card: #ffffff;
+        --text: #2a2730;
+        --border: #e2e4ed;
+        --muted: #555;
+        --muted-2: #666;
+        --muted-3: #777;
+        --surface: #f8f9fc;
+        --surface-2: #f0f1f5;
+        --primary-soft: rgba(111, 72, 255, 0.08);
+        --primary-border: rgba(111, 72, 255, 0.2);
+        --primary-soft-3: rgba(111, 72, 255, 0.12);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.05);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #a595ff;
+        --bg-page: #15191e;
+        --bg-card: #1d232a;
+        --text: #e6eaf0;
+        --border: #2f3a46;
+        --muted: #b3bcc9;
+        --muted-2: #a6adbb;
+        --muted-3: #9aa3b2;
+        --surface: #232b34;
+        --surface-2: #2a323c;
+        --primary-soft: rgba(165, 149, 255, 0.14);
+        --primary-border: rgba(165, 149, 255, 0.28);
+        --primary-soft-3: rgba(165, 149, 255, 0.2);
+        --card-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text);
+        line-height: 1.8;
+        text-align: start;
+      }
+      a { color: var(--primary); }
+      .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 32px; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+        padding: 12px 18px; margin-bottom: 24px; flex-wrap: wrap;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+        background: var(--primary-soft); border: 1px solid var(--primary-border);
+        border-radius: 12px; color: var(--primary); text-decoration: none;
+        font-size: 13px; font-weight: 700; transition: all 0.2s;
+      }
+      .back-link:hover { background: var(--primary-fill); color: #fff; }
+      .url-label { font-size: 12px; color: var(--muted-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .policy-card {
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px;
+        overflow: hidden; box-shadow: var(--card-shadow);
+      }
+      .policy-header {
+        background: var(--primary-soft); border-bottom: 1px solid var(--border);
+        padding: 30px 24px;
+      }
+      @media (min-width: 640px) { .policy-header { padding: 36px 40px; } }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px;
+        font-weight: 700; background: var(--primary-fill); color: #fff; margin-bottom: 12px;
+      }
+      h1 { font-size: 28px; font-weight: 800; line-height: 1.5; }
+      @media (min-width: 640px) { h1 { font-size: 34px; } }
+      .updated { margin-top: 8px; font-size: 13px; color: var(--muted-2); }
+      .updated strong { color: var(--text); font-weight: 600; }
+      .product-name { margin-top: 4px; font-size: 13px; color: var(--muted-2); }
+      .policy-content { padding: 28px 24px; display: flex; flex-direction: column; gap: 28px; }
+      @media (min-width: 640px) { .policy-content { padding: 34px 40px; } }
+      .intro-box {
+        padding: 16px 20px; border-radius: 18px; background: var(--surface);
+        border: 1px solid var(--border); font-size: 15px;
+      }
+      .policy-section { display: flex; flex-direction: column; gap: 8px; }
+      .section-title { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; line-height: 1.6; }
+      .section-number {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+        background: var(--primary-soft-3); color: var(--primary);
+        font-size: 14px; font-weight: 800;
+      }
+      .section-body { padding-inline-start: 40px; font-size: 15px; color: var(--muted); }
+      .section-body p { margin-bottom: 10px; }
+      .section-body p:last-child { margin-bottom: 0; }
+      .section-body ul { margin: 10px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+      .section-body a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .section-body a:hover { text-decoration: underline; }
+      .policy-footer {
+        display: flex; flex-direction: column; gap: 12px; align-items: center;
+        justify-content: space-between; padding: 18px 24px; border-top: 1px solid var(--border);
+        background: var(--surface); font-size: 12px; color: var(--muted-3);
+      }
+      @media (min-width: 640px) { .policy-footer { flex-direction: row; padding: 18px 40px; } }
+      .footer-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .footer-links a:hover { text-decoration: underline; }
+      .theme-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; padding: 0; cursor: pointer;
+        border-radius: 9999px; border: 1px solid var(--border);
+        background: var(--bg-card); color: var(--muted-2);
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      .theme-toggle .icon-sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      .lang-switcher {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border-radius: 9999px; border: 1px solid var(--border); background: var(--bg-card);
+      }
+      .lang-option {
+        display: inline-flex; align-items: center; border-radius: 9999px;
+        padding: 4px 12px; font-size: 12px; font-weight: 600; line-height: 1.5;
+        color: var(--muted-2); text-decoration: none;
+      }
+      .lang-option:hover { background: var(--surface-2); color: var(--text); }
+      .lang-option.is-active { background: var(--primary-fill); color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="topbar">
+        <a href="${backHref}" class="back-link">&larr; ${labels.privacyBackToProduct}</a>
+        <span class="url-label">mhkarami97.ir${prefix}/privacy/${slug}</span>
+      </nav>
+
+      <article class="policy-card">
+        <header class="policy-header">
+          <span class="badge">${labels.privacyBadge}</span>
+          <h1>${escapedTitle}</h1>
+          <p class="updated">${labels.privacyLastUpdated} <strong>${escapeHtml(record.updated[language])}</strong></p>
+          <p class="product-name">${escapeHtml(productName)}</p>
+        </header>
+
+        <div class="policy-content">
+          <div class="intro-box"><p>${formatPrivacyInline(content.intro)}</p></div>
+          ${sectionsHtml}
+        </div>
+
+        <footer class="policy-footer">
+          <span>${labels.privacyFooterRights}</span>
+          <div class="footer-links">
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="${labels.darkMode}" title="${labels.darkMode}" aria-pressed="false">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <div class="lang-switcher" role="group" aria-label="${labels.language}">
+              ${
+                isEnglish
+                  ? `<a href="${switchHref}" class="lang-option" hreflang="fa" lang="fa" data-lang="fa">فارسی</a>
+              <span class="lang-option is-active" lang="en" aria-current="true">English</span>`
+                  : `<span class="lang-option is-active" lang="fa" aria-current="true">فارسی</span>
+              <a href="${switchHref}" class="lang-option" hreflang="en" lang="en" data-lang="en">English</a>`
+              }
+            </div>
+            <a href="${backHref}">${escapeHtml(productName)} &rarr;</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById('theme-toggle');
+
+        function getTheme() {
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          if (!themeToggle) return;
+          var isDark = theme === 'dark';
+          var label = isDark
+            ? ${JSON.stringify(labels.lightMode)}
+            : ${JSON.stringify(labels.darkMode)};
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+
+        applyTheme(getTheme());
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('gitprofile-theme', nextTheme);
+            } catch (error) {
+              // Ignore storage errors.
+            }
+            applyTheme(nextTheme);
+          });
+        }
+
+        var languageLinks = document.querySelectorAll('.lang-option[data-lang]');
+        for (var i = 0; i < languageLinks.length; i += 1) {
+          languageLinks[i].addEventListener('click', function () {
+            try {
+              localStorage.setItem(
+                'mhkarami97-language',
+                this.getAttribute('data-lang'),
+              );
+            } catch (error) {
+              // Ignore storage errors.
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>`;
+}
+
 function renderProductPage(product, language) {
   const labels = LABELS[language];
   const isEnglish = language === 'en';
@@ -465,10 +807,9 @@ function renderProductPage(product, language) {
   const escapedTitle = escapeHtml(`${product.title} | ${labels.authorName}`);
   const escapedName = escapeHtml(product.name);
   const escapedCategory = escapeHtml(product.category);
-  const switchHref = isEnglish
-    ? `/p/${product.id}/`
-    : `/en/p/${product.id}/`;
+  const switchHref = isEnglish ? `/p/${product.id}/` : `/en/p/${product.id}/`;
   const reportHref = `${prefix}/contact/?category=bug&app=${encodeURIComponent(product.name)}&title=${encodeURIComponent(labels.reportIssueQuery(product.name))}`;
+  const privacyHref = `${prefix}/privacy/${product.id}/`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -785,7 +1126,7 @@ function renderProductPage(product, language) {
         border-top: 1px solid var(--border);
         font-size: 11px; line-height: 1.5; color: var(--muted-3);
       }
-      .footer-report-row { margin-bottom: 10px; text-align: center; }
+      .footer-report-row { margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
       .footer-report {
         display: inline-flex; align-items: center; gap: 6px;
         padding: 6px 14px; border-radius: 12px;
@@ -885,6 +1226,11 @@ function renderProductPage(product, language) {
         <footer class="site-footer">
           <div class="footer-report-row">
             <a href="${reportHref}" class="footer-report">${labels.reportIssue}</a>
+            ${
+              product.type === 'extension'
+                ? `<a href="${privacyHref}" class="footer-report">${labels.privacyPolicy}</a>`
+                : ''
+            }
           </div>
           <div class="footer-row">
             <p class="footer-credit">${labels.designedBy} <a href="https://mhkarami97.ir">${labels.authorName}</a></p>
@@ -989,6 +1335,26 @@ for (const product of products) {
   fs.writeFileSync(path.join(enItemDir, 'index.html'), enHtml, 'utf-8');
 }
 
+const privacyDir = path.join(publicDir, 'privacy');
+const enPrivacyDir = path.join(publicDir, 'en', 'privacy');
+for (const slug of Object.keys(extensionPrivacy)) {
+  const faPolicyDir = path.join(privacyDir, slug);
+  fs.mkdirSync(faPolicyDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(faPolicyDir, 'index.html'),
+    renderExtensionPrivacyPage(slug, 'fa'),
+    'utf-8',
+  );
+
+  const enPolicyDir = path.join(enPrivacyDir, slug);
+  fs.mkdirSync(enPolicyDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(enPolicyDir, 'index.html'),
+    renderExtensionPrivacyPage(slug, 'en'),
+    'utf-8',
+  );
+}
+
 const sitemapEntries = [];
 
 function addSitemapEntry({ loc, changefreq, priority, alternates }) {
@@ -1035,6 +1401,13 @@ function addBilingualPage({ path: pagePath, changefreq, priority }) {
 
 addBilingualPage({ path: '/', changefreq: 'daily', priority: '1.0' });
 addBilingualPage({ path: '/privacy', changefreq: 'monthly', priority: '0.3' });
+for (const slug of Object.keys(extensionPrivacy)) {
+  addBilingualPage({
+    path: `/privacy/${slug}`,
+    changefreq: 'monthly',
+    priority: '0.3',
+  });
+}
 addBilingualPage({ path: '/apps', changefreq: 'monthly', priority: '0.8' });
 addBilingualPage({
   path: '/websites',

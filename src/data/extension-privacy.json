@@ -1,0 +1,698 @@
+{
+  "ai-meet": {
+    "updated": { "fa": "۱۰ دی ۱۴۰۵", "en": "December 31, 2026" },
+    "fa": {
+      "title": "سیاست حفظ حریم خصوصی افزونه AI Meet",
+      "metaDescription": "سیاست حفظ حریم خصوصی افزونه AI Meet؛ جلسات، رونوشت‌ها و تنظیمات به‌صورت محلی در مرورگر شما ذخیره می‌شوند و هیچ سروری از طرف توسعه‌دهنده در پردازش دخیل نیست.",
+      "intro": "این سیاست حفظ حریم خصوصی توضیح می‌دهد افزونه مرورگر AI Meet (منتشرشده برای Chrome و Edge) چه داده‌هایی را پردازش می‌کند، چگونه آن‌ها را نگهداری می‌کند و چه زمانی اطلاعات به سرویس‌های شخص ثالث ارسال می‌شوند.",
+      "sections": [
+        {
+          "title": "معرفی و مسئول این سیاست",
+          "paragraphs": [
+            "AI Meet توسط محمد حسین کرمی توسعه و منتشر شده است. با نصب یا استفاده از این افزونه، با شیوه‌های پردازش داده که در این سند توضیح داده شده موافقت می‌کنید.",
+            "برای هر پرسش یا درخواست مربوط به حریم خصوصی می‌توانید از طریق {email} یا وب‌سایت {site} با ما در تماس باشید."
+          ]
+        },
+        {
+          "title": "داده‌هایی که افزونه پردازش می‌کند",
+          "paragraphs": [
+            "هنگامی که ضبط یا رونوشت‌برداری یک جلسه Google Meet را آغاز می‌کنید، افزونه محتوای زیر را از صفحه جلسه می‌خواند و پردازش می‌کند:"
+          ],
+          "bullets": [
+            "متن زیرنویس‌ها (Captions) و رونوشت گفتگوها در جلسه Google Meet",
+            "عنوان جلسه، برچسب گویندگان و زمان‌بندی جملات",
+            "خلاصه‌ها، گزارش‌ها، مصوبات و وظایف تولیدشده بر اساس رونوشت جلسه",
+            "تنظیمات افزونه، پیکربندی ارائه‌دهنده هوش مصنوعی و در صورت فعال‌سازی، تنظیمات همگام‌سازی با مخزن کد"
+          ]
+        },
+        {
+          "title": "اطلاعاتی که به‌طور خودکار جمع‌آوری نمی‌شوند",
+          "paragraphs": [
+            "افزونه تاریخچه مرور شما، تب‌های نامرتبط، رمزهای عبور، اطلاعات فرم‌ها یا مخاطبان شما را جمع‌آوری نمی‌کند و هیچ ابزار تحلیلی، ردیاب یا تبلیغاتی در آن وجود ندارد.",
+            "کلیدهای API، شناسه حساب، شناسه Gateway و توکن همگام‌سازی که خودتان وارد می‌کنید پیش از ذخیره در حافظه محلی مرورگر با الگوریتم AES-GCM رمزنگاری می‌شوند و فقط روی دستگاه شما باقی می‌مانند."
+          ]
+        },
+        {
+          "title": "محل ذخیره‌سازی و مدت نگهداری",
+          "paragraphs": [
+            "جلسات، رونوشت‌ها، خلاصه‌ها و گزارش‌ها در پایگاه‌داده IndexedDB مرورگر شما و تنظیمات در حافظه محلی افزونه (chrome.storage.local) ذخیره می‌شوند. توسعه‌دهنده هیچ سروری برای نگهداری این داده‌ها اجرا نمی‌کند و نسخه پشتیبان آن‌ها را در اختیار ندارد.",
+            "این داده‌ها تا زمانی که خودتان در افزونه آن‌ها را حذف کنید، داده‌های افزونه را پاک کنید یا افزونه را حذف نمایید روی دستگاه شما باقی می‌مانند."
+          ]
+        },
+        {
+          "title": "پردازش با هوش مصنوعی و سرویس‌های شخص ثالث",
+          "paragraphs": [
+            "به‌صورت پیش‌فرض افزونه در حالت «دستی» کار می‌کند و هیچ داده‌ای به سرویس خارجی ارسال نمی‌شود. اگر خودتان یک ارائه‌دهنده هوش مصنوعی (مانند Google Gemini، Cloudflare AI Gateway یا یک سرویس سازگار با OpenAI شامل سرورهای محلی) را پیکربندی و فعال کنید و درخواست خلاصه‌سازی یا تحلیل بدهید، متن رونوشت و دستور (Prompt) مستقیماً از مرورگر شما به API همان ارائه‌دهنده ارسال می‌شود.",
+            "ارسال داده مستقیماً بین مرورگر شما و ارائه‌دهنده انتخابی انجام می‌شود و از هیچ سروری که توسعه‌دهنده اداره کند عبور نمی‌کند. پردازش و نگهداری این درخواست‌ها تابع سیاست حریم خصوصی همان ارائه‌دهنده است."
+          ]
+        },
+        {
+          "title": "همگام‌سازی اختیاری با GitHub، GitLab یا Azure DevOps",
+          "paragraphs": [
+            "اگر قابلیت همگام‌سازی را فعال کنید و توکن و مخزن مقصد را وارد نمایید، فایل‌های گزارش، رونوشت و داده جلسه مستقیماً از مرورگر شما در مخزن انتخابی خودتان (مانند GitHub، GitLab یا Azure DevOps) ذخیره می‌شوند. این قابلیت به‌صورت پیش‌فرض غیرفعال است، توسعه‌دهنده به مخزن یا توکن شما دسترسی ندارد و نگهداری آن فایل‌ها تابع سیاست حریم خصوصی میزبان مخزن است."
+          ],
+          "bullets": [
+            "خروجی گرفتن به‌صورت فایل PDF، Word، TXT یا Markdown فقط با درخواست شما در دستگاه شما ساخته می‌شود.",
+            "کپی متن در کلیپ‌بورد فقط زمانی انجام می‌شود که خودتان دکمه کپی را بزنید."
+          ]
+        },
+        {
+          "title": "اشتراک‌گذاری و فروش اطلاعات",
+          "paragraphs": [
+            "توسعه‌دهنده داده‌های شما را نمی‌فروشد، اجاره نمی‌دهد، با اشخاص ثالث به اشتراک نمی‌گذارد و برای تبلیغات، پروفایل‌سازی یا تحلیل رفتاری استفاده نمی‌کند. تنها انتقال داده به خارج از دستگاه، ارسال مستقیم و تحت کنترل شما به ارائه‌دهنده هوش مصنوعی یا مخزن همگام‌سازی است که خودتان پیکربندی کرده‌اید."
+          ]
+        },
+        {
+          "title": "دسترسی‌ها و مجوزهای درخواستی",
+          "bullets": [
+            "storage و unlimitedStorage: ذخیره محلی جلسات، رونوشت‌ها، گزارش‌ها و تنظیمات",
+            "sidePanel: نمایش پنل کناری افزونه برای مدیریت جلسات و گزارش‌ها",
+            "downloads و clipboardWrite: خروجی گرفتن و کپی گزارش‌ها فقط با درخواست شما",
+            "meet.google.com: خواندن زیرنویس‌ها و افزودن کنترل‌های ضبط در صفحه Google Meet",
+            "دسترسی میزبان به APIهای ارائه‌دهندگان هوش مصنوعی (Google Gemini، Cloudflare، OpenAI) و GitHub برای قابلیت‌های اختیاری خلاصه‌سازی و همگام‌سازی"
+          ]
+        },
+        {
+          "title": "امنیت",
+          "paragraphs": [
+            "ما تدابیر متعارفی مانند رمزنگاری کلیدهای حساس در حافظه محلی و انتقال HTTPS به ارائه‌دهندگان را به کار می‌بریم. با این حال هیچ روش ذخیره‌سازی یا انتقالی کاملاً امن نیست و حفاظت از دستگاه، حساب مرورگر و کلیدهای API شما بر عهده خودتان است."
+          ]
+        },
+        {
+          "title": "کودکان",
+          "paragraphs": [
+            "این افزونه برای کودکان زیر ۱۳ سال طراحی نشده است و توسعه‌دهنده آگاهانه هیچ داده‌ای از کودکان جمع‌آوری نمی‌کند."
+          ]
+        },
+        {
+          "title": "تغییرات این سیاست",
+          "paragraphs": [
+            "ممکن است این سیاست را در آینده به‌روزرسانی کنیم. تاریخ «آخرین به‌روزرسانی» در بالای صفحه نشان‌دهنده نسخه جاری است و ادامه استفاده از افزونه پس از تغییرات به معنای پذیرش نسخه جدید است."
+          ]
+        },
+        {
+          "title": "تماس و حذف داده‌ها",
+          "paragraphs": [
+            "برای حذف داده‌های محلی می‌توانید جلسات را در افزونه پاک کنید، داده‌های افزونه را در مرورگر حذف نمایید یا افزونه را حذف نصب کنید. برای پرسش یا درخواست کمک با محمد حسین کرمی از طریق {email} یا {site} تماس بگیرید."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "AI Meet Browser Extension Privacy Policy",
+      "metaDescription": "Privacy Policy for the AI Meet browser extension. Meetings, transcripts, and settings are stored locally in your browser, with no developer server involved in processing.",
+      "intro": "This Privacy Policy explains what data the AI Meet browser extension (published for Chrome and Edge) processes, how it is stored, and when information is sent to third-party services.",
+      "sections": [
+        {
+          "title": "About this policy and who is responsible",
+          "paragraphs": [
+            "AI Meet is developed and published by Mohammad Hossein Karami. By installing or using the extension, you agree to the data practices described in this policy.",
+            "For any privacy question or request, contact us at {email} or through {site}."
+          ]
+        },
+        {
+          "title": "Data the extension processes",
+          "paragraphs": [
+            "When you start capturing or transcribing a Google Meet session, the extension reads and processes the following content from the meeting page:"
+          ],
+          "bullets": [
+            "Google Meet captions and the conversation transcript",
+            "Meeting title, speaker labels, and timestamps",
+            "Summaries, reports, decisions, and action items generated from the transcript",
+            "Extension settings, AI provider configuration, and, if enabled, code-repository sync settings"
+          ]
+        },
+        {
+          "title": "Information that is not collected automatically",
+          "paragraphs": [
+            "The extension does not collect your browsing history, unrelated tabs, passwords, form data, or contacts, and it contains no analytics, tracking, or advertising tools.",
+            "API keys, account IDs, gateway IDs, and sync tokens that you enter are encrypted with AES-GCM before being written to local browser storage and remain only on your device."
+          ]
+        },
+        {
+          "title": "Where data is stored and how long it is kept",
+          "paragraphs": [
+            "Meetings, transcripts, summaries, and reports are stored in your browser's IndexedDB database, and settings are stored in local extension storage (chrome.storage.local). The developer does not operate any server that stores this data and keeps no backup of it.",
+            "This data remains on your device until you delete it inside the extension, clear the extension's data, or uninstall the extension."
+          ]
+        },
+        {
+          "title": "AI processing and third-party services",
+          "paragraphs": [
+            "By default the extension runs in Manual mode and sends no data to external services. If you configure and enable an AI provider (such as Google Gemini, Cloudflare AI Gateway, or any OpenAI-compatible service including local servers) and request a summary or analysis, the transcript and prompt are sent directly from your browser to that provider's API.",
+            "The request travels directly between your browser and the provider you selected and never passes through a developer-operated server. The provider's processing and retention of those requests is governed by its own privacy policy."
+          ]
+        },
+        {
+          "title": "Optional GitHub, GitLab, or Azure DevOps sync",
+          "paragraphs": [
+            "If you enable the sync feature and enter a token and destination repository, the report, transcript, and meeting data files are written directly from your browser to your chosen repository (such as GitHub, GitLab, or Azure DevOps). This feature is disabled by default, the developer has no access to your repository or token, and storage of those files is governed by the repository host's privacy policy."
+          ],
+          "bullets": [
+            "PDF, Word, TXT, and Markdown exports are generated on your device only when you request them.",
+            "Text is copied to the clipboard only when you explicitly click the copy action."
+          ]
+        },
+        {
+          "title": "Sharing and sale of information",
+          "paragraphs": [
+            "The developer does not sell, rent, share, or disclose your data to third parties and does not use it for advertising, profiling, or behavioral analytics. The only transfer off your device is the direct, user-controlled transmission to the AI provider or sync repository you configured."
+          ]
+        },
+        {
+          "title": "Permissions requested",
+          "bullets": [
+            "storage and unlimitedStorage: store meetings, transcripts, reports, and settings locally",
+            "sidePanel: show the extension side panel for managing meetings and reports",
+            "downloads and clipboardWrite: export and copy reports only at your request",
+            "meet.google.com: read captions and add capture controls on the Google Meet page",
+            "Host access to AI provider APIs (Google Gemini, Cloudflare, OpenAI) and GitHub for the optional summarization and sync features"
+          ]
+        },
+        {
+          "title": "Security",
+          "paragraphs": [
+            "We use standard measures such as encrypting sensitive credentials before local storage and using HTTPS for provider requests. However, no method of storage or transmission is completely secure, and protecting your device, browser account, and API keys remains your responsibility."
+          ]
+        },
+        {
+          "title": "Children",
+          "paragraphs": [
+            "This extension is not directed to children under 13, and the developer does not knowingly collect any data from children."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "We may update this policy in the future. The \"Last updated\" date at the top of this page indicates the current version, and continued use of the extension after changes constitutes acceptance of the updated policy."
+          ]
+        },
+        {
+          "title": "Contact and data deletion",
+          "paragraphs": [
+            "To delete local data, remove meetings inside the extension, clear the extension's data in your browser, or uninstall the extension. For questions or help requests, contact Mohammad Hossein Karami at {email} or {site}."
+          ]
+        }
+      ]
+    }
+  },
+  "font-changer": {
+    "updated": { "fa": "۱۰ دی ۱۴۰۵", "en": "December 31, 2026" },
+    "fa": {
+      "title": "سیاست حفظ حریم خصوصی افزونه Font Changer",
+      "metaDescription": "سیاست حفظ حریم خصوصی افزونه Font Changer؛ این افزونه صفحه‌ها را فقط در مرورگر شما پردازش می‌کند و هیچ اطلاعاتی را برای توسعه‌دهنده جمع‌آوری یا ارسال نمی‌کند.",
+      "intro": "این سیاست حفظ حریم خصوصی توضیح می‌دهد افزونه مرورگر Font Changer (منتشرشده برای Edge و Chrome) چه داده‌هایی را پردازش می‌کند و چگونه از حریم خصوصی شما محافظت می‌کند.",
+      "sections": [
+        {
+          "title": "معرفی و مسئول این سیاست",
+          "paragraphs": [
+            "Font Changer توسط محمد حسین کرمی توسعه و منتشر شده است. با نصب یا استفاده از این افزونه، با شیوه‌های توضیح‌داده‌شده در این سند موافقت می‌کنید.",
+            "برای هر پرسش مربوط به حریم خصوصی می‌توانید از طریق {email} یا وب‌سایت {site} تماس بگیرید."
+          ]
+        },
+        {
+          "title": "داده‌هایی که افزونه پردازش می‌کند",
+          "paragraphs": [
+            "افزونه برای اعمال فونت انتخاب‌شده، ساختار صفحه‌های وب را به‌صورت محلی در مرورگر شما بررسی می‌کند؛ از جمله تشخیص راست‌به‌چپ بودن صفحه، اعمال استایل CSS و مدیریت استثناهای هر سایت. این پردازش کاملاً روی دستگاه شما انجام می‌شود و متن صفحات، تاریخچه مرور، اطلاعات فرم‌ها یا داده‌های شخصی شما به توسعه‌دهنده ارسال یا توسط او ذخیره نمی‌شود.",
+            "تنظیماتی که ذخیره می‌شوند عبارت‌اند از: فونت انتخابی، وزن فونت، دامنه اعمال (همه سایت‌ها، سایت‌های راست‌به‌چپ یا سایت‌های سفارشی)، استثناهای هر سایت، زبان و پوسته رابط کاربری."
+          ]
+        },
+        {
+          "title": "محل ذخیره‌سازی تنظیمات",
+          "paragraphs": [
+            "تنظیمات شما در حافظه همگام‌سازی مرورگر (chrome.storage.sync) نگهداری می‌شود. اگر همگام‌سازی حساب مرورگر خود را فعال کرده باشید، خود مرورگر این تنظیمات را بین دستگاه‌های شما همگام می‌کند و توسعه‌دهنده به آن دسترسی ندارد. با حذف افزونه یا پاک کردن داده‌های آن، این تنظیمات حذف می‌شوند."
+          ]
+        },
+        {
+          "title": "درخواست‌های شبکه و سرویس‌های شخص ثالث",
+          "paragraphs": [
+            "برای بارگذاری فونت انتخاب‌شده، افزونه فایل‌های CSS و فونت را مستقیماً از Google Fonts (fonts.googleapis.com و fonts.gstatic.com) درخواست می‌کند. در این درخواست‌ها اطلاعات متعارف وب مانند نشانی IP، عامل مرورگر (User-Agent) و نام فونت درخواستی به گوگل ارسال می‌شود که تابع سیاست حریم خصوصی خود گوگل است. هیچ متنی از صفحه‌هایی که باز کرده‌اید به Google Fonts ارسال نمی‌شود.",
+            "افزونه هیچ درخواست شبکه دیگری به سرور توسعه‌دهنده یا سرویس‌های تحلیلی ارسال نمی‌کند."
+          ]
+        },
+        {
+          "title": "اشتراک‌گذاری و فروش اطلاعات",
+          "paragraphs": [
+            "توسعه‌دهنده هیچ داده شخصی از شما جمع‌آوری، ذخیره، می‌فروشد، اجاره نمی‌دهد یا با اشخاص ثالث به اشتراک نمی‌گذارد. افزونه هیچ تبلیغ، ردیاب، تحلیل رفتاری یا ابزار پروفایل‌سازی ندارد."
+          ]
+        },
+        {
+          "title": "دسترسی‌ها و مجوزهای درخواستی",
+          "bullets": [
+            "storage: ذخیره تنظیمات افزونه در حافظه مرورگر",
+            "activeTab، scripting و tabs: اعمال و به‌روزرسانی فونت در صفحه فعال و پاسخ به تغییرات از پنجره افزونه",
+            "<all_urls>: اجرای استایل فونت روی صفحه‌های وب مطابق دامنه انتخابی شما و مدیریت استثناهای هر سایت؛ محتوای صفحه‌ها خوانده یا ارسال نمی‌شود"
+          ]
+        },
+        {
+          "title": "امنیت",
+          "paragraphs": [
+            "افزونه داده‌ای از شما جمع‌آوری نمی‌کند و تنظیمات فقط در حافظه مرورگر شما باقی می‌ماند. با این حال حفاظت از دستگاه و حساب مرورگر شما بر عهده خودتان است."
+          ]
+        },
+        {
+          "title": "کودکان",
+          "paragraphs": [
+            "این افزونه برای کودکان زیر ۱۳ سال طراحی نشده و هیچ داده‌ای از آنان جمع‌آوری نمی‌کند."
+          ]
+        },
+        {
+          "title": "تغییرات این سیاست",
+          "paragraphs": [
+            "ممکن است این سیاست را به‌روزرسانی کنیم. تاریخ «آخرین به‌روزرسانی» در بالای این صفحه نسخه جاری را نشان می‌دهد."
+          ]
+        },
+        {
+          "title": "تماس",
+          "paragraphs": [
+            "برای هر پرسش درباره حریم خصوصی با محمد حسین کرمی از طریق {email} یا {site} تماس بگیرید."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Font Changer Browser Extension Privacy Policy",
+      "metaDescription": "Privacy Policy for the Font Changer browser extension. The extension processes pages only in your browser and does not collect or send any data to the developer.",
+      "intro": "This Privacy Policy explains what data the Font Changer browser extension (published for Edge and Chrome) processes and how it protects your privacy.",
+      "sections": [
+        {
+          "title": "About this policy and who is responsible",
+          "paragraphs": [
+            "Font Changer is developed and published by Mohammad Hossein Karami. By installing or using the extension, you agree to the practices described in this policy.",
+            "For any privacy question, contact us at {email} or through {site}."
+          ]
+        },
+        {
+          "title": "Data the extension processes",
+          "paragraphs": [
+            "To apply your selected font, the extension inspects web pages locally in your browser, including detecting right-to-left pages, applying CSS styles, and handling per-site exceptions. This processing happens entirely on your device; page text, browsing history, form data, and personal information are never sent to or stored by the developer.",
+            "The settings that are saved include your chosen font, font weight, scope (all sites, right-to-left sites, or custom sites), per-site overrides, language, and UI theme."
+          ]
+        },
+        {
+          "title": "Where settings are stored",
+          "paragraphs": [
+            "Your settings are stored in browser sync storage (chrome.storage.sync). If browser account sync is enabled, your browser itself syncs these settings across your devices, and the developer has no access to them. Removing the extension or clearing its data deletes these settings."
+          ]
+        },
+        {
+          "title": "Network requests and third-party services",
+          "paragraphs": [
+            "To load the selected font, the extension requests CSS and font files directly from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). These requests contain standard web information such as your IP address, browser user agent, and the requested font name, and are subject to Google's own privacy policy. No text from the pages you visit is sent to Google Fonts.",
+            "The extension makes no other network requests to developer servers or analytics services."
+          ]
+        },
+        {
+          "title": "Sharing and sale of information",
+          "paragraphs": [
+            "The developer does not collect, store, sell, rent, or share any personal data from you. The extension contains no advertising, trackers, behavioral analytics, or profiling tools."
+          ]
+        },
+        {
+          "title": "Permissions requested",
+          "bullets": [
+            "storage: save extension settings in browser storage",
+            "activeTab, scripting, and tabs: apply and update the font in the active tab and respond to changes from the extension popup",
+            "<all_urls>: apply the font style to web pages according to your chosen scope and per-site exceptions; page content is not read for transmission or sent anywhere"
+          ]
+        },
+        {
+          "title": "Security",
+          "paragraphs": [
+            "The extension collects no data from you, and settings remain only in your browser storage. Protecting your device and browser account remains your responsibility."
+          ]
+        },
+        {
+          "title": "Children",
+          "paragraphs": [
+            "This extension is not directed to children under 13 and does not collect data from them."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "We may update this policy. The \"Last updated\" date at the top of this page indicates the current version."
+          ]
+        },
+        {
+          "title": "Contact",
+          "paragraphs": [
+            "For any privacy question, contact Mohammad Hossein Karami at {email} or {site}."
+          ]
+        }
+      ]
+    }
+  },
+  "easy-translate": {
+    "updated": { "fa": "۱۰ دی ۱۴۰۵", "en": "December 31, 2026" },
+    "fa": {
+      "title": "سیاست حفظ حریم خصوصی افزونه Easy Translate",
+      "metaDescription": "سیاست حفظ حریم خصوصی افزونه Easy Translate؛ متن انتخاب‌شده فقط برای ترجمه به ارائه‌دهنده فعال‌شده توسط شما ارسال می‌شود و تنظیمات و تاریخچه به‌صورت محلی ذخیره می‌شوند.",
+      "intro": "این سیاست حفظ حریم خصوصی توضیح می‌دهد افزونه مرورگر Easy Translate (MHK Translate) چه داده‌هایی را پردازش می‌کند، به کدام سرویس‌ها ارسال می‌شود و چگونه روی دستگاه شما نگهداری می‌گردد.",
+      "sections": [
+        {
+          "title": "معرفی و مسئول این سیاست",
+          "paragraphs": [
+            "Easy Translate توسط محمد حسین کرمی توسعه و منتشر شده است. با نصب یا استفاده از این افزونه، با شیوه‌های توضیح‌داده‌شده در این سند موافقت می‌کنید.",
+            "برای هر پرسش مربوط به حریم خصوصی می‌توانید از طریق {email} یا وب‌سایت {site} تماس بگیرید."
+          ]
+        },
+        {
+          "title": "داده‌هایی که افزونه پردازش می‌کند",
+          "paragraphs": [
+            "هنگامی که متنی را انتخاب می‌کنید یا از منوی کلیک راست درخواست ترجمه می‌دهید، افزونه فقط همان متن انتخاب‌شده، زبان مبدأ و مقصد و نتیجه ترجمه را پردازش می‌کند. افزونه به تاریخچه مرور، سایر تب‌ها، رمزهای عبور یا اطلاعات فرم‌ها دسترسی ندارد.",
+            "تنظیمات افزونه (زبان رابط، زبان مبدأ و مقصد، ارائه‌دهندگان فعال، تنظیمات تلفظ، ترجمه معکوس و نمونه‌جمله) و در صورت فعال بودن، تاریخچه ترجمه‌ها (حداکثر ۱۰۰۰ مورد آخر) در حافظه محلی مرورگر (chrome.storage.local و chrome.storage.sync) ذخیره می‌شوند.",
+            "اگر سرویس هوش مصنوعی سفارشی را پیکربندی کنید، نشانی سرویس (Endpoint)، نام مدل، کلید API و هدرهای سفارشی شما فقط در حافظه محلی مرورگر ذخیره می‌شوند و تنها به همان سرویسی ارسال می‌گردند که خودتان تعیین کرده‌اید."
+          ]
+        },
+        {
+          "title": "ارسال متن به ارائه‌دهندگان ترجمه",
+          "paragraphs": [
+            "برای انجام ترجمه، متن انتخاب‌شده مستقیماً از مرورگر شما به ارائه‌دهندگان ترجمه‌ای ارسال می‌شود که در تنظیمات فعال کرده‌اید. ارائه‌دهندگان پشتیبانی‌شده عبارت‌اند از:"
+          ],
+          "bullets": [
+            "Google Translate از طریق نقطه پایانی translate.googleapis.com (سرویس غیررسمی گوگل)",
+            "MyMemory از طریق api.mymemory.translated.net",
+            "LibreTranslate از طریق libretranslate.de",
+            "Argos Open Tech از طریق translate.argosopentech.com",
+            "فرهنگ واژگان انگلیسی api.dictionaryapi.dev برای نمایش تلفظ و اطلاعات واژه",
+            "سرویس هوش مصنوعی سفارشی (سازگار با OpenAI) در صورت فعال‌سازی و پیکربندی توسط شما"
+          ]
+        },
+        {
+          "title": "حریم خصوصی سرویس‌های شخص ثالث",
+          "paragraphs": [
+            "ارسال درخواست مستقیماً بین مرورگر شما و ارائه‌دهنده انتخابی انجام می‌شود و از هیچ سروری که توسعه‌دهنده اداره کند عبور نمی‌کند. توسعه‌دهنده متن انتخاب‌شده شما را دریافت، ذخیره یا مشاهده نمی‌کند؛ پردازش و نگهداری آن توسط هر ارائه‌دهنده تابع سیاست حریم خصوصی همان سرویس است.",
+            "می‌توانید هر ارائه‌دهنده را به‌صورت جداگانه در تنظیمات غیرفعال کنید. اگر نگران ارسال اطلاعات حساس هستید، پیش از ترجمه از غیرفعال کردن سرویس‌های عمومی و استفاده از سرویس دلخواه خود اطمینان حاصل کنید."
+          ]
+        },
+        {
+          "title": "نگهداری و حذف داده‌ها",
+          "paragraphs": [
+            "تاریخچه ترجمه‌ها و تنظیمات فقط روی دستگاه شما ذخیره می‌شوند. می‌توانید تاریخچه را از صفحه تاریخچه پاک کنید، داده‌های افزونه را در مرورگر حذف نمایید یا افزونه را حذف نصب کنید. توسعه‌دهنده هیچ سروری برای نگهداری این داده‌ها ندارد."
+          ]
+        },
+        {
+          "title": "اشتراک‌گذاری و فروش اطلاعات",
+          "paragraphs": [
+            "توسعه‌دهنده داده‌های شما را نمی‌فروشد، اجاره نمی‌دهد، با اشخاص ثالث به اشتراک نمی‌گذارد و از آن‌ها برای تبلیغات، تحلیل رفتاری یا پروفایل‌سازی استفاده نمی‌کند. افزونه هیچ ردیاب یا ابزار تحلیلی ندارد."
+          ]
+        },
+        {
+          "title": "دسترسی‌ها و مجوزهای درخواستی",
+          "bullets": [
+            "storage: ذخیره تنظیمات و تاریخچه ترجمه به‌صورت محلی",
+            "contextMenus: افزودن گزینه ترجمه به منوی کلیک راست",
+            "<all_urls>: نمایش پنجره ترجمه در صفحه‌هایی که متن در آن‌ها انتخاب می‌کنید و خواندن متن انتخاب‌شده فقط هنگام درخواست ترجمه",
+            "دسترسی میزبان به سرویس‌های ترجمه و فرهنگ واژگان ذکرشده برای ارتباط مستقیم با آن‌ها"
+          ]
+        },
+        {
+          "title": "امنیت",
+          "paragraphs": [
+            "ارتباط با ارائه‌دهندگان از طریق HTTPS انجام می‌شود. با این حال هیچ روش انتقال یا ذخیره‌سازی کاملاً امن نیست و مسئولیت حفاظت از دستگاه، حساب مرورگر و کلید API سرویس سفارشی شما بر عهده خودتان است."
+          ]
+        },
+        {
+          "title": "کودکان",
+          "paragraphs": [
+            "این افزونه برای کودکان زیر ۱۳ سال طراحی نشده و توسعه‌دهنده آگاهانه داده‌ای از آنان جمع‌آوری نمی‌کند."
+          ]
+        },
+        {
+          "title": "تغییرات این سیاست",
+          "paragraphs": [
+            "ممکن است این سیاست را به‌روزرسانی کنیم. تاریخ «آخرین به‌روزرسانی» در بالای این صفحه نسخه جاری را نشان می‌دهد."
+          ]
+        },
+        {
+          "title": "تماس",
+          "paragraphs": [
+            "برای هر پرسش درباره حریم خصوصی با محمد حسین کرمی از طریق {email} یا {site} تماس بگیرید."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Easy Translate Browser Extension Privacy Policy",
+      "metaDescription": "Privacy Policy for the Easy Translate browser extension. Selected text is sent only to the translation providers you enable, and settings and history are stored locally.",
+      "intro": "This Privacy Policy explains what data the Easy Translate (MHK Translate) browser extension processes, which services it sends data to, and how data is kept on your device.",
+      "sections": [
+        {
+          "title": "About this policy and who is responsible",
+          "paragraphs": [
+            "Easy Translate is developed and published by Mohammad Hossein Karami. By installing or using the extension, you agree to the practices described in this policy.",
+            "For any privacy question, contact us at {email} or through {site}."
+          ]
+        },
+        {
+          "title": "Data the extension processes",
+          "paragraphs": [
+            "When you select text or choose translation from the right-click menu, the extension processes only that selected text, the source and target languages, and the translation result. It does not access your browsing history, other tabs, passwords, or form data.",
+            "Extension settings (UI language, source and target languages, enabled providers, pronunciation, reverse translation, and examples) and, if enabled, translation history (the latest 1,000 items) are stored in local browser storage (chrome.storage.local and chrome.storage.sync).",
+            "If you configure a custom AI service, the endpoint URL, model name, API key, and custom headers you enter are stored only in local browser storage and are sent only to the service you configured."
+          ]
+        },
+        {
+          "title": "Sending text to translation providers",
+          "paragraphs": [
+            "To translate, the selected text is sent directly from your browser to the translation providers enabled in your settings. Supported providers are:"
+          ],
+          "bullets": [
+            "Google Translate via the translate.googleapis.com endpoint (an unofficial Google endpoint)",
+            "MyMemory via api.mymemory.translated.net",
+            "LibreTranslate via libretranslate.de",
+            "Argos Open Tech via translate.argosopentech.com",
+            "The English dictionary api.dictionaryapi.dev for pronunciation and word information",
+            "Your custom OpenAI-compatible AI service, if you enable and configure it"
+          ]
+        },
+        {
+          "title": "Third-party privacy",
+          "paragraphs": [
+            "Requests travel directly between your browser and the provider you selected and never pass through a developer-operated server. The developer does not receive, store, or view your selected text; each provider's processing and retention is governed by its own privacy policy.",
+            "You can disable each provider individually in settings. If you are concerned about sensitive text, disable the public providers and use only your own custom service before translating."
+          ]
+        },
+        {
+          "title": "Retention and deletion",
+          "paragraphs": [
+            "Translation history and settings are stored only on your device. You can clear history from the history page, clear the extension's data in your browser, or uninstall the extension. The developer operates no server that stores this data."
+          ]
+        },
+        {
+          "title": "Sharing and sale of information",
+          "paragraphs": [
+            "The developer does not sell, rent, share, or disclose your data to third parties and does not use it for advertising, behavioral analytics, or profiling. The extension contains no trackers or analytics tools."
+          ]
+        },
+        {
+          "title": "Permissions requested",
+          "bullets": [
+            "storage: store settings and translation history locally",
+            "contextMenus: add the translation option to the right-click menu",
+            "<all_urls>: show the translation popup on pages where you select text and read the selected text only when you request a translation",
+            "Host access to the translation and dictionary services listed above for direct communication with them"
+          ]
+        },
+        {
+          "title": "Security",
+          "paragraphs": [
+            "Communication with providers uses HTTPS. However, no method of transmission or storage is completely secure, and protecting your device, browser account, and custom service API key remains your responsibility."
+          ]
+        },
+        {
+          "title": "Children",
+          "paragraphs": [
+            "This extension is not directed to children under 13, and the developer does not knowingly collect data from them."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "We may update this policy. The \"Last updated\" date at the top of this page indicates the current version."
+          ]
+        },
+        {
+          "title": "Contact",
+          "paragraphs": [
+            "For any privacy question, contact Mohammad Hossein Karami at {email} or {site}."
+          ]
+        }
+      ]
+    }
+  },
+  "my-persian-dashboard": {
+    "updated": { "fa": "۱۰ دی ۱۴۰۵", "en": "December 31, 2026" },
+    "fa": {
+      "title": "سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)",
+      "metaDescription": "سیاست حفظ حریم خصوصی افزونه New Tab (داشبورد فارسی من)؛ یادداشت‌ها، کارها، میانبرها و تنظیمات فقط روی دستگاه شما ذخیره می‌شوند و موقعیت مکانی فقط برای آب‌وهوا و اوقات شرعی استفاده می‌شود.",
+      "intro": "این سیاست حفظ حریم خصوصی توضیح می‌دهد افزونه مرورگر New Tab (داشبورد فارسی من) چه داده‌هایی را پردازش می‌کند، کجا ذخیره می‌شوند و چه اطلاعاتی به سرویس‌های خارجی ارسال می‌شود.",
+      "sections": [
+        {
+          "title": "معرفی و مسئول این سیاست",
+          "paragraphs": [
+            "افزونه New Tab (داشبورد فارسی من) توسط محمد حسین کرمی توسعه و منتشر شده است. با نصب یا استفاده از این افزونه، با شیوه‌های توضیح‌داده‌شده در این سند موافقت می‌کنید.",
+            "برای هر پرسش مربوط به حریم خصوصی می‌توانید از طریق {email} یا وب‌سایت {site} تماس بگیرید."
+          ]
+        },
+        {
+          "title": "داده‌های شما که محلی ذخیره می‌شوند",
+          "paragraphs": [
+            "محتوایی که خودتان در صفحه تب جدید ایجاد یا تنظیم می‌کنید فقط در حافظه محلی مرورگر شما (chrome.storage.local و در صورت نبود دسترسی، localStorage) نگهداری می‌شود:"
+          ],
+          "bullets": [
+            "یادداشت‌ها و فهرست کارها (To-Do)",
+            "میانبرهای سریع شامل عنوان و نشانی وب",
+            "تنظیمات ظاهری و ابزارک‌ها مانند پوسته، چیدمان، اوقات شرعی و وضعیت نمایش",
+            "آخرین داده‌های آب‌وهوا برای نمایش بدون نیاز به درخواست مجدد"
+          ]
+        },
+        {
+          "title": "موقعیت مکانی، آب‌وهوا و اوقات شرعی",
+          "paragraphs": [
+            "افزونه فقط زمانی که مرورگر اجازه دسترسی به موقعیت مکانی را به شما بدهد و ابزارک‌های مربوطه فعال باشند، موقعیت تقریبی شما را دریافت می‌کند. مختصات جغرافیایی برای محاسبه اوقات شرعی به‌صورت محلی روی دستگاه شما پردازش می‌شود و برای دریافت پیش‌بینی آب‌وهوا مستقیماً به سرویس Open-Meteo (api.open-meteo.com) ارسال می‌گردد. این درخواست تابع سیاست حریم خصوصی Open-Meteo است و توسعه‌دهنده به مختصات شما دسترسی ندارد.",
+            "اگر دسترسی به موقعیت مکانی رد شود، افزونه از موقعیت پیش‌فرض یا امکانات قابل استفاده بدون موقعیت استفاده می‌کند."
+          ]
+        },
+        {
+          "title": "سایر درخواست‌های شبکه",
+          "bullets": [
+            "نشانک‌های تصویری (Favicon) میانبرهای شما از سرویس favicon گوگل (google.com/s2/favicons) بارگذاری می‌شوند که در آن دامنه میزبان میانبر به گوگل ارسال می‌شود.",
+            "عبارت جست‌وجو فقط زمانی که خودتان در کادر جست‌وجو جست‌وجو کنید مستقیماً به Google Search ارسال می‌شود.",
+            "هیچ‌یک از یادداشت‌ها، کارها، متن‌ها یا محتوای شخصی شما به سرویس‌های خارجی یا توسعه‌دهنده ارسال نمی‌شود."
+          ]
+        },
+        {
+          "title": "عدم جمع‌آوری اطلاعات توسط توسعه‌دهنده",
+          "paragraphs": [
+            "توسعه‌دهنده هیچ داده شخصی از شما جمع‌آوری، ذخیره، می‌فروشد، اجاره نمی‌دهد یا با اشخاص ثالث به اشتراک نمی‌گذارد. افزونه هیچ سرور توسعه‌دهنده، تبلیغ، ردیاب، تحلیل رفتاری یا ابزار پروفایل‌سازی ندارد."
+          ]
+        },
+        {
+          "title": "نگهداری و حذف داده‌ها",
+          "paragraphs": [
+            "یادداشت‌ها، کارها، میانبرها و تنظیمات تا زمانی که خودتان آن‌ها را حذف کنید، داده‌های افزونه را در مرورگر پاک کنید یا افزونه را حذف نصب نمایید روی دستگاه شما می‌مانند. داده‌ای در سرور توسعه‌دهنده وجود ندارد که نیاز به حذف داشته باشد."
+          ]
+        },
+        {
+          "title": "دسترسی‌ها و مجوزهای درخواستی",
+          "bullets": [
+            "storage: ذخیره محلی یادداشت‌ها، کارها، میانبرها، تنظیمات و کش آب‌وهوا",
+            "geolocation: دریافت موقعیت تقریبی برای نمایش آب‌وهوا و محاسبه محلی اوقات شرعی",
+            "دسترسی میزبان به api.open-meteo.com و geocoding-api.open-meteo.com فقط برای دریافت داده‌های آب‌وهوا"
+          ]
+        },
+        {
+          "title": "امنیت",
+          "paragraphs": [
+            "داده‌های شما به حافظه محلی مرورگر محدود است و ارتباط با سرویس‌های آب‌وهوا از طریق HTTPS انجام می‌شود. حفاظت از دستگاه و حساب مرورگر شما بر عهده خودتان است."
+          ]
+        },
+        {
+          "title": "کودکان",
+          "paragraphs": [
+            "این افزونه برای کودکان زیر ۱۳ سال طراحی نشده و توسعه‌دهنده آگاهانه داده‌ای از آنان جمع‌آوری نمی‌کند."
+          ]
+        },
+        {
+          "title": "تغییرات این سیاست",
+          "paragraphs": [
+            "ممکن است این سیاست را به‌روزرسانی کنیم. تاریخ «آخرین به‌روزرسانی» در بالای این صفحه نسخه جاری را نشان می‌دهد."
+          ]
+        },
+        {
+          "title": "تماس",
+          "paragraphs": [
+            "برای هر پرسش درباره حریم خصوصی با محمد حسین کرمی از طریق {email} یا {site} تماس بگیرید."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "New Tab (My Persian Dashboard) Browser Extension Privacy Policy",
+      "metaDescription": "Privacy Policy for the New Tab (My Persian Dashboard) browser extension. Notes, tasks, shortcuts, and settings stay on your device, and location is used only for weather and prayer times.",
+      "intro": "This Privacy Policy explains what data the New Tab (My Persian Dashboard) browser extension processes, where it is stored, and what information is sent to external services.",
+      "sections": [
+        {
+          "title": "About this policy and who is responsible",
+          "paragraphs": [
+            "The New Tab (My Persian Dashboard) extension is developed and published by Mohammad Hossein Karami. By installing or using the extension, you agree to the practices described in this policy.",
+            "For any privacy question, contact us at {email} or through {site}."
+          ]
+        },
+        {
+          "title": "Your data that is stored locally",
+          "paragraphs": [
+            "Content you create or configure on the new tab page is kept only in your browser's local storage (chrome.storage.local, with localStorage as a fallback):"
+          ],
+          "bullets": [
+            "Notes and to-do lists",
+            "Quick shortcuts, including titles and URLs",
+            "Appearance and widget settings such as theme, layout, prayer times, and display toggles",
+            "Cached weather data so it can be shown without repeated requests"
+          ]
+        },
+        {
+          "title": "Location, weather, and prayer times",
+          "paragraphs": [
+            "The extension requests your approximate location only if you grant the browser's geolocation permission and the related widgets are enabled. Your coordinates are used on-device to calculate prayer times locally and are sent directly to Open-Meteo (api.open-meteo.com) to fetch the weather forecast. That request is subject to Open-Meteo's privacy policy, and the developer has no access to your coordinates.",
+            "If you deny location access, the extension falls back to default coordinates or features that work without location."
+          ]
+        },
+        {
+          "title": "Other network requests",
+          "bullets": [
+            "Favicons for your shortcuts are loaded from Google's favicon service (google.com/s2/favicons), which sends the shortcut's host domain to Google.",
+            "Search terms are sent directly to Google Search only when you submit a search in the search box.",
+            "None of your notes, tasks, text, or personal content is sent to external services or to the developer."
+          ]
+        },
+        {
+          "title": "No collection by the developer",
+          "paragraphs": [
+            "The developer does not collect, store, sell, rent, or share any personal data from you. The extension has no developer server, advertisements, trackers, behavioral analytics, or profiling tools."
+          ]
+        },
+        {
+          "title": "Retention and deletion",
+          "paragraphs": [
+            "Notes, tasks, shortcuts, and settings remain on your device until you delete them, clear the extension's data in your browser, or uninstall the extension. No data exists on a developer server that would need to be deleted."
+          ]
+        },
+        {
+          "title": "Permissions requested",
+          "bullets": [
+            "storage: store notes, tasks, shortcuts, settings, and weather cache locally",
+            "geolocation: get your approximate location to show weather and calculate prayer times locally",
+            "Host access to api.open-meteo.com and geocoding-api.open-meteo.com solely to fetch weather data"
+          ]
+        },
+        {
+          "title": "Security",
+          "paragraphs": [
+            "Your data is limited to local browser storage, and communication with the weather service uses HTTPS. Protecting your device and browser account remains your responsibility."
+          ]
+        },
+        {
+          "title": "Children",
+          "paragraphs": [
+            "This extension is not directed to children under 13, and the developer does not knowingly collect data from them."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "We may update this policy. The \"Last updated\" date at the top of this page indicates the current version."
+          ]
+        },
+        {
+          "title": "Contact",
+          "paragraphs": [
+            "For any privacy question, contact Mohammad Hossein Karami at {email} or {site}."
+          ]
+        }
+      ]
+    }
+  }
+}

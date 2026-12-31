@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import GitProfile from './components/gitprofile';
 import PrivacyPolicy from './components/privacy-policy';
+import ExtensionPrivacyPolicy from './components/extension-privacy-policy';
 import ProductDetail from './components/product-detail';
 import AppsPage from './components/apps-page';
 import WebsitesPage from './components/websites-page';
@@ -27,6 +28,7 @@ type Route = {
     | 'apps'
     | 'websites'
     | 'privacy'
+    | 'extension-privacy'
     | 'contact'
     | 'product'
     | 'resume'
@@ -68,6 +70,10 @@ function parseRoute(): Route {
     if (normalizedP === 'privacy') {
       return { view: 'privacy' };
     }
+    const privacySlugMatch = normalizedP.match(/^privacy\/([^/]+)$/);
+    if (privacySlugMatch) {
+      return { view: 'extension-privacy', slug: privacySlugMatch[1] };
+    }
     if (normalizedP === 'resume') {
       return { view: 'resume' };
     }
@@ -105,6 +111,14 @@ function parseRoute(): Route {
   // Check privacy
   if (pathname === '/privacy' || pathname === '/privacy.html') {
     return { view: 'privacy' };
+  }
+
+  const extensionPrivacyMatch = pathname.match(/^\/privacy\/([^/]+)$/);
+  if (extensionPrivacyMatch) {
+    return {
+      view: 'extension-privacy',
+      slug: extensionPrivacyMatch[1].replace(/\.html$/, ''),
+    };
   }
 
   // Check product paths e.g. /p/mhk.webtools or /p/mhk.webtools.html or /product/...
@@ -275,6 +289,7 @@ export function App({ config }: { config: Config }) {
         cleanPath === '/contact' ||
         cleanPath === '/resume' ||
         cleanPath === '/privacy' ||
+        /^\/privacy\/[^/]+$/.test(cleanPath) ||
         LINK_CATALOG_KINDS.some((kind) => cleanPath === `/${kind}`) ||
         /^\/(?:p|product|app|project)\//.test(cleanPath);
 
@@ -333,6 +348,8 @@ export function App({ config }: { config: Config }) {
         />
       ) : route.view === 'privacy' ? (
         <PrivacyPolicy />
+      ) : route.view === 'extension-privacy' && route.slug ? (
+        <ExtensionPrivacyPolicy slug={route.slug} />
       ) : route.view === 'resume' ? (
         <ResumePage
           config={localizedConfig}
